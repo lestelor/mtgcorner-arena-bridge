@@ -36,7 +36,7 @@ namespace MtgCornerArenaBridge;
 /// </summary>
 internal static class Columna
 {
-    public enum Accion { Importar, Coleccion, Constructor, Arranque, Salir, Mejorar, Similares, Combos, Amenaza, Sinergias, Resumen, Version, SinergiaRival, Inicio, Estadisticas, Creador, CartaMazo, MasCartas, Consejo, Biblioteca, Rastreo, Mano, MazoRival, UltimoConsejo, Programa, PlanMazo, Draft, CartaDraft, ConsejoDraft, MazoDraft, Entrenador, Opinion }
+    public enum Accion { Importar, Coleccion, Constructor, Arranque, Salir, Mejorar, Similares, Combos, Amenaza, Sinergias, Resumen, Version, SinergiaRival, Inicio, Estadisticas, Creador, CartaMazo, MasCartas, Consejo, Biblioteca, Rastreo, Mano, MazoRival, UltimoConsejo, Programa, PlanMazo, Draft, CartaDraft, ConsejoDraft, MazoDraft, Entrenador, Opinion, Ia, PedirConsejo, CopiarColeccion, CopiarMazos }
 
     /// <summary>
     /// Una fila. Las de contexto traen su etiqueta hecha y un dato (nombre del
@@ -197,6 +197,25 @@ internal static class Columna
         new(Accion.Programa, "\uE713", "col_programa", "programa"),
     ];
 
+    /// <summary>
+    /// LA VERSIÓN AUTÓNOMA (2026-12-31, ver AUTONOMO.md): sin nuestra web, la
+    /// columna sólo lleva lo que funciona en el propio ordenador: el consejo, la
+    /// IA conectada y la fila «Programa» (sin la opinión, que iba a la web).
+    /// </summary>
+    public static bool Autonomo { get; set; }
+    private static readonly Fila[] FijasAutonomo =
+    [
+        new(Accion.Consejo, "", "col_consejo_no", "consejo"),
+        new(Accion.Ia, "", "col_ia", "ia"),
+        // Tu colección de Arena como texto, para pegarla donde quieras (el usuario, 2026-12-31).
+        new(Accion.CopiarColeccion, "", "col_copiar_coleccion", "copiarcoleccion"),
+        new(Accion.CopiarMazos, "", "col_copiar_mazos", "copiarmazos"),
+        new(Accion.Programa, "", "col_programa", "programa"),
+    ];
+    /// <summary>Lo que dicen las filas del consejo y de la IA en la versión autónoma; las pone Program.</summary>
+    public static Func<string>? EtiquetaConsejo { get; set; }
+    public static Func<string>? EtiquetaIa { get; set; }
+
     /// <summary>Las tres que agrupa la fila «Programa», con su glifo y su dato de siempre.</summary>
     private static readonly Fila[] FilasPrograma =
     [
@@ -272,6 +291,7 @@ internal static class Columna
     ];
     // Los de «Programa» dicen su rótulo de siempre («Arranque automático: sí», la versión…).
     private static readonly Boton[] BotonesPrograma = FilasPrograma.Select(f => new Boton(f, null)).ToArray();
+    private static readonly Boton[] BotonesProgramaAutonomo = BotonesPrograma.Where(b => b.Fila.Accion != Accion.Opinion).ToArray();
     // El de «Consejo por turno»: hablar con el entrenador (sus instrucciones). Era
     // una fila propia en la 1.24.0; ahora es este botón y el bocadillo de sus avisos
     // (el usuario, 2026-10-19: «así aligeramos la barra»). Pulsar el resto de la
@@ -282,7 +302,7 @@ internal static class Columna
         f.Nivel > 0 ? null : f.Accion switch
         {
             Accion.Similares => BotonesCarta,
-            Accion.Programa => BotonesPrograma,
+            Accion.Programa => Autonomo ? BotonesProgramaAutonomo : BotonesPrograma,
             Accion.Consejo => BotonesConsejo,
             _ => null,
         };
@@ -627,7 +647,7 @@ internal static class Columna
         var nuevas = new List<Fila>(arriba);
         if (conFijas)
         {
-            nuevas.AddRange(Fijas);
+            nuevas.AddRange(Autonomo ? FijasAutonomo : Fijas);
             bool novedad; lock (destacadas) novedad = destacadas.Contains("version");
             if (novedad) nuevas.Insert(nuevas.Count - 1, FilasPrograma.First(f => f.Accion == Accion.Version));
         }
@@ -654,6 +674,7 @@ internal static class Columna
         Accion.UltimoConsejo => "\uE81C",
         Accion.Draft => "\uE8FD",
         Accion.ConsejoDraft => "\uE82F",
+        Accion.PedirConsejo => "\uE82F",
         Accion.MazoDraft => "\uE8F1",
         _ => "",
     };
@@ -1528,7 +1549,8 @@ internal static class Columna
         f.Etiqueta ?? (f.Accion == Accion.Arranque
             ? Textos.T(arrancaSolo?.Invoke() == true ? "col_arranque_si" : "col_arranque_no")
             : f.Accion == Accion.Version ? Textos.T("col_version", Version)
-            : f.Accion == Accion.Consejo ? Textos.T(ConsejoActivo?.Invoke() == true ? "col_consejo_si" : "col_consejo_no")
+            : f.Accion == Accion.Consejo ? EtiquetaConsejo?.Invoke() ?? Textos.T(ConsejoActivo?.Invoke() == true ? "col_consejo_si" : "col_consejo_no")
+            : f.Accion == Accion.Ia ? EtiquetaIa?.Invoke() ?? Textos.T("col_ia")
             : Textos.T(f.Clave));
 
     // ── La ayuda: qué hace cada fila, al pasar el ratón ──────────────────

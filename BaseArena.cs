@@ -120,6 +120,41 @@ internal static class BaseArena
         catch { return null; }
     }
 
+    /// <summary>
+    /// Una consulta cualquiera a la base, con cada fila como textos (nulos
+    /// incluidos). Para la versión autónoma (CartasLocales.cs), que saca de aquí
+    /// coste, tipo, texto y fuerza de cada carta en vez de pedírselos a una web.
+    /// Vacío si no hay base o algo falla.
+    /// </summary>
+    internal static List<string?[]> Filas(string sql, int columnas)
+    {
+        var filas = new List<string?[]>();
+        try
+        {
+            var fichero = Fichero();
+            if (fichero is null) return filas;
+            var uri = new Uri(fichero).AbsoluteUri + "?mode=ro&immutable=1";
+            if (sqlite3_open_v2(Encoding.UTF8.GetBytes(uri + "\0"), out var db, SQLITE_OPEN_READONLY | SQLITE_OPEN_URI, IntPtr.Zero) != 0) { sqlite3_close(db); return filas; }
+            try
+            {
+                if (sqlite3_prepare16_v2(db, sql, -1, out var stmt, IntPtr.Zero) != 0) return filas;
+                try
+                {
+                    while (sqlite3_step(stmt) == SQLITE_ROW)
+                    {
+                        var fila = new string?[columnas];
+                        for (var i = 0; i < columnas; i++) fila[i] = Marshal.PtrToStringUni(sqlite3_column_text16(stmt, i));
+                        filas.Add(fila);
+                    }
+                }
+                finally { sqlite3_finalize(stmt); }
+            }
+            finally { sqlite3_close(db); }
+        }
+        catch { /* sin SQLite de Windows o sin base */ }
+        return filas;
+    }
+
     /// <summary>El nombre en inglés de cada GrpId que la base conozca.</summary>
     internal static IReadOnlyDictionary<int, string> Nombres(IEnumerable<int> grps)
     {

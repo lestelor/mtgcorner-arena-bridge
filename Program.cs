@@ -36,7 +36,7 @@ namespace MtgCornerArenaBridge;
 /// Sin sesión confirmada no se lee nada — no hay motivo para sacar datos del
 /// juego que no se van a poder guardar.
 /// </summary>
-internal static class Program
+internal static partial class Program
 {
     /// <summary>
     /// La web. Se puede apuntar a otra con la variable de entorno
@@ -353,7 +353,7 @@ internal static class Program
         Console.OutputEncoding = Encoding.UTF8;
         // Lo primero que se lee en la ventana: qué versión es ésta (pedido del
         // usuario el 2026-09-26, para saber qué tiene sin buscar el fichero).
-        Console.WriteLine($"MTG Corner Arena Bridge v{VersionPropia}");
+        Console.WriteLine($"MTG Corner Arena Companion v{VersionPropia}");
         // --version: SÓLO la línea de arriba, y fuera. Antes de nada más, a
         // propósito: sin esto un argumento desconocido seguía el camino normal,
         // que registra el enlace mtgcorner:// y el arranque con Windows a ESTE
@@ -371,6 +371,12 @@ internal static class Program
         // antes de hablar con nadie. En cuanto se confirma en el navegador, la
         // web dice en qué idioma se está jugando y manda ése. Ver Textos.cs.
         Textos.EscogerElDeWindows(IdiomaDeWindows());
+
+        // LA VERSIÓN AUTÓNOMA (rama autonomo, 2026-12-31; ver AUTONOMO.md y
+        // Autonomo.cs): sin nuestra web, con la IA de la persona. Es lo que hace
+        // este programa ahora. Lo de antes (vincular, importar, los paneles de la
+        // web) sigue en el código detrás de --clasico, pero la web ya no contesta.
+        if (!args.Contains("--clasico")) return await MainAutonomo(args);
 
         // EL ENLACE mtgcorner:// apunta a ESTE ejecutable, esté hoy donde esté
         // (ver Protocolo.cs). Y si es el enlace quien nos abre, sólo «importar»
@@ -2238,7 +2244,9 @@ internal static class Program
         DateTime? OpinionPreguntada = null, int OpinionVeces = 0, bool OpinionRespondida = false,
         // 1.26.2: la columna plegada durante el draft (ver Columna.DraftPlegada).
         // Sin valor (nunca se tocó la chincheta), plegada: es lo de salida.
-        bool? DraftPlegada = null);
+        bool? DraftPlegada = null,
+        // Versión autónoma: cuándo se pide consejo a la IA («turno», «pulsar» o «no»; ver Autonomo.cs).
+        string? ModoConsejo = null);
     private static DateTime? primerUso, opinionPreguntada;
     private static int partidasVistas, opinionVeces;
     private static bool opinionRespondida;
@@ -2312,7 +2320,7 @@ internal static class Program
             // arranque), la que hubiera: guardar otra cosa no puede soltarla.
             bool? plegada = draftPlegadaLeida ? Columna.DraftPlegada : LeerAjustes().DraftPlegada;
             File.WriteAllText(FicheroAjustes, JsonSerializer.Serialize(new Ajustes(consejoActivo, tonoActual, primerUso, partidasVistas,
-                opinionPreguntada, opinionVeces, opinionRespondida, plegada), JsonOpciones));
+                opinionPreguntada, opinionVeces, opinionRespondida, plegada, modoConsejo), JsonOpciones));
         }
         catch { /* sin guardar, vale para esta sesión */ }
     }
@@ -2670,7 +2678,8 @@ internal static class Program
         var alFondo = EsBrawl(Contexto.Formato) ? Math.Max(0, mulligans - 1) : mulligans;
         var texto = TextoMulligan(cartas, tierras, alFondo, Contexto.CartasMazo, Contexto.Mazo, empiezo);
         var esta = Interlocked.Increment(ref manoEnCurso);
-        if (httpResidente is { } http) _ = MulliganConIa(http, cartas, tierras, mulligans, alFondo, texto, esta, empiezo);
+        if (autonomo) _ = MulliganAutonomo(cartas, tierras, mulligans, alFondo, texto, esta, empiezo);
+        else if (httpResidente is { } http) _ = MulliganConIa(http, cartas, tierras, mulligans, alFondo, texto, esta, empiezo);
         else MostrarMano(texto);
     }
 
@@ -3840,7 +3849,7 @@ internal static class Program
             // ejecutable de ahora no encontraría precisamente a los viejos,
             // que son los que hay que cerrar.
             foreach (var p in Process.GetProcesses()
-                         .Where(p => p.ProcessName.StartsWith("MtgCornerArenaBridge", StringComparison.OrdinalIgnoreCase)))
+                         .Where(p => p.ProcessName.StartsWith("MtgCornerArena", StringComparison.OrdinalIgnoreCase)))
             {
                 try
                 {

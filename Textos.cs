@@ -1920,6 +1920,453 @@ internal static class Textos
             "Hands like this in this deck: {1}–{2} ({3}%).", "Manos así en este mazo: {1}–{2} ({3}%).", "Solche Hände mit diesem Deck: {1}–{2} ({3} %).", "Mains comme celle-ci avec ce deck : {1}–{2} ({3} %).",
             "Mãos assim neste baralho: {1}–{2} ({3}%).", "Mani così con questo mazzo: {1}–{2} ({3}%).", "このデッキでの同様の手札：{1}勝{2}敗（{3}%）。", "这副套牌的类似起手：{1}–{2}（{3}%）。",
         ],
+        // ── LA VERSIÓN AUTÓNOMA (2.0.0, 2026-12-31; ver Autonomo.cs e Ia.cs) ──
+        ["au_titulo"] =
+        [
+            "MTG Corner Arena Companion: a coach for MTG Arena that uses YOUR OWN AI.",
+            "MTG Corner Arena Companion: un entrenador para MTG Arena que usa TU PROPIA IA.",
+            "MTG Corner Arena Companion: ein Coach für MTG Arena, der DEINE EIGENE KI nutzt.",
+            "MTG Corner Arena Companion : un coach pour MTG Arena qui utilise VOTRE PROPRE IA.",
+            "MTG Corner Arena Companion: um treinador para o MTG Arena que usa a TUA PRÓPRIA IA.",
+            "MTG Corner Arena Companion: un allenatore per MTG Arena che usa la TUA IA.",
+            "MTG Corner Arena Companion：あなた自身のAIを使う MTG Arena のコーチです。",
+            "MTG Corner Arena Companion：使用你自己的 AI 的 MTG Arena 教练。",
+        ],
+        ["au_intro"] =
+        [
+            "It reads the game on this computer and asks your AI what to play. No account, and nothing is sent to MTG Corner.",
+            "Lee la partida en este ordenador y le pregunta a tu IA qué jugar. Sin cuenta, y sin enviar nada a MTG Corner.",
+            "Es liest die Partie auf diesem Computer und fragt deine KI, was du spielen sollst. Ohne Konto, und nichts wird an MTG Corner gesendet.",
+            "Il lit la partie sur cet ordinateur et demande à votre IA quoi jouer. Sans compte, et rien n'est envoyé à MTG Corner.",
+            "Lê a partida neste computador e pergunta à tua IA o que jogar. Sem conta, e nada é enviado ao MTG Corner.",
+            "Legge la partita su questo computer e chiede alla tua IA cosa giocare. Senza account, e senza inviare nulla a MTG Corner.",
+            "このコンピューター上で対戦を読み取り、何をプレイすべきかをあなたのAIに尋ねます。アカウント不要で、MTG Corner には何も送信しません。",
+            "它在这台电脑上读取对局，并询问你的 AI 该怎么打。无需账号，也不会向 MTG Corner 发送任何内容。",
+        ],
+        ["au_conectada"] =
+        [
+            "Your AI is connected: {0}.", "Tu IA está conectada: {0}.", "Deine KI ist verbunden: {0}.", "Votre IA est connectée : {0}.",
+            "A tua IA está ligada: {0}.", "La tua IA è collegata: {0}.", "AIは接続済みです：{0}。", "你的 AI 已连接：{0}。",
+        ],
+        ["au_opciones_conectada"] =
+        [
+            "Press Enter to keep it, or type C to change it or D to disconnect, then Enter.",
+            "Pulsa Intro para dejarla, o escribe C para cambiarla o D para desconectarla, y luego Intro.",
+            "Drücke die Eingabetaste, um sie zu behalten, oder tippe C zum Ändern oder D zum Trennen und dann die Eingabetaste.",
+            "Appuyez sur Entrée pour la garder, ou tapez C pour la changer ou D pour la déconnecter, puis Entrée.",
+            "Carrega em Enter para a manter, ou escreve C para a mudar ou D para a desligar, e depois Enter.",
+            "Premi Invio per tenerla, oppure scrivi C per cambiarla o D per scollegarla, poi Invio.",
+            "そのまま使うには Enter キーを、変更するには C、切断するには D を入力して Enter キーを押してください。",
+            "按 Enter 保留；输入 C 更换或 D 断开，然后按 Enter。",
+        ],
+        ["au_desconectada"] =
+        [
+            "Disconnected.", "Desconectada.", "Getrennt.", "Déconnectée.", "Desligada.", "Scollegata.", "切断しました。", "已断开。",
+        ],
+        ["au_elige"] =
+        [
+            "How do you want to connect your AI?", "¿Cómo quieres conectar tu IA?", "Wie möchtest du deine KI verbinden?", "Comment voulez-vous connecter votre IA ?",
+            "Como queres ligar a tua IA?", "Come vuoi collegare la tua IA?", "AIをどの方法で接続しますか？", "你想如何连接你的 AI？",
+        ],
+        ["au_op1"] =
+        [
+            "  1  Continue with ChatGPT (uses your ChatGPT Plus or Pro plan, no keys)",
+            "  1  Continue with ChatGPT (usa tu plan ChatGPT Plus o Pro, sin claves)",
+            "  1  Continue with ChatGPT (nutzt deinen ChatGPT-Plus- oder -Pro-Tarif, ohne Schlüssel)",
+            "  1  Continue with ChatGPT (utilise votre abonnement ChatGPT Plus ou Pro, sans clé)",
+            "  1  Continue with ChatGPT (usa o teu plano ChatGPT Plus ou Pro, sem chaves)",
+            "  1  Continue with ChatGPT (usa il tuo piano ChatGPT Plus o Pro, senza chiavi)",
+            "  1  Continue with ChatGPT（ChatGPT Plus / Pro プランを使用、キー不要）",
+            "  1  Continue with ChatGPT（使用你的 ChatGPT Plus 或 Pro 套餐，无需密钥）",
+        ],
+        ["au_op2"] =
+        [
+            "  2  OpenRouter (a free account works; it has free models)",
+            "  2  OpenRouter (vale una cuenta gratuita; tiene modelos gratis)",
+            "  2  OpenRouter (ein kostenloses Konto genügt; es gibt kostenlose Modelle)",
+            "  2  OpenRouter (un compte gratuit suffit ; il propose des modèles gratuits)",
+            "  2  OpenRouter (serve uma conta gratuita; tem modelos grátis)",
+            "  2  OpenRouter (basta un account gratuito; ha modelli gratuiti)",
+            "  2  OpenRouter（無料アカウントで利用可、無料モデルあり）",
+            "  2  OpenRouter（免费账号即可，提供免费模型）",
+        ],
+        ["au_op3"] =
+        [
+            "  3  Paste your own API key (OpenAI, OpenRouter or any OpenAI-compatible service)",
+            "  3  Pegar tu propia clave de API (OpenAI, OpenRouter o cualquier servicio compatible con OpenAI)",
+            "  3  Eigenen API-Schlüssel einfügen (OpenAI, OpenRouter oder ein OpenAI-kompatibler Dienst)",
+            "  3  Coller votre propre clé d'API (OpenAI, OpenRouter ou tout service compatible OpenAI)",
+            "  3  Colar a tua própria chave de API (OpenAI, OpenRouter ou qualquer serviço compatível com OpenAI)",
+            "  3  Incollare la tua chiave API (OpenAI, OpenRouter o qualsiasi servizio compatibile con OpenAI)",
+            "  3  自分のAPIキーを貼り付ける（OpenAI、OpenRouter、または OpenAI 互換サービス）",
+            "  3  粘贴你自己的 API 密钥（OpenAI、OpenRouter 或任何兼容 OpenAI 的服务）",
+        ],
+        ["au_elige_num"] =
+        [
+            "Type 1, 2 or 3 and press Enter:", "Escribe 1, 2 o 3 y pulsa Intro:", "Tippe 1, 2 oder 3 und drücke die Eingabetaste:", "Tapez 1, 2 ou 3 puis Entrée :",
+            "Escreve 1, 2 ou 3 e carrega em Enter:", "Scrivi 1, 2 o 3 e premi Invio:", "1、2、3 のいずれかを入力して Enter キーを押してください：", "输入 1、2 或 3 并按 Enter：",
+        ],
+        ["au_abriendo"] =
+        [
+            "Opening your browser. If it doesn't open on its own, go to:", "Abriendo tu navegador. Si no se abre solo, entra en:", "Dein Browser wird geöffnet. Falls nicht, gehe zu:", "Ouverture de votre navigateur. S'il ne s'ouvre pas, allez sur :",
+            "A abrir o teu navegador. Se não abrir sozinho, vai a:", "Apro il browser. Se non si apre da solo, vai su:", "ブラウザーを開いています。自動で開かない場合は次のアドレスへ：", "正在打开浏览器。如果没有自动打开，请访问：",
+        ],
+        ["au_esperando"] =
+        [
+            "Waiting for you to approve it in the browser…", "Esperando a que lo aceptes en el navegador…", "Warte auf deine Bestätigung im Browser…", "En attente de votre accord dans le navigateur…",
+            "À espera que aceites no navegador…", "In attesa che tu lo approvi nel browser…", "ブラウザーでの承認を待っています…", "等待你在浏览器中确认…",
+        ],
+        ["au_pega_clave"] =
+        [
+            "Paste your API key and press Enter:", "Pega tu clave de API y pulsa Intro:", "Füge deinen API-Schlüssel ein und drücke die Eingabetaste:", "Collez votre clé d'API puis Entrée :",
+            "Cola a tua chave de API e carrega em Enter:", "Incolla la tua chiave API e premi Invio:", "APIキーを貼り付けて Enter キーを押してください：", "粘贴你的 API 密钥并按 Enter：",
+        ],
+        ["au_pega_url"] =
+        [
+            "Service address (press Enter for {0}):", "Dirección del servicio (Intro para {0}):", "Adresse des Dienstes (Eingabetaste für {0}):", "Adresse du service (Entrée pour {0}) :",
+            "Endereço do serviço (Enter para {0}):", "Indirizzo del servizio (Invio per {0}):", "サービスのアドレス（Enter キーで {0}）：", "服务地址（按 Enter 使用 {0}）：",
+        ],
+        ["au_modelos"] =
+        [
+            "Choose a model: type its number and press Enter (just Enter for the first one).",
+            "Elige un modelo: escribe su número y pulsa Intro (sólo Intro para el primero).",
+            "Wähle ein Modell: Nummer eintippen und Eingabetaste drücken (nur Eingabetaste für das erste).",
+            "Choisissez un modèle : tapez son numéro puis Entrée (Entrée seule pour le premier).",
+            "Escolhe um modelo: escreve o número e carrega em Enter (só Enter para o primeiro).",
+            "Scegli un modello: scrivi il numero e premi Invio (solo Invio per il primo).",
+            "モデルを選んでください：番号を入力して Enter キー（Enter キーのみで最初のモデル）。",
+            "选择模型：输入编号并按 Enter（直接按 Enter 选择第一个）。",
+        ],
+        ["au_modelo_cual"] =
+        [
+            "Type the model name and press Enter:", "Escribe el nombre del modelo y pulsa Intro:", "Tippe den Modellnamen ein und drücke die Eingabetaste:", "Tapez le nom du modèle puis Entrée :",
+            "Escreve o nome do modelo e carrega em Enter:", "Scrivi il nome del modello e premi Invio:", "モデル名を入力して Enter キーを押してください：", "输入模型名称并按 Enter：",
+        ],
+        ["au_gratis"] =
+        [
+            "free", "gratis", "kostenlos", "gratuit", "grátis", "gratis", "無料", "免费",
+        ],
+        ["au_probando"] =
+        [
+            "Testing it…", "Probándola…", "Wird getestet…", "Test en cours…", "A testar…", "La sto provando…", "テスト中…", "正在测试…",
+        ],
+        ["au_dice"] =
+        [
+            "Your AI says: {0}", "Tu IA dice: {0}", "Deine KI sagt: {0}", "Votre IA dit : {0}", "A tua IA diz: {0}", "La tua IA dice: {0}", "AIの返事：{0}", "你的 AI 说：{0}",
+        ],
+        ["au_fallo"] =
+        [
+            "It didn't work: {0}", "No ha funcionado: {0}", "Es hat nicht funktioniert: {0}", "Cela n'a pas fonctionné : {0}",
+            "Não funcionou: {0}", "Non ha funzionato: {0}", "うまくいきませんでした：{0}", "没有成功：{0}",
+        ],
+        ["au_listo"] =
+        [
+            "Done. Open MTG Arena: the coach's column appears on the right edge of the game. To change the AI, run this program again or use the column.",
+            "Hecho. Abre MTG Arena: la columna del entrenador sale en el borde derecho del juego. Para cambiar la IA, abre este programa otra vez o usa la columna.",
+            "Fertig. Öffne MTG Arena: Die Spalte des Coachs erscheint am rechten Rand des Spiels. Um die KI zu ändern, starte dieses Programm erneut oder nutze die Spalte.",
+            "Terminé. Ouvrez MTG Arena : la colonne du coach apparaît sur le bord droit du jeu. Pour changer d'IA, relancez ce programme ou utilisez la colonne.",
+            "Feito. Abre o MTG Arena: a coluna do treinador aparece na margem direita do jogo. Para mudar a IA, abre este programa outra vez ou usa a coluna.",
+            "Fatto. Apri MTG Arena: la colonna dell'allenatore compare sul bordo destro del gioco. Per cambiare IA, riapri questo programma o usa la colonna.",
+            "完了です。MTG Arena を開くと、ゲームの右端にコーチの列が表示されます。AIを変更するには、このプログラムをもう一度実行するか、列から操作してください。",
+            "完成。打开 MTG Arena：教练侧栏会出现在游戏右边缘。要更换 AI，请再次运行本程序或使用侧栏。",
+        ],
+        ["au_cupo_openrouter"] =
+        [
+            "Note: a free OpenRouter account allows about 50 requests a day, and advice on every turn would use them up in a game or two. So advice is set to \"on request\": press \"Ask for advice now\" in the column when you want it. You can change that in the column.",
+            "Ojo: una cuenta gratuita de OpenRouter deja unas 50 preguntas al día, y un consejo en cada turno las gastaría en una o dos partidas. Por eso el consejo queda «al pedirlo»: pulsa «Pedir consejo ahora» en la columna cuando lo quieras. Se cambia en la columna.",
+            "Hinweis: Ein kostenloses OpenRouter-Konto erlaubt etwa 50 Anfragen pro Tag, und ein Tipp in jedem Zug würde sie in ein bis zwei Partien aufbrauchen. Deshalb gibt es Tipps \"auf Anfrage\": Klicke in der Spalte auf \"Jetzt Tipp anfordern\". Das lässt sich in der Spalte ändern.",
+            "Remarque : un compte OpenRouter gratuit permet environ 50 requêtes par jour, et un conseil à chaque tour les épuiserait en une ou deux parties. Le conseil est donc réglé \"à la demande\" : cliquez sur \"Demander un conseil\" dans la colonne. Cela se change dans la colonne.",
+            "Atenção: uma conta gratuita do OpenRouter permite cerca de 50 pedidos por dia, e um conselho em cada turno gastava-os numa ou duas partidas. Por isso o conselho fica \"a pedido\": carrega em \"Pedir conselho agora\" na coluna quando quiseres. Muda-se na coluna.",
+            "Nota: un account gratuito di OpenRouter consente circa 50 richieste al giorno, e un consiglio a ogni turno le esaurirebbe in una o due partite. Per questo il consiglio è \"su richiesta\": premi \"Chiedi un consiglio ora\" nella colonna quando lo vuoi. Si cambia nella colonna.",
+            "注意：OpenRouter の無料アカウントは1日約50回までで、毎ターンのアドバイスでは1〜2ゲームで使い切ってしまいます。そのためアドバイスは「リクエスト時」に設定しました。必要なときに列の「今すぐアドバイスを求める」を押してください。列から変更できます。",
+            "注意：OpenRouter 免费账号每天约可请求 50 次，每回合都给建议的话一两局就会用完。因此建议设为「按需」：需要时点击侧栏中的「立即请求建议」。可在侧栏中更改。",
+        ],
+        ["au_chatgpt_plan"] =
+        [
+            "You're using your ChatGPT plan. Manage usage at https://chatgpt.com/settings/usage",
+            "Estás usando tu plan de ChatGPT. Gestiona el uso en https://chatgpt.com/settings/usage",
+            "Du nutzt deinen ChatGPT-Tarif. Nutzung verwalten: https://chatgpt.com/settings/usage",
+            "Vous utilisez votre abonnement ChatGPT. Gérez l'utilisation sur https://chatgpt.com/settings/usage",
+            "Estás a usar o teu plano ChatGPT. Gere a utilização em https://chatgpt.com/settings/usage",
+            "Stai usando il tuo piano ChatGPT. Gestisci l'utilizzo su https://chatgpt.com/settings/usage",
+            "ChatGPT プランを使用しています。使用状況の管理：https://chatgpt.com/settings/usage",
+            "你正在使用你的 ChatGPT 套餐。在此管理用量：https://chatgpt.com/settings/usage",
+        ],
+        ["au_version"] =
+        [
+            "MTG Corner Arena Companion v{0}.", "MTG Corner Arena Companion v{0}.", "MTG Corner Arena Companion v{0}.", "MTG Corner Arena Companion v{0}.",
+            "MTG Corner Arena Companion v{0}.", "MTG Corner Arena Companion v{0}.", "MTG Corner Arena Companion v{0}。", "MTG Corner Arena Companion v{0}。",
+        ],
+        ["ia_error_caducada"] =
+        [
+            "The connection with your AI has expired or the key is not valid. Connect it again from the column.",
+            "La conexión con tu IA ha caducado o la clave no vale. Vuelve a conectarla desde la columna.",
+            "Die Verbindung zu deiner KI ist abgelaufen oder der Schlüssel ist ungültig. Verbinde sie in der Spalte erneut.",
+            "La connexion avec ton IA a expiré ou la clé n'est pas valide. Reconnecte-la depuis la colonne.",
+            "A ligação à tua IA expirou ou a chave não é válida. Volta a ligá-la na coluna.",
+            "La connessione con la tua IA è scaduta o la chiave non è valida. Ricollegala dalla colonna.",
+            "AIとの接続が期限切れか、キーが無効です。列からもう一度接続してください。",
+            "与你的 AI 的连接已过期或密钥无效。请在侧栏中重新连接。",
+        ],
+        ["ia_error_saldo"] =
+        [
+            "Your AI account has no credit left.", "Tu cuenta de IA se ha quedado sin saldo.", "Dein KI-Konto hat kein Guthaben mehr.", "Ton compte d'IA n'a plus de crédit.",
+            "A tua conta de IA ficou sem saldo.", "Il tuo account IA ha esaurito il credito.", "AIアカウントの残高がありません。", "你的 AI 账号余额不足。",
+        ],
+        ["ia_error_cupo"] =
+        [
+            "Your AI is busy or you've used up today's quota. Try again in a while or choose another model.",
+            "Tu IA está saturada o has gastado el cupo de hoy. Prueba dentro de un rato o elige otro modelo.",
+            "Deine KI ist ausgelastet oder das heutige Kontingent ist aufgebraucht. Versuch es später oder wähle ein anderes Modell.",
+            "Ton IA est saturée ou tu as épuisé le quota du jour. Réessaie plus tard ou choisis un autre modèle.",
+            "A tua IA está sobrecarregada ou gastaste a quota de hoje. Tenta daqui a pouco ou escolhe outro modelo.",
+            "La tua IA è sovraccarica o hai esaurito la quota di oggi. Riprova tra un po' o scegli un altro modello.",
+            "AIが混雑しているか、本日の上限に達しました。しばらくしてから試すか、別のモデルを選んでください。",
+            "你的 AI 繁忙，或今日额度已用完。请稍后再试或更换模型。",
+        ],
+        ["ia_error_cupo_chatgpt"] =
+        [
+            "You've reached the usage limit of your ChatGPT plan. See https://chatgpt.com/settings/usage",
+            "Has llegado al límite de uso de tu plan de ChatGPT. Míralo en https://chatgpt.com/settings/usage",
+            "Du hast das Nutzungslimit deines ChatGPT-Tarifs erreicht. Siehe https://chatgpt.com/settings/usage",
+            "Tu as atteint la limite d'utilisation de ton abonnement ChatGPT. Voir https://chatgpt.com/settings/usage",
+            "Atingiste o limite de utilização do teu plano ChatGPT. Vê em https://chatgpt.com/settings/usage",
+            "Hai raggiunto il limite di utilizzo del tuo piano ChatGPT. Vedi https://chatgpt.com/settings/usage",
+            "ChatGPT プランの使用上限に達しました。https://chatgpt.com/settings/usage をご確認ください。",
+            "已达到你的 ChatGPT 套餐用量上限。请查看 https://chatgpt.com/settings/usage",
+        ],
+        ["ia_error_no_elegible"] =
+        [
+            "Your ChatGPT account can't use its plan here (it needs Plus or Pro). Connect another way.",
+            "Tu cuenta de ChatGPT no puede usar su plan aquí (hace falta Plus o Pro). Conecta de otra manera.",
+            "Dein ChatGPT-Konto kann seinen Tarif hier nicht nutzen (Plus oder Pro nötig). Verbinde dich auf andere Weise.",
+            "Ton compte ChatGPT ne peut pas utiliser son abonnement ici (Plus ou Pro requis). Connecte-toi autrement.",
+            "A tua conta ChatGPT não pode usar o plano aqui (é preciso Plus ou Pro). Liga de outra maneira.",
+            "Il tuo account ChatGPT non può usare il piano qui (serve Plus o Pro). Collegati in un altro modo.",
+            "この ChatGPT アカウントではプランを利用できません（Plus または Pro が必要）。別の方法で接続してください。",
+            "你的 ChatGPT 账号无法在此使用套餐（需要 Plus 或 Pro）。请用其他方式连接。",
+        ],
+        ["ia_error_region"] =
+        [
+            "The AI service refused the request (it may not be available for your account or country). Connect another way.",
+            "El servicio de IA ha rechazado la petición (puede que no esté disponible para tu cuenta o tu país). Conecta de otra manera.",
+            "Der KI-Dienst hat die Anfrage abgelehnt (evtl. für dein Konto oder Land nicht verfügbar). Verbinde dich auf andere Weise.",
+            "Le service d'IA a refusé la requête (il n'est peut-être pas disponible pour ton compte ou ton pays). Connecte-toi autrement.",
+            "O serviço de IA recusou o pedido (pode não estar disponível para a tua conta ou país). Liga de outra maneira.",
+            "Il servizio IA ha rifiutato la richiesta (forse non è disponibile per il tuo account o paese). Collegati in un altro modo.",
+            "AIサービスがリクエストを拒否しました（アカウントまたは国によっては利用できない場合があります）。別の方法で接続してください。",
+            "AI 服务拒绝了请求（可能不适用于你的账号或国家/地区）。请用其他方式连接。",
+        ],
+        ["ia_error_denegado"] =
+        [
+            "Permission was not granted in the browser.", "No se dio el permiso en el navegador.", "Die Berechtigung wurde im Browser nicht erteilt.", "L'autorisation n'a pas été accordée dans le navigateur.",
+            "A permissão não foi dada no navegador.", "Il permesso non è stato concesso nel browser.", "ブラウザーで許可されませんでした。", "未在浏览器中授予权限。",
+        ],
+        ["ia_error_red"] =
+        [
+            "Couldn't reach your AI (no connection, or it took too long).", "No se ha podido llegar a tu IA (sin conexión, o ha tardado demasiado).", "Deine KI war nicht erreichbar (keine Verbindung oder zu langsam).", "Impossible de joindre ton IA (pas de connexion, ou trop lente).",
+            "Não foi possível chegar à tua IA (sem ligação, ou demorou demasiado).", "Impossibile raggiungere la tua IA (nessuna connessione, o troppo lenta).", "AIに接続できませんでした（接続なし、または時間がかかりすぎました）。", "无法连接到你的 AI（无网络或超时）。",
+        ],
+        ["ia_error_sin_conexion"] =
+        [
+            "No AI is connected yet.", "Todavía no hay ninguna IA conectada.", "Es ist noch keine KI verbunden.", "Aucune IA n'est encore connectée.",
+            "Ainda não há nenhuma IA ligada.", "Nessuna IA è ancora collegata.", "まだAIが接続されていません。", "尚未连接任何 AI。",
+        ],
+        ["ia_error_otro"] =
+        [
+            "Your AI answered with an error.", "Tu IA ha contestado con un error.", "Deine KI hat mit einem Fehler geantwortet.", "Ton IA a répondu par une erreur.",
+            "A tua IA respondeu com um erro.", "La tua IA ha risposto con un errore.", "AIがエラーを返しました。", "你的 AI 返回了错误。",
+        ],
+        ["ia_pensando"] =
+        [
+            "Thinking…", "Pensando…", "Denke nach…", "Je réfléchis…", "A pensar…", "Sto pensando…", "考え中…", "思考中…",
+        ],
+        ["ia_sin_consejo"] =
+        [
+            "Nothing to suggest this turn.", "Nada que aconsejar este turno.", "Kein Tipp für diesen Zug.", "Rien à conseiller ce tour-ci.",
+            "Nada a aconselhar neste turno.", "Niente da consigliare questo turno.", "このターンは特にアドバイスはありません。", "本回合没有建议。",
+        ],
+        ["col_ia"] =
+        [
+            "AI: {0}", "IA: {0}", "KI: {0}", "IA : {0}", "IA: {0}", "IA: {0}", "AI：{0}", "AI：{0}",
+        ],
+        ["col_ia_no"] =
+        [
+            "Connect your AI", "Conectar tu IA", "Deine KI verbinden", "Connecter ton IA", "Ligar a tua IA", "Collega la tua IA", "AIを接続", "连接你的 AI",
+        ],
+        ["ayuda_ia"] =
+        [
+            "The AI that writes the advice is yours: your ChatGPT plan, your OpenRouter account or your own key. Click to connect it or change it.",
+            "La IA que escribe los consejos es la tuya: tu plan de ChatGPT, tu cuenta de OpenRouter o tu propia clave. Pulsa para conectarla o cambiarla.",
+            "Die KI, die die Tipps schreibt, ist deine: dein ChatGPT-Tarif, dein OpenRouter-Konto oder dein eigener Schlüssel. Klicke, um sie zu verbinden oder zu ändern.",
+            "L'IA qui rédige les conseils est la tienne : ton abonnement ChatGPT, ton compte OpenRouter ou ta propre clé. Clique pour la connecter ou la changer.",
+            "A IA que escreve os conselhos é a tua: o teu plano ChatGPT, a tua conta OpenRouter ou a tua própria chave. Carrega para a ligar ou mudar.",
+            "L'IA che scrive i consigli è la tua: il tuo piano ChatGPT, il tuo account OpenRouter o la tua chiave. Clicca per collegarla o cambiarla.",
+            "アドバイスを書くAIはあなた自身のものです：ChatGPT プラン、OpenRouter アカウント、または自分のキー。クリックして接続・変更できます。",
+            "撰写建议的 AI 是你自己的：你的 ChatGPT 套餐、OpenRouter 账号或你自己的密钥。点击即可连接或更换。",
+        ],
+        ["col_consejo_turno"] =
+        [
+            "Advice: every turn", "Consejo: cada turno", "Tipp: jeden Zug", "Conseil : à chaque tour", "Conselho: todos os turnos", "Consiglio: ogni turno", "アドバイス：毎ターン", "建议：每回合",
+        ],
+        ["col_consejo_pulsar"] =
+        [
+            "Advice: on request", "Consejo: al pedirlo", "Tipp: auf Anfrage", "Conseil : à la demande", "Conselho: a pedido", "Consiglio: su richiesta", "アドバイス：リクエスト時", "建议：按需",
+        ],
+        ["col_consejo_apagado"] =
+        [
+            "Advice: off", "Consejo: apagado", "Tipp: aus", "Conseil : désactivé", "Conselho: desligado", "Consiglio: spento", "アドバイス：オフ", "建议：关",
+        ],
+        ["col_pedir_consejo"] =
+        [
+            "Ask for advice now", "Pedir consejo ahora", "Jetzt Tipp anfordern", "Demander un conseil", "Pedir conselho agora", "Chiedi un consiglio ora", "今すぐアドバイスを求める", "立即请求建议",
+        ],
+        ["ayuda_pedirconsejo"] =
+        [
+            "Asks your AI what to do with the board as it was at the start of this turn. Each press is one request to your AI.",
+            "Le pregunta a tu IA qué hacer con la mesa tal como estaba al empezar este turno. Cada pulsación es una pregunta a tu IA.",
+            "Fragt deine KI, was mit dem Spielfeld vom Beginn dieses Zuges zu tun ist. Jeder Klick ist eine Anfrage an deine KI.",
+            "Demande à ton IA quoi faire avec le plateau tel qu'il était au début de ce tour. Chaque clic est une requête à ton IA.",
+            "Pergunta à tua IA o que fazer com a mesa tal como estava no início deste turno. Cada clique é um pedido à tua IA.",
+            "Chiede alla tua IA cosa fare con il tavolo com'era all'inizio di questo turno. Ogni clic è una richiesta alla tua IA.",
+            "このターン開始時の盤面について、何をすべきかAIに尋ねます。1回押すごとにAIへのリクエストが1回発生します。",
+            "根据本回合开始时的战场询问你的 AI 该怎么做。每点一次就是向你的 AI 发出一次请求。",
+        ],
+        ["consejo_modo_turno"] =
+        [
+            "Advice every turn: at the start of your main phase your AI suggests what to play. It never plays for you and stays off in competitive events.",
+            "Consejo cada turno: al empezar tu fase principal, tu IA te sugiere qué jugar. Nunca juega por ti y no funciona en eventos competitivos.",
+            "Tipp in jedem Zug: Zu Beginn deiner Hauptphase schlägt deine KI vor, was du spielen sollst. Sie spielt nie für dich und bleibt in kompetitiven Events aus.",
+            "Conseil à chaque tour : au début de ta phase principale, ton IA suggère quoi jouer. Elle ne joue jamais à ta place et reste désactivée en événement compétitif.",
+            "Conselho em todos os turnos: no início da tua fase principal, a tua IA sugere o que jogar. Nunca joga por ti e não funciona em eventos competitivos.",
+            "Consiglio a ogni turno: all'inizio della tua fase principale la tua IA suggerisce cosa giocare. Non gioca mai al posto tuo e resta spento negli eventi competitivi.",
+            "毎ターンのアドバイス：メイン・フェイズ開始時にAIが何をプレイするか提案します。代わりに操作することはなく、競技イベントでは動作しません。",
+            "每回合建议：在你的主要阶段开始时，你的 AI 会建议该怎么打。它不会替你操作，在竞技赛事中不会启用。",
+        ],
+        ["consejo_modo_pulsar"] =
+        [
+            "Advice on request: press \"Ask for advice now\" in the column when you want it. Lethal and danger warnings still appear on their own.",
+            "Consejo al pedirlo: pulsa «Pedir consejo ahora» en la columna cuando lo quieras. Los avisos de letal y de peligro siguen saliendo solos.",
+            "Tipp auf Anfrage: Klicke in der Spalte auf \"Jetzt Tipp anfordern\". Warnungen zu tödlichem Schaden und Gefahr erscheinen weiterhin von selbst.",
+            "Conseil à la demande : clique sur \"Demander un conseil\" dans la colonne quand tu le veux. Les alertes de létal et de danger s'affichent toujours seules.",
+            "Conselho a pedido: carrega em \"Pedir conselho agora\" na coluna quando quiseres. Os avisos de letal e de perigo continuam a aparecer sozinhos.",
+            "Consiglio su richiesta: premi \"Chiedi un consiglio ora\" nella colonna quando lo vuoi. Gli avvisi di letale e di pericolo compaiono comunque da soli.",
+            "リクエスト時のアドバイス：必要なときに列の「今すぐアドバイスを求める」を押してください。リーサルと危険の警告は引き続き自動で表示されます。",
+            "按需建议：需要时点击侧栏中的「立即请求建议」。致命和危险提示仍会自动出现。",
+        ],
+        ["consejo_modo_no"] =
+        [
+            "Advice is off.", "Consejo apagado.", "Tipps sind aus.", "Conseil désactivé.", "Conselho desligado.", "Consiglio spento.", "アドバイスはオフです。", "建议已关闭。",
+        ],
+        ["sup_conecta_ia"] =
+        [
+            "To get advice, connect your AI: open the MTG Corner menu on the right edge and press \"{0}\".",
+            "Para tener consejos, conecta tu IA: abre el menú de MTG Corner del borde derecho y pulsa «{0}».",
+            "Für Tipps verbinde deine KI: Öffne das MTG-Corner-Menü am rechten Rand und klicke auf \"{0}\".",
+            "Pour avoir des conseils, connecte ton IA : ouvre le menu MTG Corner sur le bord droit et clique sur \"{0}\".",
+            "Para teres conselhos, liga a tua IA: abre o menu do MTG Corner na margem direita e carrega em \"{0}\".",
+            "Per avere consigli, collega la tua IA: apri il menu di MTG Corner sul bordo destro e premi \"{0}\".",
+            "アドバイスを受けるにはAIを接続してください：右端の MTG Corner メニューを開き「{0}」を押します。",
+            "要获得建议，请连接你的 AI：打开右边缘的 MTG Corner 菜单并点击「{0}」。",
+        ],
+        // ── La colección y los mazos como texto (2.0.0; ver Autonomo.CopiarColeccion) ──
+        ["col_copiar_coleccion"] =
+        [
+            "Copy my collection as text", "Copiar mi colección como texto", "Meine Sammlung als Text kopieren", "Copier ma collection en texte",
+            "Copiar a minha coleção como texto", "Copia la mia collezione come testo", "コレクションをテキストでコピー", "将我的收藏复制为文本",
+        ],
+        ["ayuda_copiarcoleccion"] =
+        [
+            "Reads your whole Arena collection (Arena must be open) and copies it as a text list, one card per line, ready to paste anywhere. It also saves it in Documents, in the \"MTG Corner\" folder. Nothing is sent anywhere.",
+            "Lee toda tu colección de Arena (Arena tiene que estar abierto) y la copia como una lista de texto, una carta por línea, lista para pegar donde quieras. También la guarda en Documentos, en la carpeta «MTG Corner». No se envía a ningún sitio.",
+            "Liest deine gesamte Arena-Sammlung (Arena muss geöffnet sein) und kopiert sie als Textliste, eine Karte pro Zeile, zum Einfügen an beliebiger Stelle. Sie wird auch unter Dokumente im Ordner \"MTG Corner\" gespeichert. Es wird nichts gesendet.",
+            "Lit toute ta collection Arena (Arena doit être ouvert) et la copie sous forme de liste, une carte par ligne, prête à coller où tu veux. Elle est aussi enregistrée dans Documents, dossier \"MTG Corner\". Rien n'est envoyé.",
+            "Lê toda a tua coleção do Arena (o Arena tem de estar aberto) e copia-a como lista de texto, uma carta por linha, pronta a colar onde quiseres. Também a guarda em Documentos, na pasta \"MTG Corner\". Nada é enviado.",
+            "Legge tutta la tua collezione di Arena (Arena deve essere aperto) e la copia come elenco di testo, una carta per riga, pronta da incollare dove vuoi. La salva anche in Documenti, nella cartella \"MTG Corner\". Non viene inviato nulla.",
+            "Arena のコレクション全体を読み取り（Arena を起動しておく必要があります）、1行1枚のテキストリストとしてコピーします。「ドキュメント」の「MTG Corner」フォルダーにも保存します。どこにも送信しません。",
+            "读取你的全部 Arena 收藏（需要打开 Arena），并复制为文本列表，每行一张牌，可粘贴到任何地方。同时保存到「文档」中的「MTG Corner」文件夹。不会发送到任何地方。",
+        ],
+        ["col_copiar_mazos"] =
+        [
+            "Copy my decks as text", "Copiar mis mazos como texto", "Meine Decks als Text kopieren", "Copier mes decks en texte",
+            "Copiar os meus baralhos como texto", "Copia i miei mazzi come testo", "デッキをテキストでコピー", "将我的套牌复制为文本",
+        ],
+        ["ayuda_copiarmazos"] =
+        [
+            "Copies the decks this program has seen (the one you are playing and the ones you opened or played while it was running) in Arena's import format. It also saves them in Documents, in the \"MTG Corner\" folder.",
+            "Copia los mazos que este programa ha visto (el que llevas ahora y los que has abierto o jugado con él en marcha) en el formato de importar de Arena. También los guarda en Documentos, en la carpeta «MTG Corner».",
+            "Kopiert die Decks, die dieses Programm gesehen hat (dein aktuelles und die, die du bei laufendem Programm geöffnet oder gespielt hast), im Importformat von Arena. Sie werden auch unter Dokumente im Ordner \"MTG Corner\" gespeichert.",
+            "Copie les decks que ce programme a vus (celui que tu joues et ceux que tu as ouverts ou joués pendant qu'il tournait) au format d'import d'Arena. Ils sont aussi enregistrés dans Documents, dossier \"MTG Corner\".",
+            "Copia os baralhos que este programa viu (o que estás a jogar e os que abriste ou jogaste com ele a correr) no formato de importação do Arena. Também os guarda em Documentos, na pasta \"MTG Corner\".",
+            "Copia i mazzi che questo programma ha visto (quello che stai giocando e quelli che hai aperto o giocato mentre era attivo) nel formato di importazione di Arena. Li salva anche in Documenti, nella cartella \"MTG Corner\".",
+            "このプログラムが確認したデッキ（現在使用中のものと、起動中に開いたりプレイしたりしたもの）を Arena のインポート形式でコピーします。「ドキュメント」の「MTG Corner」フォルダーにも保存します。",
+            "以 Arena 导入格式复制本程序见过的套牌（你正在使用的，以及程序运行时你打开或使用过的）。同时保存到「文档」中的「MTG Corner」文件夹。",
+        ],
+        ["col_leyendo_coleccion"] =
+        [
+            "Reading your collection from Arena…", "Leyendo tu colección de Arena…", "Deine Sammlung wird aus Arena gelesen…", "Lecture de ta collection dans Arena…",
+            "A ler a tua coleção do Arena…", "Sto leggendo la tua collezione da Arena…", "Arena からコレクションを読み取っています…", "正在从 Arena 读取你的收藏…",
+        ],
+        ["sup_coleccion_no"] =
+        [
+            "I couldn't read your collection. Arena has to be open and past the loading screen; try again in a moment.",
+            "No he podido leer tu colección. Arena tiene que estar abierto y pasada la pantalla de carga; prueba otra vez en un momento.",
+            "Ich konnte deine Sammlung nicht lesen. Arena muss geöffnet und fertig geladen sein; versuch es gleich noch einmal.",
+            "Je n'ai pas pu lire ta collection. Arena doit être ouvert et avoir fini de charger ; réessaie dans un instant.",
+            "Não consegui ler a tua coleção. O Arena tem de estar aberto e já carregado; tenta outra vez daqui a um momento.",
+            "Non sono riuscito a leggere la tua collezione. Arena deve essere aperto e aver finito di caricare; riprova tra un momento.",
+            "コレクションを読み取れませんでした。Arena を起動し、読み込みが終わってからもう一度お試しください。",
+            "无法读取你的收藏。需要打开 Arena 并完成加载；请稍后再试。",
+        ],
+        ["sup_coleccion_copiada"] =
+        [
+            "Collection copied: {0} different cards, {1} copies. Paste it wherever you want (Ctrl+V). Also saved in {2}",
+            "Colección copiada: {0} cartas distintas, {1} copias. Pégala donde quieras (Ctrl+V). También está guardada en {2}",
+            "Sammlung kopiert: {0} verschiedene Karten, {1} Exemplare. Füge sie ein, wo du willst (Strg+V). Auch gespeichert in {2}",
+            "Collection copiée : {0} cartes différentes, {1} exemplaires. Colle-la où tu veux (Ctrl+V). Aussi enregistrée dans {2}",
+            "Coleção copiada: {0} cartas diferentes, {1} cópias. Cola-a onde quiseres (Ctrl+V). Também está guardada em {2}",
+            "Collezione copiata: {0} carte diverse, {1} copie. Incollala dove vuoi (Ctrl+V). Salvata anche in {2}",
+            "コレクションをコピーしました：{0} 種類、{1} 枚。好きな場所に貼り付けてください（Ctrl+V）。保存先：{2}",
+            "收藏已复制：{0} 种牌，共 {1} 张。可粘贴到任何地方（Ctrl+V）。同时保存在 {2}",
+        ],
+        ["sup_coleccion_guardada"] =
+        [
+            "Collection saved: {0} different cards, {1} copies. It is in {2}",
+            "Colección guardada: {0} cartas distintas, {1} copias. Está en {2}",
+            "Sammlung gespeichert: {0} verschiedene Karten, {1} Exemplare. Sie liegt in {2}",
+            "Collection enregistrée : {0} cartes différentes, {1} exemplaires. Elle est dans {2}",
+            "Coleção guardada: {0} cartas diferentes, {1} cópias. Está em {2}",
+            "Collezione salvata: {0} carte diverse, {1} copie. Si trova in {2}",
+            "コレクションを保存しました：{0} 種類、{1} 枚。保存先：{2}",
+            "收藏已保存：{0} 种牌，共 {1} 张。位置：{2}",
+        ],
+        ["sup_mazos_no"] =
+        [
+            "I haven't seen any of your decks yet. Open or play a deck in Arena with this program running and try again.",
+            "Todavía no he visto ninguno de tus mazos. Abre o juega un mazo en Arena con este programa en marcha y prueba otra vez.",
+            "Ich habe noch keines deiner Decks gesehen. Öffne oder spiele ein Deck in Arena, während dieses Programm läuft, und versuch es erneut.",
+            "Je n'ai encore vu aucun de tes decks. Ouvre ou joue un deck dans Arena avec ce programme lancé, puis réessaie.",
+            "Ainda não vi nenhum dos teus baralhos. Abre ou joga um baralho no Arena com este programa a correr e tenta outra vez.",
+            "Non ho ancora visto nessuno dei tuoi mazzi. Apri o gioca un mazzo in Arena con questo programma attivo e riprova.",
+            "まだデッキを確認できていません。このプログラムを起動した状態で Arena でデッキを開くかプレイしてから、もう一度お試しください。",
+            "我还没有见过你的任何套牌。请在本程序运行时于 Arena 中打开或使用一副套牌，然后再试。",
+        ],
+        ["sup_mazos_copiados"] =
+        [
+            "{0} decks copied in Arena's import format. Paste them wherever you want (Ctrl+V). Also saved in {1}",
+            "{0} mazos copiados en el formato de importar de Arena. Pégalos donde quieras (Ctrl+V). También están guardados en {1}",
+            "{0} Decks im Importformat von Arena kopiert. Füge sie ein, wo du willst (Strg+V). Auch gespeichert in {1}",
+            "{0} decks copiés au format d'import d'Arena. Colle-les où tu veux (Ctrl+V). Aussi enregistrés dans {1}",
+            "{0} baralhos copiados no formato de importação do Arena. Cola-os onde quiseres (Ctrl+V). Também estão guardados em {1}",
+            "{0} mazzi copiati nel formato di importazione di Arena. Incollali dove vuoi (Ctrl+V). Salvati anche in {1}",
+            "{0} 個のデッキを Arena のインポート形式でコピーしました。好きな場所に貼り付けてください（Ctrl+V）。保存先：{1}",
+            "已按 Arena 导入格式复制 {0} 副套牌。可粘贴到任何地方（Ctrl+V）。同时保存在 {1}",
+        ],
+        ["sup_mazos_guardados"] =
+        [
+            "{0} decks saved in {1}", "{0} mazos guardados en {1}", "{0} Decks gespeichert in {1}", "{0} decks enregistrés dans {1}",
+            "{0} baralhos guardados em {1}", "{0} mazzi salvati in {1}", "{0} 個のデッキを保存しました：{1}", "已保存 {0} 副套牌：{1}",
+        ],
         ["col_consejo_no"] =
         [
             "Advice each turn (experimental): off", "Consejo por turno (experimental): no", "Tipp pro Zug (experimentell): aus", "Conseil à chaque tour (expérimental) : non",

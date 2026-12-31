@@ -1,0 +1,66 @@
+name: Companion autónomo (canal de prueba)
+
+# EL CANAL DE PRUEBA DE LA VERSIÓN AUTÓNOMA (rama `autonomo`, ver AUTONOMO.md).
+#
+# Compila el mismo proyecto y lo deja en un release APARTE, `companion`, con
+# otro nombre de fichero (MtgCornerArenaCompanion.exe). NO TOCA `latest` ni los
+# `v<versión>`, que son los del programa público y los publica build.yml sólo
+# desde main o master.
+#
+# El release va marcado como «pre-release»: así GitHub no lo enseña como el
+# último del repositorio ni lo devuelve en /releases/latest.
+
+on:
+  push:
+    branches: [autonomo]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Compilar, autocontenido y en un solo fichero
+        shell: pwsh
+        run: |
+          dotnet publish -c Release -r win-x64 -p:SelfContained=true -p:PublishSingleFile=true -o dist
+          if ($LASTEXITCODE -ne 0) { throw "no compiló" }
+          if (-not (Test-Path dist/MtgCornerArenaBridge.exe)) { throw "no se generó el .exe" }
+          Move-Item dist/MtgCornerArenaBridge.exe dist/MtgCornerArenaCompanion.exe
+          $h = (Get-FileHash dist/MtgCornerArenaCompanion.exe -Algorithm SHA256).Hash
+          "$h  MtgCornerArenaCompanion.exe" | Out-File -Encoding utf8 dist/SHA256.txt
+          Copy-Item LICENSE dist/LICENCIA-GPLv3.txt
+          Write-Host "$h  $([math]::Round((Get-Item dist/MtgCornerArenaCompanion.exe).Length / 1MB, 1)) MB"
+
+      - name: Publicar en el release "companion"
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = "$(([xml](Get-Content MtgaCompanion.csproj)).Project.PropertyGroup.Version | Where-Object { $_ })".Trim()
+          $notas = "MTG Corner Arena Companion $v (test channel). A coach for MTG Arena that uses YOUR OWN AI: Continue with ChatGPT, OpenRouter or your own API key. No MTG Corner account and no MTG Corner server. One .exe, nothing to install. GPLv3; SHA256 in SHA256.txt."
+          if (gh release view companion 2>$null) {
+            gh release upload companion dist/MtgCornerArenaCompanion.exe dist/LICENCIA-GPLv3.txt dist/SHA256.txt --clobber
+            gh release edit companion --draft=false --prerelease --title "MTG Corner Arena Companion (test)" --notes $notas --target ${{ github.sha }}
+          } else {
+            gh release create companion dist/MtgCornerArenaCompanion.exe dist/LICENCIA-GPLv3.txt dist/SHA256.txt `
+              --prerelease --title "MTG Corner Arena Companion (test)" --notes $notas --target ${{ github.sha }}
+          }
+
+      - name: Comprobar que la descarga responde
+        shell: pwsh
+        run: |
+          $url = "https://github.com/${{ github.repository }}/releases/download/companion/MtgCornerArenaCompanion.exe"
+          foreach ($intento in 1..12) {
+            try { if ((Invoke-WebRequest -Uri $url -Method Head -MaximumRedirection 5 -ErrorAction Stop).StatusCode -eq 200) { Write-Host "Descarga en marcha: $url"; exit 0 } } catch { }
+            Start-Sleep -Seconds 10
+          }
+          Write-Host "::error::$url no responde 200"; exit 1

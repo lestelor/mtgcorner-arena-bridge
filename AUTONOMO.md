@@ -171,3 +171,27 @@ Para anunciarla cuando haya programa, en el repositorio de la web, fichero `lib/
 
 Si la versión final hace algo distinto de lo que dice la página, cambiar sus textos
 (`_local/scripts/textos-companion-2026-12-31.mjs`, en los ocho idiomas).
+
+## 7. Estado (2026-12-31, en el ordenador con el SDK de .NET y Arena)
+
+Hecho en la rama `autonomo`, compila y probado sin partida:
+
+- **Los datos de carta salen de la base de Arena, sin red** (`CartasLocales.cs`). Comprobado: la base trae coste
+  (`OldSchoolManaText`), tipos, fuerza y cada habilidad en inglés con la redacción de Scryfall. No hace falta Scryfall.
+- **Las cuentas** (`MesaConsejo.cs`): `lib/mesaConsejo.ts` pasado entero.
+- **La IA de la persona** (`Ia.cs`): las tres maneras, guardado con DPAPI en `ia.dat`, lectura según llega,
+  repetición con el doble si sale cortada y JSON leído con tolerancia.
+- **Consejo de turno y mulligan** (`ConsejoLocal.cs`), con los textos del servidor.
+- **Entradas** (`Autonomo.cs`): sin argumentos, la ventana de configuración; `--residente`, el modo de fondo.
+  El programa de antes queda detrás de `--clasico`. Tres modos de consejo: cada turno, al pedirlo, apagado.
+- **Talleres:** `--probar-cartas <grp…>`, `--probar-ia`, `--probar-turno mano=… mia=… rival=… [preguntar]`.
+- **Canal de prueba:** `.github/workflows/companion.yml` publica `MtgCornerArenaCompanion.exe` en el release
+  `companion` (pre-release) al subir esta rama. No toca `latest`.
+
+Falta: probar las tres conexiones con cuentas de verdad (sobre todo ChatGPT desde España), una partida entera,
+y poner la descarga en la web (`DESCARGA_COMPANION` y `COMPANION_ANUNCIADO`).
+
+Probado por el dueño el 2026-12-31 en partida: **Continue with ChatGPT funciona desde España** (plan de pago,
+respuesta en unos 2 s). Tras su prueba: el consejo anterior se queda a la vista junto al nuevo, una respuesta
+sólo se descarta si hay otra pregunta más nueva, y dos filas nuevas en la columna copian la colección y los
+mazos vistos como texto (portapapeles y Documentos\MTG Corner). Taller: `--probar-exportar`.

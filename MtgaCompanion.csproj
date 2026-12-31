@@ -37,7 +37,7 @@
       AL PUBLICAR UN CAMBIO, SUBIR ESTE NÚMERO. Si no, el release versionado se
       pisa a sí mismo con contenido distinto y la comparación miente.
     -->
-    <Version>1.26.5</Version>
+    <Version>2.0.0</Version>
 
     <!-- Autocontenido: quien lo descarga no necesita instalar el .NET runtime. -->
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
@@ -71,6 +71,10 @@
        así que la opción de licencia del programa la deja al lado cuando alguien la quiera. -->
   <ItemGroup>
     <EmbeddedResource Include="LICENSE" LogicalName="LICENCIA-GPLv3.txt" />
+    <!-- Las figuras de los tres entrenadores, dentro: la version autonoma no baja nada de nuestra web. -->
+    <EmbeddedResource Include="entrenadores/entrenador-amable.png" LogicalName="entrenador-amable.png" />
+    <EmbeddedResource Include="entrenadores/entrenador-directo.png" LogicalName="entrenador-directo.png" />
+    <EmbeddedResource Include="entrenadores/entrenador-sargento.png" LogicalName="entrenador-sargento.png" />
   </ItemGroup>
 
   <ItemGroup>
