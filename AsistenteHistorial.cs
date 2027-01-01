@@ -383,6 +383,7 @@ internal static partial class Asistente
     {
         abierto = null; mazoElegido = -1;
         ideaSuelta = idea;
+        nombreSuelto = "";
         comodinesVistos = deTaller ? [115, 86, 5, 7] : Program.CasaComodines();
         creadorFormato = formato;
         creadorDesde = Paso.Recomendados;
@@ -392,21 +393,7 @@ internal static partial class Asistente
     private static void PintarRecomendados(IntPtr hdc, int bx, int bw, int y0, int yBotones, int altoBoton, int W)
     {
         // ── el tipo de juego ──
-        int altoChip = S(30), x = bx, yChip = y0;
-        foreach (var f in Program.FORMATOS_DE_MAZO)
-        {
-            var ancho = AnchoDe(hdc, fBoton, f.Nombre) + S(26);
-            if (x + ancho > bx + bw) { x = bx; yChip += altoChip + S(6); }
-            var r = new RECT { Left = x, Top = yChip, Right = x + ancho, Bottom = yChip + altoChip };
-            var esEste = f.Id == recoFormato;
-            var vivo = zonas.Count == bajoRaton;
-            FillRect(hdc, ref r, esEste ? pAmbar : vivo ? pCampoVivo : pCampo);
-            Escribir(hdc, fBoton, esEste ? SOBRE_AMBAR : TEXTO, f.Nombre, x, yChip, ancho, altoChip, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-            var cual = f.Id;
-            zonas.Add(new Zona(r, () => { recoFormato = cual; mensaje = ""; PedirRecomendados(cual); Repintar(); }));
-            x += ancho + S(6);
-        }
-        var y = yChip + altoChip + S(16);
+        var y = FilaDeFormatos(hdc, bx, bw, y0, recoFormato, cual => { recoFormato = cual; mensaje = ""; PedirRecomendados(cual); Repintar(); }) + S(16);
 
         var datos = recoDe.GetValueOrDefault(recoFormato);
         var ganadores = datos?.Ganadores ?? [];
@@ -464,7 +451,8 @@ internal static partial class Asistente
             var yl = y;
             if (ganadores.Count > 0)
             {
-                Cabecera(bx, wl, ref yl, Textos.T("reco_ganan"), null);
+                // El porcentaje de victorias sólo lo hay en Standard: en los demás vienen por partidas jugadas, y «los que más ganan» no sería verdad.
+                Cabecera(bx, wl, ref yl, Textos.T(ganadores.Any(m => m.Victorias is not null) ? "reco_ganan" : "reco_jugados"), null);
                 foreach (var m in ganadores)
                 {
                     var trozos = new List<string>();

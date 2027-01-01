@@ -453,3 +453,23 @@ todas las pantallas menos el inicio. Donde arriba se dice "busto", ya no lo es.
 fondo de tu biblioteca)", porque el dueño no la reconoció, y las cartas que se pueden jugar como tierra por su otra cara
 (`CartasLocales.ValenDeTierra`, LinkedFaceType 10) cuentan como tierra en el veredicto, las probabilidades y la pregunta
 a la IA. Taller: `--probar-mano grp,grp,… [mulligans]`.
+
+## 2.1.2 (2027-01-01): la web ya recibe el mazo
+
+- `CONSTRUCTOR_LISTO = true`: el constructor de mtgcorner.com lee el paquete y la dirección de mazos recomendados
+  ya contesta.
+- «Los que más ganan» sólo se titula así donde la fuente da el porcentaje de victorias (Standard). En los demás
+  formatos vienen ordenados por partidas jugadas y el título es «Los más jugados».
+- Los combos a una carta ya no recomiendan piezas que no se pueden tener en Arena: además de la base del juego se
+  mira si el combo vale en Brawl según Commander Spellbook.
+- Al crear un mazo, la idea es opcional: en blanco, la IA elige colores y estrategia con lo que la persona tiene, y el
+  mazo se llama como su comandante (o "Mazo nuevo"). Hay casilla para ponerle nombre, también opcional.
+- El formato se elige de un toque: en el creador están los siete a la vista (`FilaDeFormatos`, la misma fila de los
+  recomendados) y en la ficha de un mazo sale un desplegable. Antes se iba pasando de uno en uno.
+- **El creador funciona sin MTG Arena en el ordenador.** Antes descartaba todas las cartas, porque sólo las reconocía
+  por la base del juego, y decía "tu IA no me ha dado nada". Ahora las reconoce por Scryfall (está en Arena la que vale
+  en Timeless). Sin la colección, que también sale del juego, avisa de que puede llevar cartas que no se tienen.
+- **"Mejorarlo en la web" también sin Arena.** El paquete sólo llevaba las cartas con número de Arena, así que desde un
+  ordenador sin el juego llegaba vacío. Ahora las demás van por su nombre (`set` y `numero` a null), y el mazo lleva
+  además su `formato` apuntado y `mazo.comandante` cuando se sabe (campo nuevo, opcional).
+- "Copiar los mazos" incluye también los hechos o pegados en el programa, no sólo los vistos en Arena.

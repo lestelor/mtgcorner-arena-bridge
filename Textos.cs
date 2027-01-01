@@ -3517,13 +3517,8 @@ internal static class Textos
         ],
         ["creador_dice_idea"] =
         [
-            "Tell me the idea and the format, and your AI builds the whole deck with cards that exist in Arena. I check every card before saving it.", "Dime la idea y el formato, y tu IA monta el mazo entero con cartas que existen en Arena. Compruebo cada carta antes de guardarlo.", "Nenn mir die Idee und das Format, und deine KI baut das ganze Deck mit Karten, die es in Arena gibt. Ich prüfe jede Karte vor dem Speichern.", "Donne-moi l'idée et le format, et ton IA construit le deck entier avec des cartes qui existent dans Arena. Je vérifie chaque carte avant de l'enregistrer.",
-            "Diz-me a ideia e o formato, e a tua IA monta o baralho inteiro com cartas que existem no Arena. Verifico cada carta antes de o guardar.", "Dimmi l'idea e il formato, e la tua IA costruisce l'intero mazzo con carte che esistono in Arena. Controllo ogni carta prima di salvarlo.", "アイデアとフォーマットを教えてください。あなたの AI が Arena に存在するカードでデッキ全体を組みます。保存前に全カードを確認します。", "告诉我想法和赛制，你的 AI 会用 Arena 中存在的牌组出整副套牌。保存前我会逐张检查。",
-        ],
-        ["creador_formato"] =
-        [
-            "Format: {0}", "Formato: {0}", "Format: {0}", "Format : {0}",
-            "Formato: {0}", "Formato: {0}", "フォーマット：{0}", "赛制：{0}",
+            "Pick the format and, if you like, tell me your idea. Leave it blank and your AI chooses. I check every card before saving the deck.", "Elige el formato y, si quieres, cuéntame tu idea. Si la dejas en blanco, elige tu IA. Compruebo cada carta antes de guardar el mazo.", "Wähle das Format und, wenn du magst, nenn mir deine Idee. Lässt du sie leer, entscheidet deine KI. Ich prüfe jede Karte vor dem Speichern.", "Choisis le format et, si tu veux, donne-moi ton idée. Si tu la laisses vide, ton IA choisit. Je vérifie chaque carte avant d'enregistrer le deck.",
+            "Escolhe o formato e, se quiseres, conta-me a tua ideia. Se a deixares em branco, a tua IA escolhe. Verifico cada carta antes de guardar o baralho.", "Scegli il formato e, se vuoi, dimmi la tua idea. Se la lasci vuota, sceglie la tua IA. Controllo ogni carta prima di salvare il mazzo.", "フォーマットを選び、希望があればアイデアを教えてください。空欄なら AI が決めます。保存前に全カードを確認します。", "选择赛制，如果愿意，也可以告诉我你的想法。留空则由你的 AI 决定。保存前我会逐张检查。",
         ],
         ["creador_comodines"] =
         [
@@ -3770,10 +3765,20 @@ internal static class Textos
             "What your AI is thinking", "Lo que va pensando tu IA", "Was deine KI gerade denkt", "Ce que pense ton IA",
             "O que a tua IA vai pensando", "Cosa sta pensando la tua IA", "AI が考えていること", "你的 AI 正在想什么",
         ],
+        ["creador_nombre"] =
+        [
+            "Name (optional)", "Nombre (opcional)", "Name (optional)", "Nom (facultatif)",
+            "Nome (opcional)", "Nome (facoltativo)", "名前（任意）", "名称（可选）",
+        ],
+        ["creador_sin_base"] =
+        [
+            "I can't find MTG Arena on this computer, and I couldn't look the cards up on Scryfall either. Try again in a moment.", "No encuentro MTG Arena en este ordenador y tampoco he podido consultar las cartas en Scryfall. Prueba otra vez en un momento.", "Ich finde MTG Arena auf diesem Computer nicht und konnte die Karten auch nicht bei Scryfall nachschlagen. Versuch es gleich noch einmal.", "Je ne trouve pas MTG Arena sur cet ordinateur et je n'ai pas pu consulter les cartes sur Scryfall non plus. Réessaie dans un instant.",
+            "Não encontro o MTG Arena neste computador e também não consegui consultar as cartas no Scryfall. Tenta outra vez daqui a pouco.", "Non trovo MTG Arena su questo computer e non sono riuscito nemmeno a cercare le carte su Scryfall. Riprova tra un momento.", "このパソコンに MTG Arena が見つからず、Scryfall でもカードを確認できませんでした。少し待ってからもう一度お試しください。", "在这台电脑上找不到 MTG Arena，也无法在 Scryfall 上查询卡牌。请稍后再试。",
+        ],
         ["creador_idea_cero"] =
         [
-            "Your idea: colours, style, cards you want in", "Tu idea: colores, estilo, cartas que quieres dentro", "Deine Idee: Farben, Stil, Karten, die rein sollen", "Ton idée : couleurs, style, cartes à inclure",
-            "A tua ideia: cores, estilo, cartas que queres lá dentro", "La tua idea: colori, stile, carte che vuoi dentro", "アイデア：色、スタイル、入れたいカード", "你的想法：颜色、风格、想放进去的牌",
+            "Your idea (optional): colours, style, cards you want in", "Tu idea (opcional): colores, estilo, cartas que quieres dentro", "Deine Idee (optional): Farben, Stil, Karten, die rein sollen", "Ton idée (facultatif) : couleurs, style, cartes à inclure",
+            "A tua ideia (opcional): cores, estilo, cartas que queres lá dentro", "La tua idea (facoltativa): colori, stile, carte che vuoi dentro", "アイデア（任意）：色、スタイル、入れたいカード", "你的想法（可选）：颜色、风格、想放进去的牌",
         ],
         ["creador_ejemplos"] =
         [
@@ -3914,6 +3919,11 @@ internal static class Textos
         [
             "The ones that win most", "Los que más ganan", "Die erfolgreichsten", "Ceux qui gagnent le plus",
             "Os que mais ganham", "Quelli che vincono di più", "勝率の高いデッキ", "胜率最高",
+        ],
+        ["reco_jugados"] =
+        [
+            "The most played", "Los más jugados", "Die meistgespielten", "Les plus joués",
+            "Os mais jogados", "I più giocati", "使用率の高いデッキ", "使用最多",
         ],
         ["reco_tuyos"] =
         [

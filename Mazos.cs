@@ -52,13 +52,29 @@ internal static partial class Program
 
     internal static FormatoDeMazo? FormatoPorId(string? id) => FORMATOS_DE_MAZO.FirstOrDefault(f => f.Id == id);
     internal static string CasaNombreDeFormato(string? id) => FormatoPorId(id)?.Nombre ?? "";
-    internal static string CasaSiguienteFormato(string? id) =>
-        FORMATOS_DE_MAZO[(Array.FindIndex(FORMATOS_DE_MAZO, f => f.Id == id) + 1) % FORMATOS_DE_MAZO.Length].Id;
 
     // ── las cartas de Arena, por su nombre ────────────────────────────────
 
     private static Dictionary<string, (int Grp, string Nombre)>? cartasPorNombre;
     private static readonly object candadoNombres = new();
+    /// <summary>Hasta cuándo no se vuelve a buscar la base del juego, si no estaba.</summary>
+    private static DateTime sinBaseHasta = DateTime.MinValue;
+
+    /// <summary>¿Se puede leer la base de cartas del juego? Sin MTG Arena en este ordenador, no.</summary>
+    private static bool HayBaseDeCartas => CartaPorNombre("Forest") is not null;
+
+    /// <summary>
+    /// La carta que se llama así: por la base del juego o, SIN EL JUEGO EN ESTE
+    /// ORDENADOR (el usuario, 2027-01-01: el creador «no ha creado nada» en un
+    /// portátil sin Arena, porque todas las cartas se descartaban), por su ficha
+    /// de Scryfall. Está en Arena la que vale en Timeless, que las admite todas.
+    /// </summary>
+    private static (int Grp, string Nombre)? Conocida(string nombre, Dictionary<string, MazoLocal.Ficha>? deFuera)
+    {
+        if (CartaPorNombre(nombre) is { } deArena) return deArena;
+        if (deFuera is not null && deFuera.TryGetValue(nombre, out var ficha) && ficha.Legal?.Contains("timeless") == true) return (0, ficha.Nombre);
+        return null;
+    }
 
     /// <summary>Un nombre para comparar: en minúsculas y con el apóstrofo recto.</summary>
     internal static string ClaveDeNombre(string n) => n.Trim().Replace('\u2019', '\'').ToLowerInvariant();
@@ -76,6 +92,7 @@ internal static partial class Program
         {
             if (cartasPorNombre is null)
             {
+                if (DateTime.UtcNow < sinBaseHasta) return null;
                 var nuevo = new Dictionary<string, (int Grp, string Nombre)>();
                 var peso = new Dictionary<string, int>();
                 try
@@ -91,7 +108,7 @@ internal static partial class Program
                 }
                 catch { /* sin base: abajo */ }
                 // Vacío (Arena no está instalado o no se pudo leer): no se guarda, y se reintenta la próxima vez.
-                if (nuevo.Count == 0) return null;
+                if (nuevo.Count == 0) { sinBaseHasta = DateTime.UtcNow.AddSeconds(15); return null; }
                 cartasPorNombre = nuevo;
             }
             indice = cartasPorNombre;
@@ -245,7 +262,7 @@ internal static partial class Program
     private static string? CaraDe(MazoUnido m, Dictionary<int, ExtraDeCarta> extra)
     {
         if (ComandanteDe(m, extra) is { } c) return c;
-        return m.Cartas.Where(x => !(extra.TryGetValue(x.Grp, out var e) && e.Tipos.Contains(",5,")))
+        return m.Cartas.Where(x => !BASICAS.Contains(x.Nombre) && !(extra.TryGetValue(x.Grp, out var e) && e.Tipos.Contains(",5,")))
             .OrderByDescending(x => extra.TryGetValue(x.Grp, out var e) ? (e.Legendaria ? 10 : 0) + e.Rareza : 0).ThenByDescending(x => x.N)
             .Select(x => x.Nombre).FirstOrDefault();
     }
@@ -307,8 +324,10 @@ internal static partial class Program
     /// </summary>
     internal static MazoAbierto CasaConFichas(MazoAbierto m, Dictionary<string, MazoLocal.Ficha> fichas)
     {
+        // Sin la base del juego, que una carta esté en Arena lo dice Scryfall: la que vale en Timeless.
+        var sinBase = !HayBaseDeCartas;
         var cartas = m.Cartas.Select(c => c.Grp > 0 || !fichas.TryGetValue(c.Nombre, out var f) || f.Tipo is null ? c
-            : c with { Grupo = c.Grupo == "comandante" ? c.Grupo : GrupoDe(f.Tipo), Coste = f.Coste ?? "", Cmc = CartasLocales.Cmc(f.Coste ?? ""), Identidad = f.Identidad ?? "" }).ToList();
+            : c with { Grupo = c.Grupo == "comandante" ? c.Grupo : GrupoDe(f.Tipo), Coste = f.Coste ?? "", Cmc = CartasLocales.Cmc(f.Coste ?? ""), Identidad = f.Identidad ?? "", EnArena = sinBase && f.Legal?.Contains("timeless") == true }).ToList();
         var formato = m.Formato;
         if (formato.Length == 0)
         {
@@ -722,13 +741,20 @@ internal static partial class Program
     /// si no se quieren gastar comodines, ya se tienen.
     /// </summary>
     internal static async Task<Propuesta> CasaProponer(int indice, string formatoId, string idea, bool conComodines, Action<string> progreso, CancellationToken ct,
-        Action<string>? razonar = null)
+        Action<string>? razonar = null, string? nombre = null)
     {
         static Propuesta Mal(string porque) => new(false, porque, [], -1, [], false);
         if (Ia.Actual is null) return Mal(Textos.T("creador_sin_ia"));
         var formato = FormatoPorId(formatoId) ?? FORMATOS_DE_MAZO.First(f => f.Id == "historic");
         var mazo = indice >= 0 ? CasaAbrir(indice) : null;
         var unido = MazoDeCasaEn(indice);
+        var conBase = HayBaseDeCartas;
+        if (!conBase && mazo is not null)
+        {
+            try { mazo = CasaConFichas(mazo, await MazoLocal.PorNombre(mazo.Cartas.Select(c => c.Nombre), ct)); }
+            catch (OperationCanceledException) { throw; }
+            catch { /* sin fichas: con los nombres */ }
+        }
         var crear = mazo is null || mazo.Total < formato.Cartas * 0.6;
         idea = Regex.Replace(idea ?? "", @"\s+", " ").Trim();
         if (idea.Length > 400) idea = idea[..400];
@@ -749,6 +775,7 @@ internal static partial class Program
         // La identidad en la que hay que quedarse: la del comandante, o los colores que ya lleva el mazo.
         string? identidad = null;
         if (formato.Comandante && mazo?.Comandante is { } com && CartaPorNombre(com) is { } cc && Extra([cc.Grp]).TryGetValue(cc.Grp, out var ec)) identidad = ec.Identidad;
+        else if (formato.Comandante && !conBase && mazo?.Cartas.FirstOrDefault(c => c.Grupo == "comandante")?.Identidad is { Length: > 0 } suIdentidad) identidad = suIdentidad;
         else if (!formato.Comandante && mazo is not null && !crear) identidad = string.Concat(mazo.Cartas.Where(c => c.Grupo != "tierras").SelectMany(c => c.Identidad).Distinct());
 
         // Lo que tiene y puede entrar: de su colección, en esos colores y que no esté ya en el mazo.
@@ -778,6 +805,9 @@ internal static partial class Program
         p.AppendLine($"FORMAT: {reglas} Only cards that exist on MTG Arena and are legal in {formato.Nombre}.");
         if (mazo?.Comandante is { } comandante && formato.Comandante) p.AppendLine($"COMMANDER: {comandante} (colour identity: {(identidad is { Length: > 0 } ? identidad : "colourless")}).");
         if (idea.Length > 0) p.AppendLine($"WHAT THE PLAYER WANTS: {idea}");
+        else if (mazo is not { Cartas.Count: > 0 })
+            p.AppendLine("THE PLAYER HAS NO PREFERENCE: you choose the colours and the strategy. Pick the strongest deck for this format that "
+                + (tengo is null ? "can be built with widely played cards." : "the cards the player owns can support."));
         if (!crear)
         {
             p.AppendLine("TASK: improve the deck below with a few swaps. PRIORITIES, in this order: 1) complete the combos the deck is one card away from, 2) add cards that synergise with what the deck already does and cut the cards that do not, 3) fix the mana curve and the land count.");
@@ -837,7 +867,16 @@ internal static partial class Program
             if (json["summary"]?.ToString() is { Length: > 0 } r) resumen = r.Trim();
             progreso(Textos.T("creador_comprobando"));
 
-            if (crear) return await MontarMazoEntero(json, mazo, unido, formato, idea, resumen, tengo, conComodines, comodines, ct);
+            if (crear) return await MontarMazoEntero(json, mazo, unido, formato, idea, nombre, resumen, tengo, conComodines, comodines, ct);
+
+            // Sin la base del juego, las que entran se reconocen por su ficha de Scryfall.
+            Dictionary<string, MazoLocal.Ficha>? deFuera = null;
+            if (!conBase)
+            {
+                var entran = (json["changes"] as JsonArray ?? []).Select(cambio => cambio?["in"]?.ToString().Trim() ?? "").Where(t => t.Length > 0).ToList();
+                deFuera = await MazoLocal.PorNombre(entran, ct);
+                if (deFuera.Count == 0 && entran.Count > 0) return Mal(Textos.T("creador_sin_base"));
+            }
 
             // Cada cambio: la que sale tiene que estar, la que entra tiene que existir en Arena, no estar ya y caber en los colores.
             var candidatos = new List<(string Sale, (int Grp, string Nombre) Entra, string PorQue)>();
@@ -846,12 +885,14 @@ internal static partial class Program
                 var sale = x?["out"]?.ToString().Trim() ?? "";
                 var entra = x?["in"]?.ToString().Trim() ?? "";
                 if (entra.Length == 0 || sale.Length == 0) continue;
-                if (CartaPorNombre(entra) is not { } carta) { descartadas.Add($"{entra} ({Textos.T("creador_no_arena")})"); continue; }
+                if (Conocida(entra, deFuera) is not { } carta) { descartadas.Add($"{entra} ({Textos.T("creador_no_arena")})"); continue; }
                 var laQueSale = mazo!.Cartas.FirstOrDefault(c => ClaveDeNombre(c.Nombre) == ClaveDeNombre(sale) || ClaveDeNombre(c.Nombre.Split(" // ")[0]) == ClaveDeNombre(sale.Split(" // ")[0]));
                 if (laQueSale is null || laQueSale.Grupo == "comandante") continue;
                 if (enMazo.Contains(ClaveDeNombre(carta.Nombre)) && formato.Unica) continue;
                 if (cambios.Any(c => c.Entra == carta.Nombre || c.Sale == laQueSale.Nombre) || candidatos.Any(c => c.Entra.Nombre == carta.Nombre || c.Sale == laQueSale.Nombre)) continue;
                 if (identidad is not null && formato.Comandante && Extra([carta.Grp]).TryGetValue(carta.Grp, out var e) && !e.Identidad.All(identidad.Contains))
+                { descartadas.Add($"{carta.Nombre} ({Textos.T("creador_no_color")})"); continue; }
+                if (identidad is not null && formato.Comandante && carta.Grp == 0 && deFuera?.GetValueOrDefault(entra)?.Identidad is { } susColores && !susColores.All(identidad.Contains))
                 { descartadas.Add($"{carta.Nombre} ({Textos.T("creador_no_color")})"); continue; }
                 candidatos.Add((laQueSale.Nombre, carta, x?["why"]?.ToString().Trim() ?? ""));
             }
@@ -889,31 +930,43 @@ internal static partial class Program
     /// Arena, es legal, cabe en los colores, se tiene o hay comodín), se ajusta
     /// al tamaño del formato con tierras básicas y se guarda como mazo propio.
     /// </summary>
-    private static async Task<Propuesta> MontarMazoEntero(JsonNode json, MazoAbierto? semilla, MazoUnido? unido, FormatoDeMazo formato, string idea, string resumen,
+    private static async Task<Propuesta> MontarMazoEntero(JsonNode json, MazoAbierto? semilla, MazoUnido? unido, FormatoDeMazo formato, string idea, string? nombrePuesto, string resumen,
         Dictionary<string, int>? tengo, bool conComodines, int[] comodines, CancellationToken ct)
     {
         var descartadas = new List<string>();
+        // Sin la base del juego, cada carta se reconoce por su ficha de Scryfall (ver Conocida).
+        Dictionary<string, MazoLocal.Ficha>? deFuera = null;
+        if (!HayBaseDeCartas)
+        {
+            var dichas = (json["deck"] as JsonArray ?? []).Select(linea => linea?["card"]?.ToString().Trim() ?? "")
+                .Append(json["commander"]?.ToString().Trim() ?? "").Append(semilla?.Comandante ?? "").Where(t => t.Length > 0).ToList();
+            deFuera = await MazoLocal.PorNombre(dichas, ct);
+            if (deFuera.Count == 0 && dichas.Count > 0) return new Propuesta(false, Textos.T("creador_sin_base"), [], -1, [], tengo is not null);
+        }
+        MazoLocal.Ficha? FichaDeFuera(string carta) => deFuera?.GetValueOrDefault(carta) ?? deFuera?.Values.FirstOrDefault(f => f.Nombre == carta);
         var pedidas = new List<((int Grp, string Nombre) Carta, int N)>();
         foreach (var x in json["deck"] as JsonArray ?? [])
         {
             var nombre = x?["card"]?.ToString().Trim() ?? "";
             if (nombre.Length == 0) continue;
             var n = x?["n"] is JsonValue v && v.TryGetValue<int>(out var cuenta) ? Math.Clamp(cuenta, 1, 60) : 1;
-            if (CartaPorNombre(nombre) is not { } carta) { descartadas.Add($"{nombre} ({Textos.T("creador_no_arena")})"); continue; }
+            if (Conocida(nombre, deFuera) is not { } carta) { descartadas.Add($"{nombre} ({Textos.T("creador_no_arena")})"); continue; }
             var i = pedidas.FindIndex(c => c.Carta.Nombre == carta.Nombre);
             if (i >= 0) pedidas[i] = (carta, pedidas[i].N + n); else pedidas.Add((carta, n));
         }
-        if (pedidas.Count < 10) return new Propuesta(false, Textos.T("creador_nada"), [], -1, descartadas, tengo is not null);
+        if (pedidas.Count < 10)
+            return new Propuesta(false, Textos.T("creador_nada") + (descartadas.Count > 0 ? " " + Textos.T("creador_descartadas", string.Join(", ", descartadas.Take(5))) : ""), [], -1, descartadas, tengo is not null);
 
         var extra = Extra(pedidas.Select(c => c.Carta.Grp));
         string? comandante = null;
         if (formato.Comandante)
         {
             var dicho = json["commander"]?.ToString().Trim() ?? "";
-            comandante = semilla?.Comandante ?? unido?.Comandante ?? (dicho.Length > 0 ? CartaPorNombre(dicho)?.Nombre : null);
-            if (comandante is not null && !pedidas.Any(c => c.Carta.Nombre == comandante) && CartaPorNombre(comandante) is { } cm) { pedidas.Insert(0, (cm, 1)); extra = Extra(pedidas.Select(c => c.Carta.Grp)); }
+            comandante = semilla?.Comandante ?? unido?.Comandante ?? (dicho.Length > 0 ? Conocida(dicho, deFuera)?.Nombre : null);
+            if (comandante is not null && !pedidas.Any(c => c.Carta.Nombre == comandante) && Conocida(comandante, deFuera) is { } cm) { pedidas.Insert(0, (cm, 1)); extra = Extra(pedidas.Select(c => c.Carta.Grp)); }
         }
-        var identidad = comandante is not null && CartaPorNombre(comandante) is { } cc && extra.TryGetValue(cc.Grp, out var ec) ? ec.Identidad : null;
+        var identidad = comandante is not null && CartaPorNombre(comandante) is { } cc && extra.TryGetValue(cc.Grp, out var ec) ? ec.Identidad
+            : comandante is not null ? FichaDeFuera(comandante)?.Identidad : null;
 
         Dictionary<string, MazoLocal.Ficha> fichas;
         try { fichas = await MazoLocal.PorNombre(pedidas.Select(c => c.Carta.Nombre), ct); }
@@ -925,11 +978,13 @@ internal static partial class Program
         foreach (var (carta, pedida) in pedidas)
         {
             extra.TryGetValue(carta.Grp, out var e);
+            var suFicha = carta.Grp == 0 ? FichaDeFuera(carta.Nombre) : null;
+            var susColores = e?.Identidad ?? suFicha?.Identidad;
             var basica = e?.Basica == true || BASICAS.Contains(carta.Nombre);
             var n = basica ? pedida : formato.Unica ? 1 : Math.Min(pedida, 4);
             if (!basica)
             {
-                if (identidad is not null && e is not null && !e.Identidad.All(identidad.Contains)) { descartadas.Add($"{carta.Nombre} ({Textos.T("creador_no_color")})"); continue; }
+                if (identidad is not null && susColores is not null && !susColores.All(identidad.Contains)) { descartadas.Add($"{carta.Nombre} ({Textos.T("creador_no_color")})"); continue; }
                 if (fichas.TryGetValue(carta.Nombre, out var f) && f.Legal is not null && !f.Legal.Contains(formato.Id)) { descartadas.Add($"{carta.Nombre} ({Textos.T("creador_no_formato", formato.Nombre)})"); continue; }
                 var faltan = tengo is null ? 0 : Math.Max(0, n - tengo.GetValueOrDefault(carta.Nombre));
                 if (faltan > 0)
@@ -942,7 +997,8 @@ internal static partial class Program
                     if (n <= 0) { descartadas.Add($"{carta.Nombre} ({Textos.T(conComodines ? "creador_sin_comodin" : "creador_no_tienes")})"); continue; }
                 }
             }
-            lista.Add((carta.Nombre, n, e?.Tipos.Contains(",5,") == true, basica, e?.Identidad ?? ""));
+            var esTierra = e?.Tipos.Contains(",5,") == true || suFicha?.Tipo?.Split(" // ")[0].Contains("Land") == true;
+            lista.Add((carta.Nombre, n, esTierra, basica, susColores ?? ""));
         }
 
         // Al tamaño del formato: lo que sobra sale de las básicas y luego del final; lo que falta se rellena con básicas de sus colores.
@@ -980,8 +1036,8 @@ internal static partial class Program
             }
         }
 
-        // El nombre del mazo nuevo: el del que se partía con su marca o, de una idea, sus primeras palabras.
-        var titulo = semilla is not null ? semilla.Nombre + " \u00B7 " + Textos.T("creador_marca") : idea.Length > 0 ? (idea.Length > 40 ? idea[..40].TrimEnd() + "\u2026" : idea) : Textos.T("nuevo_sin_nombre");
+        // El nombre del mazo nuevo: el que le ha puesto la persona; si no, el del que se partía con su marca o, de una idea, sus primeras palabras.
+        var titulo = nombrePuesto?.Trim() is { Length: > 0 } puesto ? puesto : semilla is not null ? semilla.Nombre + " \u00B7 " + Textos.T("creador_marca") : idea.Length > 0 ? (idea.Length > 40 ? idea[..40].TrimEnd() + "\u2026" : idea) : comandante is { Length: > 0 } ? comandante : Textos.T("nuevo_sin_nombre");
         var indice = GuardarMazoPropio(titulo, formato.Id, comandante, lista.Select(c => new CartaPropia(c.Nombre, c.N)).ToArray());
         if (indice < 0) return new Propuesta(false, Textos.T("casa_no_pude"), [], -1, descartadas, tengo is not null);
         return new Propuesta(true, resumen, [], indice, descartadas.Distinct().ToList(), tengo is not null);

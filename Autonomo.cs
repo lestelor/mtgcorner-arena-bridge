@@ -989,11 +989,11 @@ internal static partial class Program
     /// <summary>
     /// ¿ESTÁ YA LA WEB PARA RECIBIRLO? La fila «Abrir en el creador de mazos»
     /// sólo sale cuando el constructor de mtgcorner.com sabe leer el paquete
-    /// (su parte se hace en el otro repositorio: ver CONSTRUCTOR-ARENA.md allí).
-    /// Hasta entonces, sólo con la variable de entorno MTGCORNER_CONSTRUCTOR=1,
-    /// para probar. CUANDO LA WEB ESTÉ PUBLICADA, PONER ESTO A true.
+    /// (su parte está en el otro repositorio: ver CONSTRUCTOR-ARENA.md allí).
+    /// Publicado el 2027-01-01. Con false sólo saldría con la variable de
+    /// entorno MTGCORNER_CONSTRUCTOR=1.
     /// </summary>
-    private static readonly bool CONSTRUCTOR_LISTO = false;
+    private static readonly bool CONSTRUCTOR_LISTO = true;
     private static bool ConstructorEnLaWeb => CONSTRUCTOR_LISTO || Environment.GetEnvironmentVariable("MTGCORNER_CONSTRUCTOR") == "1";
 
     /// <summary>La dirección del constructor en cada idioma (i18n/pathnames.ts de la web, «/builder»).</summary>
@@ -1037,7 +1037,15 @@ internal static partial class Program
     /// leerla ahora) y los combos que el mazo ya lleva y los que tiene a una
     /// carta. Todo con los nombres en inglés, como los escribe Arena.
     /// </summary>
-    private static async Task<JsonObject> PaqueteParaElConstructor(string nombre, (int Grp, int N)[] cartas)
+    /// <param name="sueltas">
+    /// Las cartas sin número de Arena, por su nombre: las de un mazo creado o pegado
+    /// aquí cuando el juego no está en el ordenador. Sin esto el paquete salía con el
+    /// mazo vacío (2027-01-01, probado por el usuario en un portátil sin Arena).
+    /// </param>
+    /// <param name="formato">El formato apuntado en el mazo, si lo tiene; si no, el de la última partida.</param>
+    /// <param name="comandante">Su comandante, si se sabe; la página lo deduce cuando no viene.</param>
+    private static async Task<JsonObject> PaqueteParaElConstructor(string nombre, (int Grp, int N)[] cartas,
+        (string Nombre, int N)[]? sueltas = null, string? formato = null, string? comandante = null)
     {
         var cuantas = cartas.Where(c => c.Grp > 0).GroupBy(c => c.Grp).ToDictionary(g => g.Key, g => g.Sum(c => c.N));
         var delMazo = new JsonArray();
@@ -1051,6 +1059,11 @@ internal static partial class Program
                 nombres.Add(carta);
                 delMazo.Add(new JsonObject { ["n"] = cuantas[grp], ["nombre"] = carta, ["set"] = f[2], ["numero"] = f[3] });
             }
+        foreach (var suelta in (sueltas ?? []).Where(c => c.Nombre.Length > 0 && c.N > 0))
+        {
+            nombres.Add(suelta.Nombre);
+            delMazo.Add(new JsonObject { ["n"] = suelta.N, ["nombre"] = suelta.Nombre, ["set"] = null, ["numero"] = null });
+        }
 
         // La colección: de la memoria de Arena, como «Copiar mi colección». Cerrado, o sin permiso y sin concederlo, va sin ella.
         JsonArray? coleccion = null;
@@ -1101,8 +1114,8 @@ internal static partial class Program
             ["programa"] = VersionPublica,
             ["creado"] = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ"),
             ["idioma"] = Textos.Idioma,
-            ["formato"] = Contexto.Formato,
-            ["mazo"] = new JsonObject { ["nombre"] = nombre, ["cartas"] = delMazo },
+            ["formato"] = formato ?? Contexto.Formato,
+            ["mazo"] = new JsonObject { ["nombre"] = nombre, ["comandante"] = comandante, ["cartas"] = delMazo },
             ["comodines"] = ComodinesDelRegistro(),
             ["coleccion"] = coleccion,
             ["combos"] = combos,

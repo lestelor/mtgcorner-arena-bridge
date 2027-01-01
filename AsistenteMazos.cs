@@ -476,13 +476,61 @@ internal static partial class Asistente
         Repintar();
     }
 
+    [DllImport("user32.dll")] private static extern IntPtr CreatePopupMenu();
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "AppendMenuW")] private static extern bool AppendMenu(IntPtr menu, uint opciones, UIntPtr id, string texto);
+    [DllImport("user32.dll")] private static extern int TrackPopupMenu(IntPtr menu, uint opciones, int x, int y, int reservado, IntPtr hWnd, IntPtr marco);
+    [DllImport("user32.dll")] private static extern bool DestroyMenu(IntPtr menu);
+    [DllImport("user32.dll", EntryPoint = "GetCursorPos")] private static extern bool DondeElRaton(out POINT p);
+
+    /// <summary>
+    /// El desplegable de los formatos (el usuario, 2027-01-01: «debería salir un
+    /// desplegable en lugar de ir cambiando entre opciones»). null si se cierra
+    /// sin elegir. Mientras está abierto la ventana sigue atendiendo recados.
+    /// </summary>
+    private static string? ElegirFormato(string actual)
+    {
+        const uint MF_CHECKED = 0x8, TPM_NONOTIFY = 0x80, TPM_RETURNCMD = 0x100;
+        var menu = CreatePopupMenu();
+        if (menu == IntPtr.Zero) return null;
+        try
+        {
+            var todos = Program.FORMATOS_DE_MAZO;
+            for (var i = 0; i < todos.Length; i++) AppendMenu(menu, todos[i].Id == actual ? MF_CHECKED : 0, (UIntPtr)(uint)(i + 1), todos[i].Nombre);
+            DondeElRaton(out var p);
+            var elegido = TrackPopupMenu(menu, TPM_NONOTIFY | TPM_RETURNCMD, p.X, p.Y, 0, ventana, IntPtr.Zero);
+            return elegido > 0 && elegido <= todos.Length ? todos[elegido - 1].Id : null;
+        }
+        finally { DestroyMenu(menu); }
+    }
+
     private static void CambiarFormato()
     {
-        if (abierto is not { } m) return;
-        var siguiente = Program.CasaSiguienteFormato(m.Formato);
-        if (!deTaller) Program.CasaPonerFormato(m.Indice, siguiente);
-        abierto = m with { Formato = siguiente };
+        if (abierto is null || ElegirFormato(abierto.Formato) is not { } cual) return;
+        // Con el menú abierto han podido llegar las fichas del mazo: se cambia el de ahora, no el de antes.
+        if (abierto is not { } m || m.Formato == cual) return;
+        if (!deTaller) Program.CasaPonerFormato(m.Indice, cual);
+        abierto = m with { Formato = cual };
         Repintar();
+    }
+
+    /// <summary>Los formatos de Arena, todos a la vista y el elegido en ámbar; en dos filas si no caben. Devuelve dónde acaba.</summary>
+    private static int FilaDeFormatos(IntPtr hdc, int bx, int bw, int y, string actual, Action<string> elegir)
+    {
+        int alto = S(30), x = bx;
+        foreach (var f in Program.FORMATOS_DE_MAZO)
+        {
+            var ancho = AnchoDe(hdc, fBoton, f.Nombre) + S(26);
+            if (x + ancho > bx + bw) { x = bx; y += alto + S(6); }
+            var r = new RECT { Left = x, Top = y, Right = x + ancho, Bottom = y + alto };
+            var esEste = f.Id == actual;
+            var vivo = zonas.Count == bajoRaton;
+            FillRect(hdc, ref r, esEste ? pAmbar : vivo ? pCampoVivo : pCampo);
+            Escribir(hdc, fBoton, esEste ? SOBRE_AMBAR : TEXTO, f.Nombre, x, y, ancho, alto, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+            var cual = f.Id;
+            zonas.Add(new Zona(r, () => elegir(cual)));
+            x += ancho + S(6);
+        }
+        return y + alto;
     }
 
     private static void BorrarMazo()
@@ -797,7 +845,7 @@ internal static partial class Asistente
     // ── un mazo nuevo: pegar una lista o contar una idea ──────────────────
 
     private static IntPtr campoNombreMazo, campoLista, campoIdea;
-    private static string ideaSuelta = "", listaSuelta = "";
+    private static string ideaSuelta = "", listaSuelta = "", nombreSuelto = "";
     private static Paso vuelveA = Paso.Inicio;
     private static readonly Dictionary<IntPtr, (int X, int Y, int W, int H)> colocados = new();
 
@@ -821,7 +869,7 @@ internal static partial class Asistente
     /// <summary>Desde cero: el creador sin mazo de partida, con la idea por escribir.</summary>
     private static void ADesdeCero()
     {
-        abierto = null; mazoElegido = -1; ideaSuelta = "";
+        abierto = null; mazoElegido = -1; ideaSuelta = ""; nombreSuelto = "";
         ACreador();
     }
 
@@ -884,6 +932,7 @@ internal static partial class Asistente
                     // No era una lista: es una idea, y el mazo entero lo monta su IA.
                     ideaSuelta = texto.Replace("\r", " ").Replace("\n", " ").Trim();
                     listaSuelta = texto;
+                    nombreSuelto = nombre;
                     abierto = null; mazoElegido = -1;
                     ACreador();
                 }
@@ -972,6 +1021,13 @@ internal static partial class Asistente
     {
         // Sin mazo de partida la idea lo es todo: una casilla de varias líneas.
         var estilo = abierto is null ? WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_MULTILINE | ES_AUTOVSCROLL : WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL;
+        // Y su nombre (el usuario, 2027-01-01: «debería haber una casilla para rellenar el nombre del mazo»). Partiendo de otro, se llama como él con su marca.
+        if (abierto is null)
+        {
+            campoNombreMazo = CreateWindowEx(0, "EDIT", nombreSuelto, WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, 0, 0, 10, 10, ventana, (IntPtr)30, GetModuleHandle(null), IntPtr.Zero);
+            SendMessage(campoNombreMazo, WM_SETFONT, fTexto, (IntPtr)1);
+            SendMessage(campoNombreMazo, EM_SETMARGINS, (IntPtr)3, (IntPtr)(S(6) | (S(6) << 16)));
+        }
         campoIdea = CreateWindowEx(0, "EDIT", ideaSuelta, estilo, 0, 0, 10, 10, ventana, (IntPtr)32, GetModuleHandle(null), IntPtr.Zero);
         if (abierto is null) SetFocus(campoIdea);
         SendMessage(campoIdea, WM_SETFONT, fTexto, (IntPtr)1);
@@ -982,8 +1038,9 @@ internal static partial class Asistente
     {
         if (Ia.Actual is null && !deTaller) { IrA(Paso.Bienvenida); return; }
         var idea = TextoDe(campoIdea);
-        ideaSuelta = idea;
-        if (abierto is null && idea.Length < 4) { mensaje = Textos.T("nuevo_vacio"); Repintar(); return; }
+        ideaSuelta = idea;   // en blanco también vale: elige la IA (el usuario, 2027-01-01)
+        var nombre = abierto is null ? TextoDe(campoNombreMazo) : "";
+        nombreSuelto = nombre;
         cancelarCreador?.Cancel();
         var cts = cancelarCreador = new CancellationTokenSource(TimeSpan.FromMinutes(6));
         progreso = Textos.T("creador_leyendo");
@@ -994,7 +1051,7 @@ internal static partial class Asistente
         _ = Task.Run(async () =>
         {
             Program.Propuesta p;
-            try { p = await Program.CasaProponer(indice, formato, idea, comodines, t => { progreso = t; Publicar(() => { }); }, cts.Token, AlRazonar); }
+            try { p = await Program.CasaProponer(indice, formato, idea, comodines, t => { progreso = t; Publicar(() => { }); }, cts.Token, AlRazonar, nombre); }
             catch (OperationCanceledException) { p = new Program.Propuesta(false, Textos.T("ia_error_red"), [], -1, [], false); }
             catch (ErrorIa e) { p = new Program.Propuesta(false, Textos.T(Ia.TextoDeError(e)), [], -1, [], false); }
             catch (Exception e) { p = new Program.Propuesta(false, e.Message, [], -1, [], false); }
@@ -1072,14 +1129,8 @@ internal static partial class Asistente
     private static void PintarCreador(IntPtr hdc, int bx, int bw, int y0, int yBotones, int altoBoton, int W)
     {
         var y = y0;
-        // El formato: cada pulsación pasa al siguiente.
-        var rf = new RECT { Left = bx, Top = y, Right = bx + bw, Bottom = y + S(40) };
-        var vivoF = zonas.Count == bajoRaton;
-        FillRect(hdc, ref rf, vivoF ? pCampoVivo : pCampo);
-        Escribir(hdc, fTexto, TEXTO, Textos.T("creador_formato", Program.CasaNombreDeFormato(creadorFormato)), bx + S(14), y, bw - S(60), S(40), DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
-        Escribir(hdc, fTitulo, AMBAR, "\u203A", bx + bw - S(40), y, S(28), S(40), DT_VCENTER | DT_SINGLELINE | DT_CENTER);
-        zonas.Add(new Zona(rf, () => { creadorFormato = Program.CasaSiguienteFormato(creadorFormato); Repintar(); }));
-        y += S(48);
+        // El formato, todos a la vista (antes había que pulsar hasta que saliera el tuyo).
+        y = FilaDeFormatos(hdc, bx, bw, y, creadorFormato, cual => { creadorFormato = cual; Repintar(); }) + S(12);
         // Los comodines: si puede proponer cartas que no se tienen.
         var rc = new RECT { Left = bx, Top = y, Right = bx + bw, Bottom = y + S(40) };
         var vivoC = zonas.Count == bajoRaton;
@@ -1092,7 +1143,14 @@ internal static partial class Asistente
         y += S(52);
         // Lo que se le quiera decir además.
         // Sin mazo de partida la idea lo es todo: su casilla, más alta, y debajo unos ejemplos.
-        var altoIdea = abierto is null ? S(84) : S(36);
+        if (abierto is null)
+        {
+            Escribir(hdc, fPeque, TENUE, Textos.T("creador_nombre"), bx, y, S(136), S(36), DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+            Caja(hdc, bx + S(140), y, bw - S(140), S(36), CAMPO);
+            Colocar(campoNombreMazo, bx + S(148), y + S(6), bw - S(156), S(24));
+            y += S(46);
+        }
+        var altoIdea = abierto is null ? Math.Clamp(yBotones - S(12) - (y + S(22)), S(40), S(84)) : S(36);
         Escribir(hdc, fPeque, TENUE, Textos.T(abierto is null ? "creador_idea_cero" : "creador_idea"), bx, y, bw, S(20), DT_SINGLELINE | DT_END_ELLIPSIS);
         Caja(hdc, bx, y + S(22), bw, altoIdea, CAMPO);
         Colocar(campoIdea, bx + S(8), y + S(28), bw - S(16), altoIdea - S(12));

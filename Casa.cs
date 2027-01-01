@@ -300,7 +300,11 @@ internal static partial class Program
     internal static async Task<bool> CasaMejorar(int indice)
     {
         if (MazoDeCasaEn(indice) is not { } m) return false;
-        var paquete = await PaqueteParaElConstructor(m.Nombre, m.Cartas.Where(c => c.Grp > 0).Select(c => (c.Grp, c.N)).ToArray());
+        var extra = Extra(m.Cartas.Select(c => c.Grp));
+        var formato = FormatoDe(m, extra);
+        // Las que no tienen número de Arena (mazos hechos aquí sin el juego instalado) van por su nombre.
+        var paquete = await PaqueteParaElConstructor(m.Nombre, m.Cartas.Where(c => c.Grp > 0).Select(c => (c.Grp, c.N)).ToArray(),
+            m.Cartas.Where(c => c.Grp <= 0).Select(c => (c.Nombre, c.N)).ToArray(), formato.Length > 0 ? formato : null, ComandanteDe(m, extra));
         var json = paquete.ToJsonString(new System.Text.Json.JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
         var (_, copiado) = GuardarYCopiar("MTG Corner Arena.json", json, abrirCarpeta: false);
         if (!copiado) return false;
@@ -621,6 +625,14 @@ internal static partial class Program
                 var lineas = LineasDeCartas(x.Cartas.GroupBy(y => y.Grp).ToDictionary(g => g.Key, g => g.Sum(y => y.N)));
                 return lineas.Count == 0 ? null : $"// {x.Nombre}{nl}Deck{nl}{string.Join(nl, lineas)}";
             }).Where(b => b is not null).ToList());
+            // Y los hechos o pegados en el programa, que no necesitan Arena para existir.
+            foreach (var p in LeerPropios().Where(p => !mazos.Any(x => x.Nombre == p.Nombre)))
+            {
+                var cartas = p.Cartas.Where(c => c is { Nombre.Length: > 0, N: > 0 } && !c.Nombre.Equals(p.Comandante, StringComparison.OrdinalIgnoreCase)).ToList();
+                if (cartas.Count == 0) continue;
+                var mando = p.Comandante is { Length: > 0 } jefe ? $"Commander{nl}1 {jefe}{nl}{nl}" : "";
+                bloques.Add($"// {p.Nombre}{nl}{mando}Deck{nl}{string.Join(nl, cartas.Select(c => $"{c.N} {c.Nombre}"))}");
+            }
             if (bloques.Count == 0) filas.Add((Textos.T("guardar_l_mazos"), Textos.T("guardar_mazos_no")));
             else
             {

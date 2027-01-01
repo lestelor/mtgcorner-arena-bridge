@@ -192,6 +192,9 @@ internal static class MazoLocal
                 if (piezas.Length < 2 || !piezas.All(estaEnArena)) return null;
                 var faltan = piezas.Where(p => !tengo.Contains(p) && !tengo.Contains(Primera(p))).ToArray();
                 if (entero ? faltan.Length != 0 : faltan.Length != 1) return null;
+                // Una carta que se RECOMIENDA tiene que poderse fabricar. La base del juego trae también nombres que no se pueden
+                // tener (Walking Ballista no está en Arena y salía): Brawl es el formato más amplio de Arena que esta fuente juzga.
+                if (!entero && v["legalities"]?["brawl"] is JsonValue vale && vale.TryGetValue<bool>(out var enBrawl) && !enBrawl) return null;
                 var hace = string.Join(" · ", (v["produces"] as JsonArray ?? []).Select(p => p?["feature"]?["name"]?.ToString()).Where(n => n is { Length: > 0 }).Take(2));
                 return new ComboDelMazo(piezas, entero ? null : faltan[0], hace, $"https://commanderspellbook.com/combo/{Uri.EscapeDataString(id)}/");
             }
