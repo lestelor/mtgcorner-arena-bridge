@@ -473,3 +473,12 @@ a la IA. Taller: `--probar-mano grp,grp,… [mulligans]`.
   ordenador sin el juego llegaba vacío. Ahora las demás van por su nombre (`set` y `numero` a null), y el mazo lleva
   además su `formato` apuntado y `mazo.comandante` cuando se sabe (campo nuevo, opcional).
 - "Copiar los mazos" incluye también los hechos o pegados en el programa, no sólo los vistos en Arena.
+
+## 2.1.3 (2027-01-01): el nombre de los mazos
+
+- Al acabar de crear un mazo (entero o con cambios) se pregunta qué nombre se le pone y si se guarda (`Paso.Nombre`).
+  Viene propuesto el del mazo de partida, el comandante o la idea; Intro lo deja así. El mazo ya está guardado cuando se
+  pregunta, para no perder el trabajo de la IA si se cierra la ventana: "No guardarlo" lo borra y vuelve atrás.
+- "Cambiar nombre" en la ficha de los mazos del programa (`CasaRenombrar`). Los de Arena se llaman como en el juego.
+- La casilla del nombre ya no está en el creador: se preguntaría dos veces.
+- "Mejorarlo en la web" está también en la ficha del mazo, no sólo dentro del creador.

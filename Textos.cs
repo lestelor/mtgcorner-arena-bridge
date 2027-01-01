@@ -3430,6 +3430,31 @@ internal static class Textos
             "View the combo", "Ver el combo", "Combo ansehen", "Voir le combo",
             "Ver o combo", "Vedi la combo", "コンボを見る", "查看组合技",
         ],
+        ["mazo_renombrar"] =
+        [
+            "Rename", "Cambiar nombre", "Umbenennen", "Renommer",
+            "Mudar o nome", "Rinomina", "名前を変更", "重命名",
+        ],
+        ["nombre_dice_nuevo"] =
+        [
+            "Your deck is ready: {0} cards. What do we call it?", "Tu mazo está listo: {0} cartas. ¿Qué nombre le ponemos?", "Dein Deck ist fertig: {0} Karten. Wie soll es heißen?", "Ton deck est prêt : {0} cartes. Comment l'appelle-t-on ?",
+            "O teu baralho está pronto: {0} cartas. Que nome lhe damos?", "Il tuo mazzo è pronto: {0} carte. Come lo chiamiamo?", "デッキができました（{0} 枚）。名前を付けましょう。", "套牌完成了，共 {0} 张。取个什么名称？",
+        ],
+        ["nombre_dice"] =
+        [
+            "What do you want to call “{0}”?", "¿Qué nombre quieres ponerle a \"{0}\"?", "Wie soll „{0}“ heißen?", "Quel nom veux-tu donner à « {0} » ?",
+            "Que nome queres dar a «{0}»?", "Che nome vuoi dare a «{0}»?", "「{0}」の新しい名前を入力してください。", "想把“{0}”改成什么名称？",
+        ],
+        ["nombre_guardar"] =
+        [
+            "Save", "Guardar", "Speichern", "Enregistrer",
+            "Guardar", "Salva", "保存", "保存",
+        ],
+        ["nombre_no_guardar"] =
+        [
+            "Don't save it", "No guardarlo", "Nicht speichern", "Ne pas l'enregistrer",
+            "Não o guardar", "Non salvarlo", "保存しない", "不保存",
+        ],
         ["mazo_borrar"] =
         [
             "Delete", "Borrar", "Löschen", "Supprimer",
@@ -3620,11 +3645,6 @@ internal static class Textos
             "Saved as “{0}”. Copy it for Arena and import it there.", "Guardado como \"{0}\". Cópialo para Arena e impórtalo allí.", "Gespeichert als „{0}“. Kopiere es für Arena und importiere es dort.", "Enregistré sous « {0} ». Copie-le pour Arena et importe-le là-bas.",
             "Guardado como «{0}». Copia-o para o Arena e importa-o lá.", "Salvato come «{0}». Copialo per Arena e importalo lì.", "「{0}」として保存しました。Arena 用にコピーしてインポートしてください。", "已保存为“{0}”。复制到 Arena 并在那里导入。",
         ],
-        ["creador_marca"] =
-        [
-            "improved", "mejorado", "verbessert", "amélioré",
-            "melhorado", "migliorato", "改良版", "改进版",
-        ],
         ["creador_gasto"] =
         [
             "Wildcards needed: {0}.", "Comodines que pide: {0}.", "Benötigte Joker: {0}.", "Jokers nécessaires : {0}.",
@@ -3764,11 +3784,6 @@ internal static class Textos
         [
             "What your AI is thinking", "Lo que va pensando tu IA", "Was deine KI gerade denkt", "Ce que pense ton IA",
             "O que a tua IA vai pensando", "Cosa sta pensando la tua IA", "AI が考えていること", "你的 AI 正在想什么",
-        ],
-        ["creador_nombre"] =
-        [
-            "Name (optional)", "Nombre (opcional)", "Name (optional)", "Nom (facultatif)",
-            "Nome (opcional)", "Nome (facoltativo)", "名前（任意）", "名称（可选）",
         ],
         ["creador_sin_base"] =
         [

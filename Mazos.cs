@@ -465,16 +465,41 @@ internal static partial class Program
     private static int GuardarMazoPropio(string nombre, string? formato, string? comandante, CartaPropia[] cartas, string? idea = null)
     {
         var propios = LeerPropios();
-        var ocupados = propios.Select(p => p.Nombre).Concat(MazosVistos().Select(v => v.Nombre)).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var limpio = Regex.Replace(nombre, @"\s+", " ").Trim();
-        if (limpio.Length > 60) limpio = limpio[..60].Trim();
-        if (limpio.Length == 0) limpio = Textos.T("nuevo_sin_nombre");
-        var libre = limpio;
-        for (var i = 2; ocupados.Contains(libre) && i < 500; i++) libre = $"{limpio} ({i})";
+        var libre = NombreLibre(nombre, propios);
         propios.Insert(0, new MazoPropio(libre, formato, comandante, cartas, DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ"), idea));
         if (!GuardarPropios(propios)) return -1;
         CasaMazos();
         return CasaIndiceDe(libre);
+    }
+
+    /// <summary>El nombre pedido, limpio y sin pisar el de otro mazo: si ya lo hay, con un número detrás («Vampiros», «Vampiros (2)»).</summary>
+    private static string NombreLibre(string nombre, List<MazoPropio> propios, string? salvo = null)
+    {
+        var ocupados = propios.Select(p => p.Nombre).Concat(MazosVistos().Select(v => v.Nombre)).Where(n => n != salvo).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var limpio = Regex.Replace(nombre, @"\s+", " ").Trim();
+        if (limpio.Length > 60) limpio = limpio[..60].Trim();
+        if (limpio.Length == 0) limpio = Textos.T("nuevo_sin_nombre");
+        if (!ocupados.Contains(limpio)) return limpio;
+        // De «Vampiros (2)» sale «Vampiros (3)», no «Vampiros (2) (2)».
+        var raiz = Regex.Replace(limpio, @"\s\(\d{1,3}\)$", "");
+        var libre = limpio;
+        for (var i = 2; ocupados.Contains(libre) && i < 500; i++) libre = $"{raiz} ({i})";
+        return libre;
+    }
+
+    /// <summary>Le cambia el nombre a un mazo del programa (los de Arena se llaman como en el juego). En blanco, se queda el que tenía. Devuelve su índice, o -1 si no se pudo.</summary>
+    internal static int CasaRenombrar(int indice, string nombre)
+    {
+        if (MazoDeCasaEn(indice) is not { Propio: true } m) return -1;
+        var propios = LeerPropios();
+        var i = propios.FindIndex(p => p.Nombre == m.Nombre);
+        if (i < 0) return -1;
+        var nuevo = nombre.Trim().Length == 0 ? m.Nombre : NombreLibre(nombre, propios, salvo: m.Nombre);
+        if (nuevo == m.Nombre) return indice;
+        propios[i] = propios[i] with { Nombre = nuevo };
+        if (!GuardarPropios(propios)) return -1;
+        CasaMazos();
+        return CasaIndiceDe(nuevo);
     }
 
     // ── copiar y comprar, el mazo entero o las cartas elegidas ────────────
@@ -1036,8 +1061,8 @@ internal static partial class Program
             }
         }
 
-        // El nombre del mazo nuevo: el que le ha puesto la persona; si no, el del que se partía con su marca o, de una idea, sus primeras palabras.
-        var titulo = nombrePuesto?.Trim() is { Length: > 0 } puesto ? puesto : semilla is not null ? semilla.Nombre + " \u00B7 " + Textos.T("creador_marca") : idea.Length > 0 ? (idea.Length > 40 ? idea[..40].TrimEnd() + "\u2026" : idea) : comandante is { Length: > 0 } ? comandante : Textos.T("nuevo_sin_nombre");
+        // El nombre del mazo nuevo: el que le ha puesto la persona; si no, el del que se partía o, de una idea, sus primeras palabras. Al acabar se puede cambiar.
+        var titulo = nombrePuesto?.Trim() is { Length: > 0 } puesto ? puesto : semilla is not null ? semilla.Nombre : idea.Length > 0 ? (idea.Length > 40 ? idea[..40].TrimEnd() + "\u2026" : idea) : comandante is { Length: > 0 } ? comandante : Textos.T("nuevo_sin_nombre");
         var indice = GuardarMazoPropio(titulo, formato.Id, comandante, lista.Select(c => new CartaPropia(c.Nombre, c.N)).ToArray());
         if (indice < 0) return new Propuesta(false, Textos.T("casa_no_pude"), [], -1, descartadas, tengo is not null);
         return new Propuesta(true, resumen, [], indice, descartadas.Distinct().ToList(), tengo is not null);
@@ -1058,7 +1083,7 @@ internal static partial class Program
             if (j >= 0) cartas[j] = (cartas[j].Nombre, cartas[j].N + 1); else cartas.Add((c.Entra, 1));
         }
         var formato = FormatoDe(m, extra);
-        return GuardarMazoPropio(m.Nombre + " \u00B7 " + Textos.T("creador_marca"), formato.Length > 0 ? formato : null, ComandanteDe(m, extra), cartas.Select(c => new CartaPropia(c.Nombre, c.N)).ToArray());
+        return GuardarMazoPropio(m.Nombre, formato.Length > 0 ? formato : null, ComandanteDe(m, extra), cartas.Select(c => new CartaPropia(c.Nombre, c.N)).ToArray());
     }
 
     /// <summary>

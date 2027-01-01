@@ -639,6 +639,8 @@ internal static partial class Asistente
         }
         var formato = Program.CasaNombreDeFormato(m.Formato);
         Chip((formato.Length > 0 ? formato : Textos.T("mazo_formato")) + "  \u25BE", formato.Length > 0 ? TEXTO : AMBAR, CambiarFormato);
+        // El nombre, sólo el de los mazos del programa: los de Arena se llaman como en el juego.
+        if (m.Propio) Chip(Textos.T("mazo_renombrar"), TEXTO, () => ANombrar(m.Indice, nuevo: false, Paso.Mazo));
         Chip(Textos.T("casa_n_cartas", m.Total), TENUE, null);
         if (m.Comandante is { } comandante) Chip("\u2605 " + comandante, Rgb(252, 211, 77), () => Enfocar(comandante));
         // Su historial: lo que lleva ganado y perdido en Arena, y el salto a sus partidas (el usuario, 2027-01-01).
@@ -838,6 +840,8 @@ internal static partial class Asistente
         if (m.Propio && n == 0) botones.Add((Textos.T("mazo_borrar"), false, BorrarMazo));
         if (n > 0) botones.Add((Textos.T("mazo_copiar_elegidas", n), false, () => CopiarMazo(soloElegidas: true)));
         botones.Add((Textos.T("mazo_copiar"), false, () => CopiarMazo(soloElegidas: false)));
+        // También aquí, no sólo dentro del creador: «Mejorarlo» no copia nada y el usuario lo pulsaba esperando pegarlo en la web (2027-01-01).
+        if (Program.CasaConstructor) botones.Add((Textos.T("casa_op_mejorar"), false, Mejorar));
         botones.Add((Textos.T("mazo_mejorar"), true, ACreador));
         FilaDeBotones(hdc, W, yBotones, altoBoton, botones.ToArray());
     }
@@ -1021,13 +1025,6 @@ internal static partial class Asistente
     {
         // Sin mazo de partida la idea lo es todo: una casilla de varias líneas.
         var estilo = abierto is null ? WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_MULTILINE | ES_AUTOVSCROLL : WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL;
-        // Y su nombre (el usuario, 2027-01-01: «debería haber una casilla para rellenar el nombre del mazo»). Partiendo de otro, se llama como él con su marca.
-        if (abierto is null)
-        {
-            campoNombreMazo = CreateWindowEx(0, "EDIT", nombreSuelto, WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, 0, 0, 10, 10, ventana, (IntPtr)30, GetModuleHandle(null), IntPtr.Zero);
-            SendMessage(campoNombreMazo, WM_SETFONT, fTexto, (IntPtr)1);
-            SendMessage(campoNombreMazo, EM_SETMARGINS, (IntPtr)3, (IntPtr)(S(6) | (S(6) << 16)));
-        }
         campoIdea = CreateWindowEx(0, "EDIT", ideaSuelta, estilo, 0, 0, 10, 10, ventana, (IntPtr)32, GetModuleHandle(null), IntPtr.Zero);
         if (abierto is null) SetFocus(campoIdea);
         SendMessage(campoIdea, WM_SETFONT, fTexto, (IntPtr)1);
@@ -1039,8 +1036,7 @@ internal static partial class Asistente
         if (Ia.Actual is null && !deTaller) { IrA(Paso.Bienvenida); return; }
         var idea = TextoDe(campoIdea);
         ideaSuelta = idea;   // en blanco también vale: elige la IA (el usuario, 2027-01-01)
-        var nombre = abierto is null ? TextoDe(campoNombreMazo) : "";
-        nombreSuelto = nombre;
+        var nombre = abierto is null ? nombreSuelto : "";   // el que se escribió al pegar la idea, si hubo; el nombre se pregunta al acabar
         cancelarCreador?.Cancel();
         var cts = cancelarCreador = new CancellationTokenSource(TimeSpan.FromMinutes(6));
         progreso = Textos.T("creador_leyendo");
@@ -1063,10 +1059,9 @@ internal static partial class Asistente
                 if (!p.Bien) { IrA(Paso.Creador); mensaje = p.Dicho; }
                 else if (p.MazoNuevo >= 0)
                 {
-                    // Pidió un mazo entero: ya está guardado; se abre.
+                    // Un mazo entero. Ya está guardado (si se cierra la ventana no se pierde); se pregunta el nombre y si lo quiere.
                     mazos = Program.CasaMazos(); cuantosMazos = mazos.Count;
-                    AbrirMazo(p.MazoNuevo);
-                    mensaje = Corto(p.Dicho, 260) + notas;
+                    ANombrar(p.MazoNuevo, nuevo: true, Paso.Creador, Corto(p.Dicho, 260) + notas);
                 }
                 else
                 {
@@ -1080,18 +1075,105 @@ internal static partial class Asistente
         });
     }
 
-    /// <summary>Con los cambios aceptados, un mazo nuevo (el de partida no se toca) y se abre.</summary>
+    /// <summary>Con los cambios aceptados, un mazo nuevo (el de partida no se toca); se le pone nombre y se abre.</summary>
     private static void GuardarPropuesta()
     {
         if (propuesta is not { } p || abierto is null) return;
         var elegidos = p.Cambios.Where((_, i) => i < aceptados.Length && aceptados[i]).ToList();
         if (elegidos.Count == 0) { mensaje = Textos.T("creador_ninguno"); Repintar(); return; }
-        if (deTaller) { IrA(Paso.Mazo); mensaje = Textos.T("creador_guardado", NombreDelMazo + " \u00B7 " + Textos.T("creador_marca")); return; }
+        if (deTaller) { ANombrar(mazoElegido, nuevo: true, Paso.Propuesta); return; }
         var nuevo = Program.CasaAplicarCambios(abierto.Indice, elegidos);
         if (nuevo < 0) { mensaje = Textos.T("casa_no_pude"); Repintar(); return; }
         mazos = Program.CasaMazos(); cuantosMazos = mazos.Count;
-        AbrirMazo(nuevo);
-        mensaje = Textos.T("creador_guardado", NombreDelMazo);
+        ANombrar(nuevo, nuevo: true, Paso.Propuesta);
+    }
+
+    // ── el nombre de un mazo: al acabar de crearlo, o cuando se quiera ────
+    //
+    // El usuario (2027-01-01): «se debería poder cambiar el nombre de los
+    // mazos... preguntar cuando acaba si se quiere guardar y el nombre que se
+    // le quiere dar, con un nombre por defecto, que puede ser el nombre del
+    // mazo sobre el que está construido». El mazo recién hecho ya está
+    // guardado cuando se pregunta: costó unos minutos de IA, y así no se
+    // pierde si se cierra la ventana. «No guardarlo» lo borra.
+
+    /// <summary>A qué mazo se le pone nombre, si está recién creado, a dónde se vuelve sin guardarlo y lo que hay que decir al abrirlo.</summary>
+    private static (int Indice, bool Nuevo, Paso Vuelta, string Dicho) nombrando = (-1, false, Paso.Mazo, "");
+
+    private static void ANombrar(int indice, bool nuevo, Paso vuelta, string dicho = "")
+    {
+        if (indice < 0 || indice >= mazos.Count) return;
+        nombrando = (indice, nuevo, vuelta, dicho);
+        IrA(Paso.Nombre);
+    }
+
+    private static void PonerCampoNombre()
+    {
+        var actual = nombrando.Indice >= 0 && nombrando.Indice < mazos.Count ? mazos[nombrando.Indice].Nombre : "";
+        campoNombreMazo = CreateWindowEx(0, "EDIT", actual, WS_CHILD | WS_VISIBLE | WS_TABSTOP | ES_AUTOHSCROLL, 0, 0, 10, 10, ventana, (IntPtr)30, GetModuleHandle(null), IntPtr.Zero);
+        SendMessage(campoNombreMazo, WM_SETFONT, fTexto, (IntPtr)1);
+        SendMessage(campoNombreMazo, EM_SETMARGINS, (IntPtr)3, (IntPtr)(S(6) | (S(6) << 16)));
+        SendMessage(campoNombreMazo, 0xC5 /* EM_LIMITTEXT */, (IntPtr)60, IntPtr.Zero);
+        SetFocus(campoNombreMazo);
+        // Seleccionado entero: se escribe encima, o Intro para dejar el propuesto.
+        SendMessage(campoNombreMazo, EM_SETSEL, IntPtr.Zero, (IntPtr)(-1));
+    }
+
+    private static string DichoDelNombre()
+    {
+        if (nombrando.Indice < 0 || nombrando.Indice >= mazos.Count) return "";
+        var mazo = mazos[nombrando.Indice];
+        return nombrando.Nuevo ? Textos.T("nombre_dice_nuevo", mazo.Cartas) : Textos.T("nombre_dice", mazo.Nombre);
+    }
+
+    private static void PintarNombre(IntPtr hdc, int bx, int bw, int y0, int yBotones, int altoBoton, int W)
+    {
+        Escribir(hdc, fPeque, TENUE, Textos.T("nuevo_nombre"), bx, y0, bw, S(20), DT_SINGLELINE | DT_END_ELLIPSIS);
+        Caja(hdc, bx, y0 + S(24), bw, S(40), CAMPO);
+        Colocar(campoNombreMazo, bx + S(8), y0 + S(32), bw - S(16), S(24));
+        FilaDeBotones(hdc, W, yBotones, altoBoton,
+            (Textos.T(nombrando.Nuevo ? "nombre_no_guardar" : "as_atras"), false, DejarNombre),
+            (Textos.T("nombre_guardar"), true, GuardarNombre));
+    }
+
+    private static void GuardarNombre()
+    {
+        var (indice, nuevo, _, dicho) = nombrando;
+        var nombre = TextoDe(campoNombreMazo);
+        if (deTaller) { IrA(Paso.Mazo); mensaje = Textos.T("creador_guardado", nombre); Repintar(); return; }
+        var i = Program.CasaRenombrar(indice, nombre);
+        if (i < 0) { mensaje = Textos.T("casa_no_pude"); Repintar(); return; }
+        mazos = Program.CasaMazos(); cuantosMazos = mazos.Count;
+        if (!nuevo && abierto is { } m)
+        {
+            // Sólo cambia cómo se llama: sigue abierto, con sus combos y sus precios.
+            abierto = m with { Nombre = mazos[i].Nombre, Indice = i };
+            mazoElegido = i;
+            IrA(Paso.Mazo);
+            return;
+        }
+        AbrirMazo(i);
+        mensaje = dicho.Length > 0 ? dicho : Textos.T("creador_guardado", NombreDelMazo);
+        Repintar();
+    }
+
+    /// <summary>Sin guardarlo: el recién hecho se borra y se vuelve a la idea o a los cambios, por si se quiere pedir otra cosa. En uno de antes, no cambia nada.</summary>
+    private static void DejarNombre()
+    {
+        var (indice, nuevo, vuelta, _) = nombrando;
+        if (nuevo && !deTaller)
+        {
+            Program.CasaBorrarMazo(indice);
+            mazos = Program.CasaMazos(); cuantosMazos = mazos.Count;
+            // Al quitar el de arriba, el mazo de partida vuelve a su sitio en la lista.
+            if (abierto is { } partida)
+            {
+                var suSitio = Program.CasaIndiceDe(partida.Nombre);
+                abierto = partida with { Indice = suSitio };
+                mazoElegido = suSitio;
+            }
+        }
+        IrA(vuelta);
     }
 
     private static void PropuestaDePrueba()
@@ -1142,14 +1224,7 @@ internal static partial class Asistente
         zonas.Add(new Zona(rc, () => { creadorComodines = !creadorComodines; Repintar(); }));
         y += S(52);
         // Lo que se le quiera decir además.
-        // Sin mazo de partida la idea lo es todo: su casilla, más alta, y debajo unos ejemplos.
-        if (abierto is null)
-        {
-            Escribir(hdc, fPeque, TENUE, Textos.T("creador_nombre"), bx, y, S(136), S(36), DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
-            Caja(hdc, bx + S(140), y, bw - S(140), S(36), CAMPO);
-            Colocar(campoNombreMazo, bx + S(148), y + S(6), bw - S(156), S(24));
-            y += S(46);
-        }
+        // Sin mazo de partida la idea lo es todo: su casilla, más alta, y debajo unos ejemplos. El nombre se pregunta al acabar.
         var altoIdea = abierto is null ? Math.Clamp(yBotones - S(12) - (y + S(22)), S(40), S(84)) : S(36);
         Escribir(hdc, fPeque, TENUE, Textos.T(abierto is null ? "creador_idea_cero" : "creador_idea"), bx, y, bw, S(20), DT_SINGLELINE | DT_END_ELLIPSIS);
         Caja(hdc, bx, y + S(22), bw, altoIdea, CAMPO);

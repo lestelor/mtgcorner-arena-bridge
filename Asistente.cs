@@ -146,7 +146,7 @@ internal static partial class Asistente
         // La ventana del programa, ya instalado (Casa.cs).
         Instalando, Inicio, Mazos, Mazo, Guardar, Opciones,
         // Un mazo nuevo (pegado o de una idea) y el creador con la IA de cada uno (AsistenteMazos.cs).
-        Nuevo, Pegar, Creador, Pensando, Propuesta,
+        Nuevo, Pegar, Creador, Pensando, Propuesta, Nombre,
         // El historial de partidas y los mazos recomendados (AsistenteHistorial.cs).
         Historial, Recomendados }
 
@@ -203,7 +203,7 @@ internal static partial class Asistente
         Paso.Bienvenida or Paso.YaConectada or Paso.Entrenador => "amable",
         Paso.Contesta => "sargento",
         Paso.Hecho or Paso.Instalar or Paso.Instalando or Paso.Inicio or Paso.Mazos or Paso.Mazo or Paso.Guardar or Paso.Opciones
-            or Paso.Nuevo or Paso.Pegar or Paso.Creador or Paso.Pensando or Paso.Propuesta => tono,
+            or Paso.Nuevo or Paso.Pegar or Paso.Creador or Paso.Pensando or Paso.Propuesta or Paso.Nombre => tono,
         _ => "directo",
     };
 
@@ -257,7 +257,7 @@ internal static partial class Asistente
             deTaller = true;
             // Los de la ventana del programa, o cualquier otro con «:casa» detrás (conectar o elegir entrenador ya instalado).
             if (forzado is Paso.Inicio or Paso.Mazos or Paso.Mazo or Paso.Guardar or Paso.Opciones or Paso.Nuevo or Paso.Pegar or Paso.Creador or Paso.Pensando or Paso.Propuesta
-                || forzado is Paso.Historial or Paso.Recomendados
+                || forzado is Paso.Historial or Paso.Recomendados or Paso.Nombre
                 || pasoDePrueba.EndsWith(":casa", StringComparison.Ordinal))
             {
                 // Los pasos de la ventana del programa, con los mazos de verdad (sólo se leen).
@@ -336,7 +336,7 @@ internal static partial class Asistente
         // El taller: «Creador:cero», el creador sin mazo de partida; «Mazos:elegir», la lista eligiendo el de partida.
         if (deTaller && paso == Paso.Creador && trozosDePrueba.ElementAtOrDefault(1) == "cero") ADesdeCero();
         else if (deTaller && paso == Paso.Mazos && trozosDePrueba.ElementAtOrDefault(1) == "elegir") eligiendoBase = true;
-        else if (deTaller && paso is Paso.Mazo or Paso.Creador or Paso.Propuesta && mazos.Count > 0)
+        else if (deTaller && paso is Paso.Mazo or Paso.Creador or Paso.Propuesta or Paso.Nombre && mazos.Count > 0)
         {
             // En el taller, un mazo de verdad (sólo se lee): abierto, en las opciones del creador o con una propuesta de mentira.
             var pedido = paso;
@@ -349,6 +349,7 @@ internal static partial class Asistente
             }
             if (pedido == Paso.Creador) ACreador();
             if (pedido == Paso.Propuesta) PropuestaDePrueba();
+            if (pedido == Paso.Nombre) ANombrar(mazoElegido, nuevo: true, Paso.Creador);
         }
         else if (deTaller && paso == Paso.Creador) { ideaSuelta = "Golgari sacrifice, cheap, with Mayhem Devil"; abierto = null; ACreador(); }
         else if (deTaller && paso == Paso.Pensando) { progreso = Textos.T("creador_pensando"); PensadoDePrueba(); }
@@ -370,6 +371,8 @@ internal static partial class Asistente
 
         while (GetMessage(out var m, IntPtr.Zero, 0, 0) > 0)
         {
+            // Intro en la casilla del nombre: guardarlo (la casilla se queda con la tecla y no llegaría a la ventana).
+            if (paso == Paso.Nombre && m.message == WM_KEYDOWN && m.wParam.ToInt64() == 0x0D) { GuardarNombre(); continue; }
             TranslateMessage(ref m);
             DispatchMessage(ref m);
         }
@@ -391,7 +394,7 @@ internal static partial class Asistente
 
     private static void IrA(Paso p)
     {
-        if (paso is Paso.Clave or Paso.Instalar or Paso.Pegar or Paso.Creador) QuitarCampos();
+        if (paso is Paso.Clave or Paso.Instalar or Paso.Pegar or Paso.Creador or Paso.Nombre) QuitarCampos();
         paso = p;
         bajoRaton = -1;
         mensaje = "";
@@ -400,6 +403,7 @@ internal static partial class Asistente
         if (p == Paso.Instalar) PonerCampoCarpeta();
         if (p == Paso.Pegar) PonerCamposDeMazo();
         if (p == Paso.Creador) PonerCampoIdea();
+        if (p == Paso.Nombre) PonerCampoNombre();
         Repintar();
     }
 
@@ -1059,6 +1063,9 @@ internal static partial class Asistente
                 case Paso.Propuesta:
                     PintarPropuesta(hdc, bx, bw, yContenido, yBotones, altoBoton, W);
                     break;
+                case Paso.Nombre:
+                    PintarNombre(hdc, bx, bw, yContenido, yBotones, altoBoton, W);
+                    break;
                 case Paso.Historial:
                     PintarHistorial(hdc, bx, bw, yContenido, yBotones, altoBoton, W);
                     break;
@@ -1177,6 +1184,7 @@ internal static partial class Asistente
         Paso.Creador => DichoDelCreador(),
         Paso.Pensando => progreso,
         Paso.Propuesta => DichoDeLaPropuesta(),
+        Paso.Nombre => DichoDelNombre(),
         Paso.Historial => DichoDelHistorial(),
         Paso.Recomendados => Textos.T("reco_dice"),
         Paso.Guardar => Textos.T(ocupado ? "casa_guardar_leyendo" : "casa_guardar"),
