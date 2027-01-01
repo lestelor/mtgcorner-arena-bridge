@@ -448,3 +448,8 @@ dirección de la web, que no existe.
 **Retoques tras probar `prueba8`** (copia `bin/prueba9`): con un mazo abierto el entrenador sale entero y pequeño,
 con la carta debajo (de busto parecía que la carta lo tapaba), y hay un botón "Menú" fijo al pie de su columna en
 todas las pantallas menos el inicio. Donde arriba se dice "busto", ya no lo es.
+
+**La mano inicial** (2027-01-01, tras subir la 2.1.0, copia `bin/prueba10`): la fila "AL FONDO" pasa a "DEVUELVE: X (al
+fondo de tu biblioteca)", porque el dueño no la reconoció, y las cartas que se pueden jugar como tierra por su otra cara
+(`CartasLocales.ValenDeTierra`, LinkedFaceType 10) cuentan como tierra en el veredicto, las probabilidades y la pregunta
+a la IA. Taller: `--probar-mano grp,grp,… [mulligans]`.

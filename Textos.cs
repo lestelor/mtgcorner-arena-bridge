@@ -1893,6 +1893,16 @@ internal static class Textos
             "(put {0} on the bottom)", "(pon {0} al fondo)", "({0} unter die Bibliothek)", "(mets-en {0} en dessous)",
             "(põe {0} no fundo)", "(mettine {0} in fondo)", "（{0} 枚をボトムに）", "（将 {0} 张置底）",
         ],
+        ["mul_con_dobles"] =
+        [
+            "{0} (+{1} playable as a land)", "{0} (+{1} que valen de tierra)", "{0} (+{1} als Land spielbar)", "{0} (+{1} jouables comme terrain)",
+            "{0} (+{1} jogáveis como terreno)", "{0} (+{1} giocabili come terra)", "{0}（+土地として使える{1}枚）", "{0}（+{1} 张可当地使用）",
+        ],
+        ["mul_bajo_biblioteca"] =
+        [
+            "{0} (to the bottom of your library)", "{0} (al fondo de tu biblioteca)", "{0} (unter deine Bibliothek)", "{0} (sous ta bibliothèque)",
+            "{0} (para o fundo do grimório)", "{0} (in fondo al tuo grimorio)", "{0}（ライブラリーの一番下へ）", "{0}（置于牌库底）",
+        ],
         ["mul_resumen"] =
         [
             "Lands: {0} · 1–2 mana plays: {1}.", "Tierras: {0} · jugadas de 1–2 maná: {1}.", "Länder: {0} · Karten für 1–2 Mana: {1}.", "Terrains : {0} · sorts à 1–2 mana : {1}.",
@@ -2802,8 +2812,8 @@ internal static class Textos
         ],
         ["mul_l_fondo"] =
         [
-            "BOTTOM", "AL FONDO", "NACH UNTEN", "DESSOUS",
-            "FUNDO", "IN FONDO", "ボトム", "置底",
+            "GIVE BACK", "DEVUELVE", "ABGEBEN", "À RENDRE",
+            "DEVOLVE", "DA RENDERE", "戻す", "放回",
         ],
         ["mul_l_mano"] =
         [

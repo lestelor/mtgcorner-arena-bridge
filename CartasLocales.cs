@@ -53,6 +53,32 @@ internal static class CartasLocales
     private static string Limpiar(string texto) =>
         Regex.Replace(Regex.Replace(texto, @"<[^>]+>", ""), @"\{o([^}]*)\}", m => "{" + m.Groups[1].Value.Trim('(', ')') + "}");
 
+    private static readonly Dictionary<int, bool> deTierraPorDetras = new();
+
+    /// <summary>
+    /// De estas cartas, las que SE PUEDEN JUGAR COMO TIERRA por su otra cara (Malakir Rebirth, Hagra Mauling): en la
+    /// base de Arena, LinkedFaceType 10 con una tierra detrás. Las que se transforman en tierra (tipo 2) no valen: no se
+    /// juegan así desde la mano. El usuario, 2027-01-01: una mano con dos de éstas salía como «Tierras: 1».
+    /// </summary>
+    internal static HashSet<int> ValenDeTierra(IEnumerable<int> grps)
+    {
+        var pedidos = grps.Where(g => g > 0).Distinct().ToArray();
+        lock (deTierraPorDetras)
+        {
+            var faltan = pedidos.Where(g => !deTierraPorDetras.ContainsKey(g)).ToArray();
+            if (faltan.Length > 0)
+                try
+                {
+                    var filas = BaseArena.Filas("select c.GrpId, o.Types, c.Types from Cards c left join Cards o on c.LinkedFaceType = 10 and o.GrpId = cast(c.LinkedFaceGrpIds as integer) "
+                        + $"where c.GrpId in ({string.Join(",", faltan)})", 3);
+                    foreach (var f in filas)
+                        if (int.TryParse(f[0], out var g)) deTierraPorDetras[g] = (f[1] ?? "").Split(',').Contains("5") && !(f[2] ?? "").Split(',').Contains("5");
+                }
+                catch { /* sin base de cartas: ninguna, como antes */ }
+            return pedidos.Where(g => deTierraPorDetras.GetValueOrDefault(g)).ToHashSet();
+        }
+    }
+
     private static HashSet<string>? nombresDeArena;
 
     /// <summary>

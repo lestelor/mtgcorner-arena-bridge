@@ -70,6 +70,7 @@ internal static partial class Program
         if (args.Length > 0 && args[0] == "--probar-abrir") return ProbarAbrir(args.Skip(1).ToArray());
         if (args.Length > 0 && args[0] == "--probar-creador") return await ProbarCreador(args.Skip(1).ToArray());
         // Taller: el historial de partidas leído del registro de Arena (se apunta, como haría el programa) y su resumen.
+        if (args.Length > 0 && args[0] == "--probar-mano") return ProbarMano(args.Skip(1).ToArray());
         if (args.Length > 0 && args[0] == "--probar-historial") return ProbarHistorial();
         // Taller: los mazos recomendados de un formato, como los lee la ventana (de la web, o del fichero de MTGCORNER_RECOMENDADOS).
         if (args.Length > 0 && args[0] == "--probar-recomendados") return await ProbarRecomendados(args.ElementAtOrDefault(1) ?? "standard");

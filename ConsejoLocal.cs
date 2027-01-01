@@ -320,7 +320,10 @@ internal static class ConsejoLocal
         }
         var tamMazo = mazo.Sum(x => x.N);
         var colores = MesaConsejo.ColoresDeLaMano(mano, datos, mazo.Select(x => x.Grp), comandantes.Select(x => x.Grp).ToArray());
-        var unaTierraSinUno = tierras == 1 && alFondoN == 0 && empiezo != false
+        // Las que se pueden jugar como tierra por su otra cara: las probabilidades ya las cuentan (Program.Probabilidades).
+        var deDobleUso = CartasLocales.ValenDeTierra(mano);
+        var dobles = mano.Where(deDobleUso.Contains).ToArray();
+        var unaTierraSinUno = tierras == 1 && dobles.Length == 0 && alFondoN == 0 && empiezo != false
             && !mano.Any(g => datos.TryGetValue(g, out var d) && !d.Tierra && Regex.IsMatch(d.Tipo, @"\bCreature\b") && d.Cmc <= 1);
 
         var p = new List<string>
@@ -344,9 +347,11 @@ internal static class ConsejoLocal
             : empiezo == false
                 ? "the player is ON THE DRAW (the opponent goes first, so the player draws one more card before each of their turns)"
                 : "who goes first is unknown (the odds assume the player is on the play)")}; {probabilidad}% chance of having {objetivo} lands on turn {objetivo}{(segunda is { } s2 ? $"; {s2}% chance of a second land by turn 2" : "")}.");
-        if (tierras == 0) p.Add("No lands in hand: mulligan.");
+        if (dobles.Length > 0)
+            p.Add($"Besides those lands, {dobles.Length} card(s) in hand can be PLAYED AS A LAND using their other face: {string.Join(", ", dobles.Select(g => datos.TryGetValue(g, out var d) ? d.Nombre : "#" + g))}. The odds above already count them as lands.");
+        if (tierras + dobles.Length == 0) p.Add("No lands in hand: mulligan.");
         if (unaTierraSinUno) p.Add($"HARD RULE: one land, {(empiezo == true ? "on the play" : "who goes first unknown")}, and no creature that costs 1 in hand: the answer is \"mulligan\".");
-        if (tierras == 1 && alFondoN == 0 && !unaTierraSinUno)
+        if (tierras == 1 && dobles.Length == 0 && alFondoN == 0 && !unaTierraSinUno)
             p.Add("ONE LAND, keeping all seven cards: no fixed rule, think it through, and do not call it a keep just because the spells are cheap. "
                 + "Ask what that single land casts on turns 1-2 and what happens if the second land is late, using the second-land odds above. "
                 + "On the play it is usually a mulligan. It can be a keep, far more often on the draw, when the deck's curve is low and the hand has real early plays the one land pays for, "

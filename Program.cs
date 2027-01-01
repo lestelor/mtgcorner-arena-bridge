@@ -2716,7 +2716,10 @@ internal static partial class Program
     {
         var datos = cartasDelMazoActual.GroupBy(c => c.Grp).ToDictionary(g => g.Key, g => g.First());
         var tamMazo = mazo.Length > 0 ? mazo.Sum(c => c.N) : 60;
-        var tierrasMazo = datos.Count > 0 ? mazo.Where(c => datos.TryGetValue(c.Grp, out var d) && d.Tierra).Sum(c => c.N) : (int)Math.Round(tamMazo * 0.4);
+        // Las que se pueden jugar como tierra por su otra cara cuentan como tierra, en la mano y en el mazo.
+        var dobles = CartasLocales.ValenDeTierra([.. cartas, .. mazo.Select(c => c.Grp)]);
+        tierras += cartas.Count(dobles.Contains);
+        var tierrasMazo = datos.Count > 0 ? mazo.Where(c => dobles.Contains(c.Grp) || datos.TryGetValue(c.Grp, out var d) && d.Tierra).Sum(c => c.N) : (int)Math.Round(tamMazo * 0.4);
         var quedan = Math.Max(0, tierrasMazo - tierras);
         var biblioteca = Math.Max(1, tamMazo - cartas.Length);
         var extra = empiezo == false ? 1 : 0;
@@ -2785,7 +2788,7 @@ internal static partial class Program
     private static string LineasDeMano(string decision, string? fondo, string mano, string? porQue, string? cuentas)
     {
         var l = new List<string> { FilaDeAviso("mul_l_decision", decision.TrimEnd('.', '。')) };
-        if (fondo is { Length: > 0 }) l.Add(FilaDeAviso("mul_l_fondo", fondo.Trim('(', ')', '（', '）').TrimEnd('.', '。')));
+        if (fondo is { Length: > 0 }) l.Add(FilaDeAviso("mul_l_fondo", (fondo[0] is '(' or '（' ? fondo.Trim('(', ')', '（', '）') : fondo).TrimEnd('.', '。')));
         if (mano.Length > 0) l.Add(FilaDeAviso("mul_l_mano", mano.TrimEnd('.', '。')));
         if (porQue is { Length: > 0 }) l.Add(FilaDeAviso("consejo_l_porque", porQue));
         if (cuentas is { Length: > 0 }) l.Add(FilaDeAviso("mul_l_cuentas", cuentas));
@@ -2797,7 +2800,7 @@ internal static partial class Program
     {
         var clave = veredicto == "keep" ? "mul_quedate" : veredicto == "mulligan" ? "mul_mulligan" : "mul_arriesgada";
         var fondo = clave == "mul_mulligan" ? null
-            : alFondo > 0 && alFondoIa is { Length: > 0 } ? string.Join(", ", alFondoIa)
+            : alFondo > 0 && alFondoIa is { Length: > 0 } ? Textos.T("mul_bajo_biblioteca", string.Join(", ", alFondoIa))
             : ValorDeFila(deLasCuentas, "mul_l_fondo");
         return LineasDeMano(Textos.T(clave), fondo, ValorDeFila(deLasCuentas, "mul_l_mano") ?? "", razon, ValorDeFila(deLasCuentas, "mul_l_cuentas"));
     }
@@ -2859,18 +2862,22 @@ internal static partial class Program
         var conservas = 7 - mulligans;
 
         var (p, objetivo, segunda) = Probabilidades(cartas, tierras, mazo, empiezo);
+        // Con las que también valen de tierra (con demasiadas tierras, ésas se juegan por la otra cara y no sobran).
+        var deDobleUso = CartasLocales.ValenDeTierra(cartas);
+        var dobles = cartas.Count(deDobleUso.Contains);
+        var conDobles = tierras >= 4 ? tierras : Math.Min(4, tierras + dobles);
 
-        var veredicto = conservas <= 5 ? (tierras is >= 1 and <= 5 ? "mul_quedate" : "mul_arriesgada")
-            : tierras == 0 || tierras >= 6 ? "mul_mulligan"
-            : tierras == 1 ? (empiezo == false && baratas >= 3 ? "mul_arriesgada" : "mul_mulligan")
-            : tierras == 2 ? (baratas >= 2 && p >= 0.5 ? "mul_quedate" : "mul_arriesgada")
-            : tierras == 5 ? (conservas <= 6 ? "mul_quedate" : "mul_arriesgada")
+        var veredicto = conservas <= 5 ? (conDobles is >= 1 and <= 5 ? "mul_quedate" : "mul_arriesgada")
+            : conDobles == 0 || conDobles >= 6 ? "mul_mulligan"
+            : conDobles == 1 ? (empiezo == false && baratas >= 3 ? "mul_arriesgada" : "mul_mulligan")
+            : conDobles == 2 ? (baratas >= 2 && p >= 0.5 ? "mul_quedate" : "mul_arriesgada")
+            : conDobles == 5 ? (conservas <= 6 ? "mul_quedate" : "mul_arriesgada")
             : "mul_quedate";
 
         var fondo = mulligans > 0 && veredicto != "mul_mulligan" ? FondoPorCuentas(cartas, tierras, mulligans, datos) : null;
         var lineas = new List<string>();
         // La probabilidad, sólo si dice algo: con 4 tierras o más ya está hecha.
-        if (tierras < objetivo) lineas.Add(Textos.T(empiezo == false ? "mul_prob_robando" : "mul_prob", Math.Round(p * 100), objetivo));
+        if (tierras + dobles < objetivo) lineas.Add(Textos.T(empiezo == false ? "mul_prob_robando" : "mul_prob", Math.Round(p * 100), objetivo));
         if (segunda is { } s2) lineas.Add(Textos.T("mul_segunda", Math.Round(s2 * 100)));
         // Tu historial con manos así (mismo mazo, mismas tierras, mismos mulligans), si hay bastante.
         if (nombreMazo is { Length: > 0 })
@@ -2883,7 +2890,24 @@ internal static partial class Program
             }
         }
         // En filas, siempre en el mismo orden (ver LineasDeMano).
-        return LineasDeMano(Textos.T(veredicto), fondo, Textos.T("mul_resumen", tierras, baratas), null, string.Join(" ", lineas));
+        return LineasDeMano(Textos.T(veredicto), fondo, Textos.T("mul_resumen", dobles > 0 ? Textos.T("mul_con_dobles", tierras, dobles) : tierras.ToString(), baratas), null, string.Join(" ", lineas));
+    }
+
+    /// <summary>Taller: «--probar-mano grp,grp,…[ mulligans]» escribe el consejo de esa mano, sin ventanas ni IA, con un mazo de 100 de relleno con 36 islas.</summary>
+    private static int ProbarMano(string[] a)
+    {
+        var mano = (a.ElementAtOrDefault(0) ?? "").Split(',').Select(x => int.TryParse(x, out var g) ? g : 0).Where(g => g > 0).ToArray();
+        int.TryParse(a.ElementAtOrDefault(1), out var mulligans);
+        const int isla = 91303, relleno = 97663;
+        var datos = CartasLocales.De([.. mano, isla, relleno]);
+        (int Grp, int N)[] mazo = [.. mano.Where(g => g != isla && g != relleno).Distinct().Select(g => (g, 1)), (isla, 36)];
+        mazo = [.. mazo, (relleno, 100 - mazo.Sum(c => c.N))];
+        cartasDelMazoActual = [.. mazo.Where(c => datos.ContainsKey(c.Grp)).Select(c => new Columna.CartaMazo(c.Grp, c.N, datos[c.Grp].Nombre, datos[c.Grp].Coste, datos[c.Grp].Cmc, datos[c.Grp].Tierra, null))];
+        var cuentas = TextoMulligan(mano, mano.Count(g => datos.TryGetValue(g, out var d) && d.Tierra), mulligans, mazo, null, true);
+        Console.WriteLine(cuentas);
+        Console.WriteLine("-- con lo que diria la IA:");
+        Console.WriteLine(ManoConIa(cuentas, "keep", "(reason)", mulligans > 0 ? [datos[mano[^1]].Nombre] : null, mulligans));
+        return 0;
     }
 
     /// <summary>
@@ -2897,15 +2921,17 @@ internal static partial class Program
         if (datos.Count == 0) return Textos.T("mul_al_fondo", mulligans);
         var restantes = cartas.Where(g => datos.ContainsKey(g)).Select(g => datos[g]).ToList();
         var elegidas = new List<string>();
+        // Las que también valen de tierra, las últimas en devolverse mientras falten tierras.
+        var valen = CartasLocales.ValenDeTierra(cartas);
         for (var i = 0; i < mulligans && restantes.Count > 0; i++)
         {
             var quedanTierras = restantes.Count(c => c.Tierra);
-            var c = quedanTierras >= 4 ? restantes.First(x => x.Tierra) : restantes.Where(x => !x.Tierra).OrderByDescending(x => x.Cmc).FirstOrDefault() ?? restantes[0];
+            var c = quedanTierras >= 4 ? restantes.First(x => x.Tierra) : restantes.Where(x => !x.Tierra).OrderBy(x => quedanTierras < 4 && valen.Contains(x.Grp)).ThenByDescending(x => x.Cmc).FirstOrDefault() ?? restantes[0];
             elegidas.Add(c.Nombre);
             restantes.Remove(c);
         }
-        // Sólo los nombres: van en su fila, «AL FONDO».
-        return elegidas.Count > 0 ? string.Join(", ", elegidas) : Textos.T("mul_al_fondo", mulligans);
+        // Los nombres y adónde van: en su fila, «DEVUELVE».
+        return elegidas.Count > 0 ? Textos.T("mul_bajo_biblioteca", string.Join(", ", elegidas)) : Textos.T("mul_al_fondo", mulligans);
     }
 
     /// <summary>Quita de un texto de las cuentas la frase de qué poner debajo (cuando la IA ya lo ha dicho).</summary>
