@@ -53,6 +53,31 @@ internal static class CartasLocales
     private static string Limpiar(string texto) =>
         Regex.Replace(Regex.Replace(texto, @"<[^>]+>", ""), @"\{o([^}]*)\}", m => "{" + m.Groups[1].Value.Trim('(', ')') + "}");
 
+    private static HashSet<string>? nombresDeArena;
+
+    /// <summary>
+    /// ¿Hay en Arena una carta con este nombre (en inglés)? Para no enseñar
+    /// combos con piezas que en Arena no existen. Sin la base de cartas no se
+    /// puede juzgar, y entonces no se descarta nada.
+    /// </summary>
+    internal static bool EstaEnArena(string nombre)
+    {
+        var todos = nombresDeArena;
+        if (todos is null)
+        {
+            todos = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                foreach (var f in BaseArena.Filas("select distinct l.Loc from Cards c join Localizations_enUS l on l.LocId = c.TitleId", 1))
+                    if (f[0] is { Length: > 0 } n) todos.Add(n);
+            }
+            catch { /* sin base: abajo */ }
+            // Vacía (la base no estaba): no se guarda, y se vuelve a intentar la próxima vez.
+            if (todos.Count > 0) nombresDeArena = todos;
+        }
+        return todos.Count == 0 || todos.Contains(nombre) || todos.Contains(nombre.Split(" // ")[0]);
+    }
+
     /// <summary>Los datos de cada carta que la base conozca, por su número de Arena.</summary>
     internal static Dictionary<int, CartaArena> De(IEnumerable<int> grps)
     {

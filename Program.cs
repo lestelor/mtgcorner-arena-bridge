@@ -72,6 +72,8 @@ internal static partial class Program
     private static readonly JsonSerializerOptions JsonOpciones = new(JsonSerializerDefaults.Web);
 
     /// <summary>La versión de este ejecutable (&lt;Version&gt; del .csproj).</summary>
+    /// <summary>La versión, para quien se identifica ante otros servicios (AmenazasLocales).</summary>
+    internal static string VersionPublica => VersionPropia;
     private static string VersionPropia =>
         Assembly.GetExecutingAssembly().GetName().Version is { } v ? $"{v.Major}.{v.Minor}.{v.Build}" : "0.0.0";
 
@@ -348,9 +350,14 @@ internal static partial class Program
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     private static extern int MessageBoxW(IntPtr hWnd, string text, string caption, uint type);
 
+    [DllImport("kernel32.dll")] private static extern bool AttachConsole(int proceso);
+    [DllImport("kernel32.dll")] private static extern bool AllocConsole();
+
     private static async Task<int> Main(string[] args)
     {
-        Console.OutputEncoding = Encoding.UTF8;
+        // Sin consola propia desde la 2.1.0 (WinExe): si se lanza desde una, los talleres escriben en ella.
+        try { AttachConsole(-1); } catch { /* sin consola de quien lo lanza */ }
+        try { Console.OutputEncoding = Encoding.UTF8; } catch { /* sin consola: nada que codificar */ }
         // Lo primero que se lee en la ventana: qué versión es ésta (pedido del
         // usuario el 2026-09-26, para saber qué tiene sin buscar el fichero).
         Console.WriteLine($"MTG Corner Arena Companion v{VersionPropia}");
@@ -698,8 +705,14 @@ internal static partial class Program
             static string Mandos(Contexto.Comandante[]? cs) => cs is { Length: > 0 } ? string.Join(", ", cs.Select(c => $"{c.Grp} ({(c.EnZona ? "zona de mando" : "fuera")}, lanzado {c.Lanzado})")) : "-";
             void Escribir(string que, Contexto.Mesa m) => Console.WriteLine(
                 $"{que} T{m.Turno} vidas {m.VidaYo}/{m.VidaRival} mano=[{string.Join(",", m.Mano)}]\n  mía:   {string.Join(" | ", m.Mia.Where(c => !c.Tierra).Select(Carta))} (+{m.Mia.Count(c => c.Tierra)} tierras, {m.Mia.Count(c => c.Tierra && !c.Girada)} sin girar)\n  rival: {string.Join(" | ", m.DelRival.Where(c => !c.Tierra).Select(Carta))} (+{m.DelRival.Count(c => c.Tierra)} tierras)\n  comandante: {Mandos(m.Comandantes)} · del rival: {Mandos(m.ComandantesRival)}");
-            Contexto.MiFasePrincipal += m => { Escribir("FASE PRINCIPAL", m); Apuntar(m, false); };
-            Contexto.TurnoDelRival += m => { Escribir("TURNO RIVAL", m); Apuntar(m, true); };
+            // Los permanentes que eligieron un tipo al entrar (Cavern of Souls): cuál.
+            void Elegidos(Contexto.Mesa m)
+            {
+                var e = m.Mia.Concat(m.DelRival).Where(c => c.Elegido is not null).Select(c => $"{c.Grp}#{c.Id} {c.Elegido}").ToArray();
+                if (e.Length > 0) Console.WriteLine("  tipo elegido: " + string.Join(" | ", e));
+            }
+            Contexto.MiFasePrincipal += m => { Escribir("FASE PRINCIPAL", m); Elegidos(m); Apuntar(m, false); };
+            Contexto.TurnoDelRival += m => { Escribir("TURNO RIVAL", m); Elegidos(m); Apuntar(m, true); };
             Contexto.Repasar(registroM);
             Console.WriteLine($"vistas del rival al final: [{string.Join(",", Contexto.VistasRival)}]  formato={Contexto.Formato}");
             if (!args.Contains("--consejo")) return 0;
@@ -2246,7 +2259,9 @@ internal static partial class Program
         // Sin valor (nunca se tocó la chincheta), plegada: es lo de salida.
         bool? DraftPlegada = null,
         // Versión autónoma: cuándo se pide consejo a la IA («turno», «pulsar» o «no»; ver Autonomo.cs).
-        string? ModoConsejo = null);
+        string? ModoConsejo = null,
+        // Versión autónoma 2.1: la carpeta donde se instaló el programa y donde guarda las listas (ver Autonomo.Instalar).
+        string? CarpetaInstalacion = null);
     private static DateTime? primerUso, opinionPreguntada;
     private static int partidasVistas, opinionVeces;
     private static bool opinionRespondida;
@@ -2313,6 +2328,8 @@ internal static partial class Program
     private static void GuardarAjustes()
     {
         if (sinGuardarAjustes) return;
+        // En el programa autónomo de fondo: antes, lo que la ventana haya cambiado entre tanto (Casa.cs).
+        AbsorberAjustesDeFuera();
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(FicheroAjustes)!);
@@ -2320,7 +2337,9 @@ internal static partial class Program
             // arranque), la que hubiera: guardar otra cosa no puede soltarla.
             bool? plegada = draftPlegadaLeida ? Columna.DraftPlegada : LeerAjustes().DraftPlegada;
             File.WriteAllText(FicheroAjustes, JsonSerializer.Serialize(new Ajustes(consejoActivo, tonoActual, primerUso, partidasVistas,
-                opinionPreguntada, opinionVeces, opinionRespondida, plegada, modoConsejo), JsonOpciones));
+                opinionPreguntada, opinionVeces, opinionRespondida, plegada, modoConsejo, carpetaInstalacion), JsonOpciones));
+            // Lo escrito aquí no es un cambio «de fuera».
+            if (fechaAjustesVista is not null) fechaAjustesVista = FechaDeAjustes() ?? fechaAjustesVista;
         }
         catch { /* sin guardar, vale para esta sesión */ }
     }
@@ -2341,7 +2360,9 @@ internal static partial class Program
         [property: System.Text.Json.Serialization.JsonPropertyName("jugada")] string? Jugada,
         [property: System.Text.Json.Serialization.JsonPropertyName("ataque")] string? Ataque,
         [property: System.Text.Json.Serialization.JsonPropertyName("por_que")] string? PorQue,
-        [property: System.Text.Json.Serialization.JsonPropertyName("datos")] DatosConsejo? Datos = null);
+        [property: System.Text.Json.Serialization.JsonPropertyName("datos")] DatosConsejo? Datos = null,
+        // 2.1: la tierra que toca jugar, aparte de los hechizos, para darle su fila en el aviso.
+        [property: System.Text.Json.Serialization.JsonPropertyName("tierra")] string? Tierra = null);
 
     /// <summary>
     /// LO QUE LA WEB HA CALCULADO, SUELTO (desde el 1.22.0, 2026-10-08): el letal,
@@ -2717,11 +2738,68 @@ internal static partial class Program
     /// <summary>El consejo de la mano en el aviso y en la fila «Mano: …» de la columna; el veredicto es la primera frase.</summary>
     private static void MostrarMano(string texto)
     {
-        var veredicto = texto.Split(". ", 2)[0].TrimEnd('.');
+        var veredicto = ValorDeFila(texto, "mul_l_decision") ?? texto.Split(". ", 2)[0].TrimEnd('.');
         manoAviso = (Textos.T("col_mano", veredicto), texto, DateTime.UtcNow.AddSeconds(90));
         Columna.Destacar("mano");
         refrescarColumna?.Invoke();
         Superposicion.MostrarSinEsperar(Textos.T("mul_titulo"), texto, 20, importante: true, avatar: FiguraEntrenador());
+    }
+
+    // ── LOS CONSEJOS, EN FILAS (2027-01-01) ───────────────────────────────
+    //
+    // El usuario: «formatea mejor los consejos de salida, si mulligan o
+    // continuar, para que se entienda mejor: siempre la misma información en el
+    // mismo sitio, para que la vista vaya rápido a lo que interesa. Y lo mismo
+    // para los consejos». Eran frases seguidas. Ahora cada dato va en su fila,
+    // con su etiqueta, y siempre en el mismo orden (las pinta en dos columnas
+    // Superposicion.CuerpoEnFilas): en la mano, decisión, al fondo, mano, por
+    // qué y cuentas; en el turno, tierra, juega, ataca y por qué.
+
+    /// <summary>Una fila «ETIQUETA⇥valor» de un aviso. Sin valor, una raya: la fila sigue en su sitio.</summary>
+    private static string FilaDeAviso(string claveEtiqueta, string? valor) =>
+        Textos.T(claveEtiqueta) + "\t" + (valor is { Length: > 0 } ? valor.Trim() : "—");
+
+    /// <summary>El valor de una fila de un aviso en filas, por su etiqueta; null si no la lleva.</summary>
+    private static string? ValorDeFila(string texto, string claveEtiqueta)
+    {
+        var etiqueta = Textos.T(claveEtiqueta) + "\t";
+        return texto.Split('\n').FirstOrDefault(l => l.StartsWith(etiqueta, StringComparison.Ordinal))?[etiqueta.Length..];
+    }
+
+    /// <summary>
+    /// Las filas de un combo en su aviso: las cartas que ya están, la que falta
+    /// (si falta, con su nota: «está en tu mazo») y lo que hace. Con el combo
+    /// completo van todas juntas.
+    /// </summary>
+    private static string FilasDeCombo(PiezaAmenaza[] piezas, string? resultado, bool completo, string? notaDeLaQueFalta = null)
+    {
+        var estan = piezas.Where(p => completo || p.EnMesa).Select(p => p.Nombre).ToArray();
+        var l = new List<string> { FilaDeAviso("aviso_l_cartas", string.Join(" + ", estan)) };
+        var falta = completo ? "" : string.Join(" + ", piezas.Where(p => !p.EnMesa).Select(p => p.Nombre));
+        if (falta.Length > 0) l.Add(FilaDeAviso("aviso_l_falta", falta + (notaDeLaQueFalta is { Length: > 0 } ? " " + notaDeLaQueFalta : "")));
+        if (resultado is { Length: > 0 }) l.Add(FilaDeAviso("aviso_l_hace", resultado));
+        return string.Join("\n", l);
+    }
+
+    /// <summary>El consejo de la mano, siempre en el mismo orden: decisión, al fondo (si toca), mano, por qué (si lo dice la IA) y cuentas.</summary>
+    private static string LineasDeMano(string decision, string? fondo, string mano, string? porQue, string? cuentas)
+    {
+        var l = new List<string> { FilaDeAviso("mul_l_decision", decision.TrimEnd('.', '。')) };
+        if (fondo is { Length: > 0 }) l.Add(FilaDeAviso("mul_l_fondo", fondo.Trim('(', ')', '（', '）').TrimEnd('.', '。')));
+        if (mano.Length > 0) l.Add(FilaDeAviso("mul_l_mano", mano.TrimEnd('.', '。')));
+        if (porQue is { Length: > 0 }) l.Add(FilaDeAviso("consejo_l_porque", porQue));
+        if (cuentas is { Length: > 0 }) l.Add(FilaDeAviso("mul_l_cuentas", cuentas));
+        return string.Join("\n", l);
+    }
+
+    /// <summary>El consejo de la mano con lo que dice la IA: su decisión, su porqué y lo que manda al fondo; lo demás, de las cuentas y en su sitio.</summary>
+    private static string ManoConIa(string deLasCuentas, string veredicto, string razon, string[]? alFondoIa, int alFondo)
+    {
+        var clave = veredicto == "keep" ? "mul_quedate" : veredicto == "mulligan" ? "mul_mulligan" : "mul_arriesgada";
+        var fondo = clave == "mul_mulligan" ? null
+            : alFondo > 0 && alFondoIa is { Length: > 0 } ? string.Join(", ", alFondoIa)
+            : ValorDeFila(deLasCuentas, "mul_l_fondo");
+        return LineasDeMano(Textos.T(clave), fondo, ValorDeFila(deLasCuentas, "mul_l_mano") ?? "", razon, ValorDeFila(deLasCuentas, "mul_l_cuentas"));
     }
 
     private static async Task MulliganConIa(HttpClient http, int[] cartas, int tierras, int mulligans, int alFondo, string deLasCuentas, int esta, bool? empiezo)
@@ -2752,16 +2830,8 @@ internal static partial class Program
                 segunda = segunda is { } s ? Math.Round(s * 100) : (double?)null,
             }, JsonOpciones, tope.Token);
             var d = r.IsSuccessStatusCode ? await r.Content.ReadFromJsonAsync<RespuestaMulligan>(JsonOpciones, tope.Token) : null;
-            if (d?.Veredicto is { } v && d.Razon is { Length: > 0 } razon)
-            {
-                var clave = v == "keep" ? "mul_quedate" : v == "mulligan" ? "mul_mulligan" : "mul_arriesgada";
-                // El veredicto de la IA delante, su razón, y las cuentas de antes sin su veredicto.
-                var cuentas = deLasCuentas.Split(". ", 2) is { Length: 2 } partes ? partes[1] : "";
-                // Qué poner debajo: lo que diga la IA; si no lo dice, lo de las cuentas (ya va en `cuentas`).
-                var fondo = alFondo > 0 && clave != "mul_mulligan" && d.AlFondo is { Length: > 0 } af ? " " + Textos.T("mul_fondo_cuales", string.Join(", ", af)) : "";
-                if (fondo.Length > 0) cuentas = QuitarFondo(cuentas);
-                conIa = $"{Textos.T(clave)}{fondo} {razon} {cuentas}".Trim();
-            }
+            // El veredicto y la razón de la IA, y lo que manda al fondo; lo demás, de las cuentas (ver ManoConIa).
+            if (d?.Veredicto is { } v && d.Razon is { Length: > 0 } razon) conIa = ManoConIa(deLasCuentas, v, razon, d.AlFondo, alFondo);
         }
         catch { /* sin IA (o tarda demasiado): el de las cuentas */ }
         // Si mientras pensaba ha llegado otra mano o ya ha empezado la partida, ya no sirve.
@@ -2797,11 +2867,8 @@ internal static partial class Program
             : tierras == 5 ? (conservas <= 6 ? "mul_quedate" : "mul_arriesgada")
             : "mul_quedate";
 
-        var lineas = new List<string>
-        {
-            Textos.T(veredicto) + (mulligans > 0 && veredicto != "mul_mulligan" ? " " + FondoPorCuentas(cartas, tierras, mulligans, datos) : ""),
-            Textos.T("mul_resumen", tierras, baratas),
-        };
+        var fondo = mulligans > 0 && veredicto != "mul_mulligan" ? FondoPorCuentas(cartas, tierras, mulligans, datos) : null;
+        var lineas = new List<string>();
         // La probabilidad, sólo si dice algo: con 4 tierras o más ya está hecha.
         if (tierras < objetivo) lineas.Add(Textos.T(empiezo == false ? "mul_prob_robando" : "mul_prob", Math.Round(p * 100), objetivo));
         if (segunda is { } s2) lineas.Add(Textos.T("mul_segunda", Math.Round(s2 * 100)));
@@ -2815,7 +2882,8 @@ internal static partial class Program
                 lineas.Add(Textos.T("mul_historial", tierras, g, parecidas.Count - g, Math.Round(100.0 * g / parecidas.Count)));
             }
         }
-        return string.Join(" ", lineas);
+        // En filas, siempre en el mismo orden (ver LineasDeMano).
+        return LineasDeMano(Textos.T(veredicto), fondo, Textos.T("mul_resumen", tierras, baratas), null, string.Join(" ", lineas));
     }
 
     /// <summary>
@@ -2836,7 +2904,8 @@ internal static partial class Program
             elegidas.Add(c.Nombre);
             restantes.Remove(c);
         }
-        return elegidas.Count > 0 ? Textos.T("mul_fondo_cuales", string.Join(", ", elegidas)) : Textos.T("mul_al_fondo", mulligans);
+        // Sólo los nombres: van en su fila, «AL FONDO».
+        return elegidas.Count > 0 ? string.Join(", ", elegidas) : Textos.T("mul_al_fondo", mulligans);
     }
 
     /// <summary>Quita de un texto de las cuentas la frase de qué poner debajo (cuando la IA ya lo ha dicho).</summary>
@@ -3188,8 +3257,10 @@ internal static partial class Program
     private static CancellationTokenSource? esperaAmenazas;
     private static string mesaRevisada = "";
 
-    private static void VigilarAmenazas(HttpClient http, Action alCambiar)
+    private static void VigilarAmenazas(HttpClient? http, Action alCambiar)
     {
+        // Versión autónoma: en eventos competitivos no se avisa de nada, como con los consejos.
+        if (autonomo && EventoCompetitivo(Contexto.Evento)) return;
         var mesa = string.Join(",", Contexto.MesaRival);
         var vistas = string.Join(",", Contexto.VistasRival);
         var clave = mesa + "|" + vistas;
@@ -3204,6 +3275,7 @@ internal static partial class Program
             esperaAmenazas?.Cancel();
             mesaRevisada = clave;
             lock (Amenazas) { Amenazas.Clear(); Avisadas.Clear(); SinergiasRival.Clear(); AvisadasSinergias.Clear(); }
+            OlvidarCombosAvisados("combo:");
             alCambiar();
             return;
         }
@@ -3215,8 +3287,14 @@ internal static partial class Program
             {
                 await Task.Delay(2000, cts.Token);
                 mesaRevisada = clave;
-                var r = await http.GetFromJsonAsync<RespuestaAmenazas>(
-                    $"{PuertaDevice}/amenazas?ids={Uri.EscapeDataString(mesa)}&vistas={Uri.EscapeDataString(vistas)}&idioma={Textos.Idioma}{Juego()}", JsonOpciones, cts.Token);
+                // Un combo suyo al que ya le falta una pieza que tenía en mesa: su aviso se despide (ver combosAvisados).
+                var rotosSuyos = DespedirCombosRotos("combo:", Contexto.MesaRival);
+                if (rotosSuyos.Count > 0) lock (Amenazas) foreach (var (id, lista) in rotosSuyos) Avisadas.Remove(lista ? id : id + ":casi");
+                // Versión autónoma: las sinergias, del texto de las cartas; los combos, de Commander Spellbook (AmenazasLocales.cs).
+                var r = autonomo
+                    ? await AmenazasDelRivalLocales(cts.Token)
+                    : await http!.GetFromJsonAsync<RespuestaAmenazas>(
+                        $"{PuertaDevice}/amenazas?ids={Uri.EscapeDataString(mesa)}&vistas={Uri.EscapeDataString(vistas)}&idioma={Textos.Idioma}{Juego()}", JsonOpciones, cts.Token);
                 // Si la partida acabó mientras se preguntaba, ya no se avisa de nada.
                 if (!Contexto.EnPartida || cts.IsCancellationRequested) return;
                 var nuevas = new List<(AmenazaPuente, bool)>();
@@ -3228,7 +3306,14 @@ internal static partial class Program
                     Amenazas.Clear();
                     Amenazas.AddRange(nuevas.Take(3));
                     foreach (var n in nuevas)
-                        if (n.Item1.Id is { } id && Avisadas.Add(id) && avisar is null) avisar = n;
+                        if (n.Item1.Id is { } id)
+                        {
+                            // Listo y «a una carta» se apuntan por separado: el que se completa vuelve a avisar,
+                            // y el que estaba listo y pierde una pieza no avisa de que ahora le falta una.
+                            var nuevo = Avisadas.Add(n.Item2 ? id : id + ":casi");
+                            if (n.Item2) Avisadas.Add(id + ":casi");
+                            if (nuevo && avisar is null) avisar = n;
+                        }
                 }
                 if (avisar is { } a)
                 {
@@ -3236,18 +3321,20 @@ internal static partial class Program
                     var piezasCombo = (a.Combo.Piezas ?? []).OrderByDescending(p => p.EnMesa).ToArray();
                     var minis = await Task.WhenAll(piezasCombo.Take(4).Select(p => BajarImagen(p.Imagen)));
                     if (!Contexto.EnPartida || cts.IsCancellationRequested) return;
-                    var piezas = string.Join(" + ", piezasCombo.Select(p => p.Nombre));
-                    var texto = Textos.T(a.Lista ? "sup_amenaza" : "sup_amenaza_casi", piezas, a.Combo.Resultado ?? "");
+                    // En filas, como los consejos: qué pasa en el título, y debajo las cartas, la que falta y lo que hace.
+                    var tituloCombo = Textos.T(a.Lista ? "aviso_t_combo_rival" : "aviso_t_combo_rival_casi");
+                    var texto = FilasDeCombo(piezasCombo, a.Combo.Resultado, a.Lista);
                     var imagenes = minis.Where(f => f is not null).Select(f => f!).ToArray();
                     // Su propia ranura: así se puede completar sin tocar a los demás avisos.
                     var ranura = "combo:" + (a.Combo.Id ?? "");
                     // Debajo, QUÉ HACE el combo en una frase (la web la resume de
                     // Commander Spellbook; el usuario, 2026-10-10).
                     // Con el contorno rojo: es del rival (los tuyos, en verde; ver VigilarMisCombos).
-                    void Avisar(string? resumen) => Superposicion.MostrarSinEsperar(Textos.T("sup_titulo"),
-                        texto + (resumen is { Length: > 0 } ? "\n" + resumen : ""), 8, imagenes, fijo: true, ranura: ranura,
+                    void Avisar(string? resumen) => Superposicion.MostrarSinEsperar(tituloCombo,
+                        texto + (resumen is { Length: > 0 } ? "\n" + FilaDeAviso("aviso_l_como", resumen) : ""), 8, imagenes, fijo: true, ranura: ranura,
                         opciones: new Superposicion.Opciones(Borde: Superposicion.BORDE_RIVAL));
                     Avisar(a.Combo.Resumen);
+                    ApuntarComboAvisado(ranura, a.Combo, a.Lista);
                     // EL AVISO NO ESPERA A LA FRASE (el usuario, 2026-10-10: «primero que
                     // avise rápido del combo y de mientras que se pida la explicación»). Si
                     // no venía, se pide aparte y se añade al aviso en cuanto llega, si
@@ -3257,8 +3344,10 @@ internal static partial class Program
                         {
                             try
                             {
-                                var rr = await http.GetFromJsonAsync<RespuestaResumenCombo>(
-                                    $"{PuertaDevice}/combo-resumen?id={Uri.EscapeDataString(idCombo)}&idioma={Textos.Idioma}", JsonOpciones);
+                                var rr = autonomo
+                                    ? new RespuestaResumenCombo(await ResumenComboLocal(a.Combo, propio: false))
+                                    : await http!.GetFromJsonAsync<RespuestaResumenCombo>(
+                                        $"{PuertaDevice}/combo-resumen?id={Uri.EscapeDataString(idCombo)}&idioma={Textos.Idioma}", JsonOpciones);
                                 if (rr?.Resumen is not { Length: > 0 } frase) return;
                                 // También para su panel (PanelAmenaza), si lo abren después.
                                 lock (Amenazas)
@@ -3284,24 +3373,25 @@ internal static partial class Program
                     var minis = await Task.WhenAll(cartasSin.Select(c => BajarImagen(c.Imagen)));
                     if (!Contexto.EnPartida || cts.IsCancellationRequested) return;
                     var cartas = string.Join(" + ", cartasSin.Select(c => c.Nombre));
-                    var textoSin = Textos.T("sup_sinergia_rival", NombreRegla(g2.Regla), cartas);
+                    var tituloSin = Textos.T("aviso_t_sinergia_rival", NombreRegla(g2.Regla));
+                    var textoSin = FilaDeAviso("aviso_l_cartas", cartas);
                     var imagenesSin = minis.Where(f => f is not null).Select(f => f!).ToArray();
                     var ranuraSin = "sinergia:" + (g2.Regla ?? "");
                     // Debajo, CÓMO SE ALIMENTAN sus cartas en una frase, como en los combos
                     // (el usuario, 2026-10-10: «no me ha salido el comentario de cómo
                     // funciona la sinergia»). Sin esperarla: si no venía, se pide aparte.
-                    void AvisarSin(string? resumen) => Superposicion.MostrarSinEsperar(Textos.T("sup_titulo"),
-                        textoSin + (resumen is { Length: > 0 } ? "\n" + resumen : ""), 8, imagenesSin, fijo: true, ranura: ranuraSin,
+                    void AvisarSin(string? resumen) => Superposicion.MostrarSinEsperar(tituloSin,
+                        textoSin + (resumen is { Length: > 0 } ? "\n" + FilaDeAviso("aviso_l_como", resumen) : ""), 8, imagenesSin, fijo: true, ranura: ranuraSin,
                         opciones: new Superposicion.Opciones(Borde: Superposicion.BORDE_RIVAL));
                     AvisarSin(g2.Resumen);
-                    if (g2.Resumen is not { Length: > 0 } && g2.Regla is { } reglaSin && g2.Cartas is { Length: >= 2 } todas)
+                    if (!autonomo && g2.Resumen is not { Length: > 0 } && g2.Regla is { } reglaSin && g2.Cartas is { Length: >= 2 } todas)
                         _ = Task.Run(async () =>
                         {
                             try
                             {
                                 // Las mismas cartas que trajo el aviso (todas, no sólo las de la miniatura): es la clave de la frase.
                                 var param = string.Join("|", todas.Select(c => $"{c.Nombre}~{c.Papel}"));
-                                var rr = await http.GetFromJsonAsync<RespuestaResumenCombo>(
+                                var rr = await http!.GetFromJsonAsync<RespuestaResumenCombo>(
                                     $"{PuertaDevice}/sinergia-resumen?regla={Uri.EscapeDataString(reglaSin)}&cartas={Uri.EscapeDataString(param)}&idioma={Textos.Idioma}", JsonOpciones);
                                 if (rr?.Resumen is not { Length: > 0 } frase) return;
                                 lock (Amenazas)
@@ -3328,10 +3418,64 @@ internal static partial class Program
     /// combo y partida; en eventos competitivos, nada, como el resto de consejos.
     /// </summary>
     private static readonly HashSet<string> AvisadosMios = new();
+
+    /// <summary>
+    /// COMBO DESHECHO (el usuario, 2027-01-01: «cuando un combo desaparece porque
+    /// se ha muerto alguna carta, se puede quitar el combo con alguna animación»).
+    /// Los avisos de combo son fijos: se quedaban en pantalla diciendo «combo en
+    /// mesa» con la pieza ya en el cementerio. De cada aviso se apuntan las piezas
+    /// que estaban a la vista; en cuanto falta una, el aviso se despide solo (ver
+    /// Superposicion.Despedir) y el combo puede volver a avisarse si se rehace.
+    /// Se mira con las cartas de ahora, sin preguntar a nadie: la lista de combos
+    /// que vuelve de fuera viene recortada y no vale para saber si uno sigue.
+    /// </summary>
+    private static readonly Dictionary<string, (string Id, bool Lista, string[] Presentes)> combosAvisados = new();
+
+    private static void ApuntarComboAvisado(string ranura, AmenazaPuente combo, bool lista)
+    {
+        var presentes = (combo.Piezas ?? []).Where(p => p.EnMesa && p.Nombre is { Length: > 0 }).Select(p => p.Nombre!).ToArray();
+        lock (combosAvisados) combosAvisados[ranura] = (combo.Id ?? "", lista, presentes);
+    }
+
+    private static void OlvidarCombosAvisados(string prefijo)
+    {
+        lock (combosAvisados)
+            foreach (var r in combosAvisados.Keys.Where(k => k.StartsWith(prefijo, StringComparison.Ordinal)).ToList()) combosAvisados.Remove(r);
+    }
+
+    /// <summary>Despide los avisos de combo (los de ese prefijo de ranura) a los que ya les falta una pieza que tenían, y dice cuáles eran.</summary>
+    private static List<(string Id, bool Lista)> DespedirCombosRotos(string prefijo, int[] cartasAhora)
+    {
+        var rotos = new List<(string Id, bool Lista)>();
+        try
+        {
+            KeyValuePair<string, (string Id, bool Lista, string[] Presentes)>[] suyos;
+            lock (combosAvisados) suyos = combosAvisados.Where(c => c.Key.StartsWith(prefijo, StringComparison.Ordinal)).ToArray();
+            if (suyos.Length == 0) return rotos;
+            var tengo = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var d in CartasLocales.De(cartasAhora.Distinct()).Values) { tengo.Add(d.Nombre); tengo.Add(d.Nombre.Split(" // ")[0]); }
+            foreach (var (ranura, c) in suyos)
+            {
+                if (c.Presentes.All(n => tengo.Contains(n) || tengo.Contains(n.Split(" // ")[0]))) continue;
+                lock (combosAvisados) combosAvisados.Remove(ranura);
+                Superposicion.Despedir(ranura, Textos.T("aviso_t_combo_roto"));
+                rotos.Add((c.Id, c.Lista));
+            }
+        }
+        catch { /* sin despedida: el aviso se queda con su X */ }
+        return rotos;
+    }
+
+    /// <summary>Tus combos deshechos: su aviso se despide y pueden volver a avisarse si se rehacen.</summary>
+    private static void RevisarMisCombosRotos()
+    {
+        var rotos = DespedirCombosRotos("micombo:", Contexto.MisCartas);
+        if (rotos.Count > 0) lock (AvisadosMios) foreach (var (id, lista) in rotos) AvisadosMios.Remove(lista ? id : id + ":casi");
+    }
     private static CancellationTokenSource? esperaMios;
     private static string misCartasRevisadas = "";
 
-    private static void VigilarMisCombos(HttpClient http)
+    private static void VigilarMisCombos(HttpClient? http)
     {
         var mias = string.Join(",", Contexto.MisCartas);
         if (mias == misCartasRevisadas) return;
@@ -3339,7 +3483,8 @@ internal static partial class Program
         {
             esperaMios?.Cancel();
             misCartasRevisadas = mias;
-            if (!Contexto.EnPartida) lock (AvisadosMios) AvisadosMios.Clear();
+            if (!Contexto.EnPartida) { lock (AvisadosMios) AvisadosMios.Clear(); OlvidarCombosAvisados("micombo:"); }
+            else _ = Task.Run(RevisarMisCombosRotos);
             return;
         }
         esperaMios?.Cancel();
@@ -3350,38 +3495,45 @@ internal static partial class Program
             {
                 await Task.Delay(2000, cts.Token);
                 misCartasRevisadas = mias;
+                RevisarMisCombosRotos();
                 var mazo = string.Join(",", Contexto.CartasMazo.Select(c => c.Grp).Take(120));
-                var r = await http.GetFromJsonAsync<RespuestaAmenazas>(
-                    $"{PuertaDevice}/amenazas?ids={Uri.EscapeDataString(mias)}&mazo={Uri.EscapeDataString(mazo)}&propio=1&idioma={Textos.Idioma}{Juego()}", JsonOpciones, cts.Token);
+                var r = autonomo
+                    ? await MisCombosLocales(cts.Token)
+                    : await http!.GetFromJsonAsync<RespuestaAmenazas>(
+                        $"{PuertaDevice}/amenazas?ids={Uri.EscapeDataString(mias)}&mazo={Uri.EscapeDataString(mazo)}&propio=1&idioma={Textos.Idioma}{Juego()}", JsonOpciones, cts.Token);
                 if (!Contexto.EnPartida || cts.IsCancellationRequested) return;
                 (AmenazaPuente Combo, bool Lista)? avisar = null;
                 lock (AvisadosMios)
                 {
                     foreach (var c in r?.Listos ?? []) if (avisar is null && c.Id is { } id && AvisadosMios.Add(id)) avisar = (c, true);
                     foreach (var c in (r?.Casi ?? []).Take(2)) if (avisar is null && c.Id is { } id && AvisadosMios.Add(id + ":casi")) avisar = (c, false);
+                    // El que se avisa listo ya no avisará de que le falta una si pierde una pieza.
+                    if (avisar is { Lista: true } listo && listo.Combo.Id is { } idListo) AvisadosMios.Add(idListo + ":casi");
                 }
                 if (avisar is not { } a) return;
                 // Las que ya tienes primero, y la que falta al final.
                 var piezasCombo = (a.Combo.Piezas ?? []).OrderByDescending(p => p.EnMesa).ToArray();
                 var minis = await Task.WhenAll(piezasCombo.Take(4).Select(p => BajarImagen(p.Imagen)));
                 if (!Contexto.EnPartida || cts.IsCancellationRequested) return;
-                var piezas = string.Join(" + ", piezasCombo.Select(p => p.Nombre));
-                var falta = string.Join(", ", piezasCombo.Where(p => !p.EnMesa).Select(p => p.Nombre));
-                var texto = Textos.T(a.Lista ? "sup_mi_combo" : "sup_mi_combo_casi", piezas, a.Combo.Resultado ?? "", falta);
+                var tituloCombo = Textos.T(a.Lista ? "aviso_t_mi_combo" : "aviso_t_mi_combo_casi");
+                var texto = FilasDeCombo(piezasCombo, a.Combo.Resultado, a.Lista, Textos.T("aviso_en_tu_mazo"));
                 var imagenes = minis.Where(f => f is not null).Select(f => f!).ToArray();
                 var ranura = "micombo:" + (a.Combo.Id ?? "");
-                void Avisar(string? resumen) => Superposicion.MostrarSinEsperar(Textos.T("sup_titulo"),
-                    texto + (resumen is { Length: > 0 } ? "\n" + resumen : ""), 8, imagenes, fijo: true, ranura: ranura,
+                void Avisar(string? resumen) => Superposicion.MostrarSinEsperar(tituloCombo,
+                    texto + (resumen is { Length: > 0 } ? "\n" + FilaDeAviso("aviso_l_como", resumen) : ""), 8, imagenes, fijo: true, ranura: ranura,
                     opciones: new Superposicion.Opciones(Borde: Superposicion.BORDE_MIO));
                 Avisar(a.Combo.Resumen);
+                ApuntarComboAvisado(ranura, a.Combo, a.Lista);
                 // La frase de qué hace, si no venía: se pide aparte y se añade, como en las del rival.
                 if (a.Combo.Resumen is not { Length: > 0 } && a.Combo.Id is { } idCombo)
                     _ = Task.Run(async () =>
                     {
                         try
                         {
-                            var rr = await http.GetFromJsonAsync<RespuestaResumenCombo>(
-                                $"{PuertaDevice}/combo-resumen?id={Uri.EscapeDataString(idCombo)}&idioma={Textos.Idioma}", JsonOpciones);
+                            var rr = autonomo
+                                ? new RespuestaResumenCombo(await ResumenComboLocal(a.Combo, propio: true))
+                                : await http!.GetFromJsonAsync<RespuestaResumenCombo>(
+                                    $"{PuertaDevice}/combo-resumen?id={Uri.EscapeDataString(idCombo)}&idioma={Textos.Idioma}", JsonOpciones);
                             if (rr?.Resumen is { Length: > 0 } frase && Superposicion.RanuraAbierta(ranura)) Avisar(frase);
                         }
                         catch { /* sin frase: el aviso ya salió */ }
@@ -3614,8 +3766,19 @@ internal static partial class Program
             // —ni deben llevar— el token de la cuenta.
             using var img = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
             img.DefaultRequestHeaders.Add("User-Agent", "MtgCornerArenaBridge/" + VersionPropia);
+            // LA API DE SCRYFALL CONTESTA 400 A LO QUE LLEGA SIN «Accept» (2027-01-01:
+            // el aviso de una sinergia del rival salió sin sus cartas; las fotos se
+            // pedían por nombre a api.scryfall.com y fallaban todas, en silencio).
+            // Y pide dos por segundo como mucho: las de la API esperan su turno; las
+            // del almacén de fotos (*.scryfall.io) no tienen límite.
+            img.DefaultRequestHeaders.Add("Accept", "*/*");
+            if (url.StartsWith("https://api.scryfall.com/", StringComparison.OrdinalIgnoreCase)) await MazoLocal.TurnoScryfall();
             var bytes = await img.GetByteArrayAsync(url);
             if (bytes.Length == 0) return null;
+            // SÓLO LO QUE WINDOWS SABE PINTAR. Un WebP (así vienen las fotos de Commander Spellbook) se
+            // guardaba con nombre de .jpg, GDI+ no lo abría y el aviso dejaba vacío el hueco de las cartas.
+            if (bytes.Length > 12 && bytes[0] == (byte)'R' && bytes[1] == (byte)'I' && bytes[2] == (byte)'F' && bytes[3] == (byte)'F'
+                && bytes[8] == (byte)'W' && bytes[9] == (byte)'E' && bytes[10] == (byte)'B' && bytes[11] == (byte)'P') return null;
             await File.WriteAllBytesAsync(destino, bytes);
             return destino;
         }
@@ -3874,7 +4037,7 @@ internal static partial class Program
     /// se quita igual de fácil. Windows lo lanza al iniciar sesión y el programa
     /// se queda esperando a que abras Arena.
     /// </summary>
-    private static int Inicio(bool poner, bool lanzar = true)
+    private static int Inicio(bool poner, bool lanzar = true, string? ejecutable = null)
     {
         try
         {
@@ -3882,7 +4045,7 @@ internal static partial class Program
             if (clave is null) return 1;
             if (poner)
             {
-                var exe = Environment.ProcessPath;
+                var exe = ejecutable ?? Environment.ProcessPath;
                 if (exe is null) return 1;
                 clave.SetValue(NombreInicio, "\"" + exe + "\" --residente");
                 Textos.Linea("residente_puesto");

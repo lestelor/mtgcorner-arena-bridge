@@ -7,7 +7,9 @@
   -->
 
   <PropertyGroup>
-    <OutputType>Exe</OutputType>
+    <!-- WinExe desde la 2.1.0: el programa es una ventana (Asistente.cs), no una consola. Los talleres se
+         enganchan a la consola desde la que se lancen (AttachConsole, al principio de Main). -->
+    <OutputType>WinExe</OutputType>
     <!-- `-windows` por las dos cosas que sólo existen en Windows y que este
          programa usa de serie: el registro (el arranque automático) y las
          llamadas a user32/gdi32 del aviso que se pinta sobre Arena. NO trae
@@ -37,7 +39,7 @@
       AL PUBLICAR UN CAMBIO, SUBIR ESTE NÚMERO. Si no, el release versionado se
       pisa a sí mismo con contenido distinto y la comparación miente.
     -->
-    <Version>2.0.0</Version>
+    <Version>2.1.0</Version>
 
     <!-- Autocontenido: quien lo descarga no necesita instalar el .NET runtime. -->
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
@@ -75,6 +77,11 @@
     <EmbeddedResource Include="entrenadores/entrenador-amable.png" LogicalName="entrenador-amable.png" />
     <EmbeddedResource Include="entrenadores/entrenador-directo.png" LogicalName="entrenador-directo.png" />
     <EmbeddedResource Include="entrenadores/entrenador-sargento.png" LogicalName="entrenador-sargento.png" />
+    <!-- Los logotipos de las tres tiendas de los botones de compra de la ventana del programa. -->
+    <EmbeddedResource Include="tiendas/tienda-tcg.png" LogicalName="tienda-tcg.png" />
+    <EmbeddedResource Include="tiendas/tienda-ck.png" LogicalName="tienda-ck.png" />
+    <EmbeddedResource Include="tiendas/tienda-mp.png" LogicalName="tienda-mp.png" />
+    <EmbeddedResource Include="tiendas/tienda-mox.png" LogicalName="tienda-mox.png" />
   </ItemGroup>
 
   <ItemGroup>

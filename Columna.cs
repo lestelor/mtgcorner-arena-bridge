@@ -36,7 +36,7 @@ namespace MtgCornerArenaBridge;
 /// </summary>
 internal static class Columna
 {
-    public enum Accion { Importar, Coleccion, Constructor, Arranque, Salir, Mejorar, Similares, Combos, Amenaza, Sinergias, Resumen, Version, SinergiaRival, Inicio, Estadisticas, Creador, CartaMazo, MasCartas, Consejo, Biblioteca, Rastreo, Mano, MazoRival, UltimoConsejo, Programa, PlanMazo, Draft, CartaDraft, ConsejoDraft, MazoDraft, Entrenador, Opinion, Ia, PedirConsejo, CopiarColeccion, CopiarMazos }
+    public enum Accion { Importar, Coleccion, Constructor, Arranque, Salir, Mejorar, Similares, Combos, Amenaza, Sinergias, Resumen, Version, SinergiaRival, Inicio, Estadisticas, Creador, CartaMazo, MasCartas, Consejo, Biblioteca, Rastreo, Mano, MazoRival, UltimoConsejo, Programa, PlanMazo, Draft, CartaDraft, ConsejoDraft, MazoDraft, Entrenador, Opinion, Ia, PedirConsejo, CopiarColeccion, CopiarMazos, Copiar, CopiarComodines }
 
     /// <summary>
     /// Una fila. Las de contexto traen su etiqueta hecha y un dato (nombre del
@@ -203,13 +203,14 @@ internal static class Columna
     /// IA conectada y la fila «Programa» (sin la opinión, que iba a la web).
     /// </summary>
     public static bool Autonomo { get; set; }
+    /// <summary>En el programa autónomo, si el desplegable del mazo lleva la fila del constructor de mazos de la web (ver Program.AbrirConstructor).</summary>
+    public static bool ConstructorAutonomo { get; set; }
     private static readonly Fila[] FijasAutonomo =
     [
         new(Accion.Consejo, "", "col_consejo_no", "consejo"),
         new(Accion.Ia, "", "col_ia", "ia"),
-        // Tu colección de Arena como texto, para pegarla donde quieras (el usuario, 2026-12-31).
-        new(Accion.CopiarColeccion, "", "col_copiar_coleccion", "copiarcoleccion"),
-        new(Accion.CopiarMazos, "", "col_copiar_mazos", "copiarmazos"),
+        // Tu colección, tus mazos y tus comodines de Arena, en UNA fila con sus tres botones (ver BotonesCopiar).
+        new(Accion.Copiar, "\uE8C8", "col_copiar", "copiar"),
         new(Accion.Programa, "", "col_programa", "programa"),
     ];
     /// <summary>Lo que dicen las filas del consejo y de la IA en la versión autónoma; las pone Program.</summary>
@@ -297,6 +298,15 @@ internal static class Columna
     // (el usuario, 2026-10-19: «así aligeramos la barra»). Pulsar el resto de la
     // fila sigue encendiendo y apagando el consejo.
     private static readonly Boton[] BotonesConsejo = [new(new Fila(Accion.Entrenador, "", "", "entrenador"), "hablar_entrenador")];
+    // Los de «Copiar de Arena»: la colección, los mazos y los comodines. Al pasar por cada uno, la fila dice cuál
+    // es; pulsar la fila fuera de ellos lo copia todo (el usuario, 2027-01-01: «que solo haya una entrada si
+    // quieres que despliegue varias opciones, para saber qué copiar, además deben copiarse los comodines»).
+    private static readonly Boton[] BotonesCopiar =
+    [
+        new(new Fila(Accion.CopiarColeccion, "\uE8F1", "", "copiar"), "col_copiar_coleccion"),
+        new(new Fila(Accion.CopiarMazos, "\uE81E", "", "copiar"), "col_copiar_mazos"),
+        new(new Fila(Accion.CopiarComodines, "\uE734", "", "copiar"), "col_copiar_comodines"),
+    ];
     /// <summary>Los botones de una fila, o null si no lleva.</summary>
     private static Boton[]? BotonesDe(Fila f) =>
         f.Nivel > 0 ? null : f.Accion switch
@@ -304,6 +314,7 @@ internal static class Columna
             Accion.Similares => BotonesCarta,
             Accion.Programa => Autonomo ? BotonesProgramaAutonomo : BotonesPrograma,
             Accion.Consejo => BotonesConsejo,
+            Accion.Copiar => BotonesCopiar,
             _ => null,
         };
     private static string RotuloBoton(Boton b) => b.Clave is { } c ? Textos.T(c) : Etiqueta(b.Fila);
@@ -627,11 +638,12 @@ internal static class Columna
         {
             arriba.Add(new Fila(c.Accion, GlifoDe(c.Accion), "", c.Dato, c.Etiqueta));
             if (c.Accion != Accion.Mejorar || !desplegado) continue;
-            arriba.Add(new Fila(Accion.Creador, "", "col_creador", c.Dato, Nivel: 1));
+            // El creador de mazos y el plan eran de la web: el programa autónomo no los lleva.
+            if (!Autonomo || ConstructorAutonomo) arriba.Add(new Fila(Accion.Creador, "", "col_creador", c.Dato, Nivel: 1));
             // El plan del entrenador de este mazo, para verlo y corregirlo en la web
             // (el usuario, 2026-10-11: «en el desplegable de mejorar el mazo debería
             // haber una opción para ver el prompt y en su caso editarlo»).
-            arriba.Add(new Fila(Accion.PlanMazo, "", "col_plan_mazo", c.Dato, Nivel: 1));
+            if (!Autonomo) arriba.Add(new Fila(Accion.PlanMazo, "", "col_plan_mazo", c.Dato, Nivel: 1));
             var cartas = cartasMazo;
             // Lo que ocupa lo demás, para saber cuántas cartas caben.
             var resto = ALTO_CABECERA + AIRE_ABAJO + contexto.Length * ALTO_FILA + ALTO_CARTA * 3;
@@ -1126,7 +1138,8 @@ internal static class Columna
                     var f = filas[fila];
                     switch (f.Accion)
                     {
-                        case Accion.Mejorar:
+                        // En el programa autónomo la fila no se despliega: abre el programa en ese mazo (lo hace quien escucha).
+                        case Accion.Mejorar when !Autonomo:
                             desplegado = !desplegado; cartaAbierta = null; desdeCarta = 0;
                             // Abierto el desplegable, abierta la columna: se queda así hasta cerrarlo.
                             if (desplegado) abierta = true;
@@ -1135,7 +1148,8 @@ internal static class Columna
                         case Accion.CartaMazo or Accion.Rastreo when f.Carta is { } carta && alPulsar is { } pulsarCarta:
                         {
                             // Directo a la ventana de sus similares (con pestañas para lo demás).
-                            cartaAbierta = carta.Grp;
+                            // En el autónomo la carta se abre en el programa, no en una ventanita de la columna: no queda marcada.
+                            cartaAbierta = Autonomo ? null : carta.Grp;
                             InvalidateRect(hWnd, IntPtr.Zero, false);
                             var datoC = carta.Grp.ToString();
                             _ = Task.Run(async () => { try { await pulsarCarta(Accion.Similares, datoC); } catch { /* lo cuenta quien la lanzó */ } });
@@ -1351,7 +1365,7 @@ internal static class Columna
                         SelectObject(hdc, texto);
                         SetTextColor(hdc, i == filaBajoRaton ? Rgb(255, 255, 255) : nueva ? Rgb(252, 211, 77) : Rgb(226, 232, 240));
                     }
-                    if (esMazo)
+                    if (esMazo && !Autonomo)
                     {
                         // La flecha del desplegable, a la derecha: abajo cerrado, arriba abierto.
                         SelectObject(hdc, glifos);
@@ -1597,7 +1611,7 @@ internal static class Columna
         if (fila == filaAyuda) return;
         if (++ticsCandidata < 2) return;
         filaAyuda = fila;
-        textoAyuda = filas[fila].AyudaPropia ?? Textos.T(ClaveAyuda(filas[fila].Accion));
+        textoAyuda = filas[fila].AyudaPropia ?? Textos.T(Autonomo && filas[fila].Accion == Accion.Mejorar ? "ayuda_mejorar_programa" : ClaveAyuda(filas[fila].Accion));
         if (textoAyuda.Length == 0 || textoAyuda.StartsWith("ayuda_", StringComparison.Ordinal)) { ShowWindow(ayuda, SW_HIDE); return; }
 
         // El alto, medido con la fuente con la que se pinta.

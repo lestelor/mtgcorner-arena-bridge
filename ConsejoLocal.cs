@@ -18,6 +18,12 @@ namespace MtgCornerArenaBridge;
 /// </summary>
 internal static class ConsejoLocal
 {
+    /// <summary>El texto de una tierra que hace elegir al bajarla: un color, un tipo de tierra básica o de criatura, o la básica que va a buscar.</summary>
+    private static readonly Regex HACE_ELEGIR = new(@"choose a colou?r|choose a basic land type|choose a creature type|search your library for a basic land", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
+    /// <summary>El texto de una carta que se puede jugar desde el cementerio por sí sola.</summary>
+    private static readonly Regex DESDE_CEMENTERIO = new(@"\b(flashback|escape|unearth|disturb|retrace|jump-start|embalm|eternalize|encore|aftermath)\b|from your graveyard", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
     private static readonly Dictionary<string, string> IDIOMAS = new()
     {
         ["en"] = "English", ["es"] = "Spanish", ["de"] = "German", ["fr"] = "French",
@@ -85,7 +91,8 @@ internal static class ConsejoLocal
         var comandantes = brawl ? (mesa.Comandantes ?? []).Take(2).ToArray() : [];
         var comandantesRival = brawl ? (mesa.ComandantesRival ?? []).Take(2).ToArray() : [];
         var retenidas = mia.Concat(rival).SelectMany(x => x.Retiene ?? []).ToArray();
-        var datos = CartasLocales.De([.. mano, .. mia.Select(x => x.Grp), .. rival.Select(x => x.Grp), .. comandantes.Select(x => x.Grp), .. comandantesRival.Select(x => x.Grp), .. retenidas]);
+        var cementerio = (mesa.Cementerio ?? []).Take(40).ToArray();
+        var datos = CartasLocales.De([.. mano, .. mia.Select(x => x.Grp), .. rival.Select(x => x.Grp), .. comandantes.Select(x => x.Grp), .. comandantesRival.Select(x => x.Grp), .. retenidas, .. cementerio]);
         string Nombre(int g) => datos.TryGetValue(g, out var d) ? d.Nombre : $"#{g}";
 
         var turnoMana = MesaConsejo.Mana(mano, mia, datos, rivalTurno, comandantes.Where(x => x.EnZona).Select(x => (x.Grp, Impuesto(x.Lanzado))).ToArray());
@@ -142,6 +149,19 @@ internal static class ConsejoLocal
             : "";
         var voz = string.Join("\n", new[] { Voz(tono), Instrucciones() }.Where(s => s.Length > 0));
 
+        // EL CEMENTERIO CUENTA (el usuario, 2027-01-01, con Muldrotha de comandante: «me permite usar cartas
+        // del cementerio, eso habría que tenerlo en cuenta»). La lista de lo que se puede pagar sólo mira la
+        // mano y la zona de mando, y la regla dura prohibía aconsejar nada de fuera de ella: con un permanente
+        // tuyo que hable del cementerio (o cartas que se lanzan solas desde él: flashback, escape…), el
+        // cementerio va en la pregunta con su texto y una regla que dice cuándo vale jugar desde ahí.
+        var usaCementerio = !rivalTurno && cementerio.Length > 0 && (
+            mia.Any(x => datos.TryGetValue(x.Grp, out var d) && d.Texto.Contains("graveyard", StringComparison.OrdinalIgnoreCase))
+            || cementerio.Any(g => datos.TryGetValue(g, out var d) && DESDE_CEMENTERIO.IsMatch(d.Texto)));
+        string DelCementerio(int g) => datos.TryGetValue(g, out var d) ? $"{d.Nombre} {d.Coste} — {d.Tipo}: {Aplanar(d.Texto, 140)}" : "#" + g;
+        var reglaCementerio = usaCementerio
+            ? "GRAVEYARD RULE: the payable list only counts the hand and the command zone. A card in the player's graveyard can be played or cast ONLY if the text of one of the player's permanents ON THE BATTLEFIELD says so (for example a commander that lets its controller play lands and cast permanent spells from the graveyard; a commander still in the command zone allows nothing), or if the card's own text does (flashback, escape, unearth, disturb), and within the limits that text sets (which card types, how many per turn, extra costs). When it is allowed, a graveyard card is a valid play even though it is not in the payable list: check its cost yourself against the total mana and its colours (the app has not), count it together with the other spells of the turn, and write it as \"<card name> from the graveyard\". A land played from the graveyard uses up this turn's land drop. Choose the graveyard play when it does more than what is in hand; otherwise do not mention the graveyard."
+            : "";
+
         var p = new List<string>
         {
             rivalTurno
@@ -157,6 +177,11 @@ internal static class ConsejoLocal
         p.AddRange(mano.Select(g => "- " + Describir(g)));
         p.Add("Player's battlefield:");
         p.AddRange(mia.Length > 0 ? mia.Select(x => "- " + Describir(x.Grp, x)) : ["- (empty)"]);
+        if (usaCementerio)
+        {
+            p.Add("Player's graveyard (NOT in hand; playable only under the GRAVEYARD RULE at the end):");
+            p.AddRange(cementerio.Take(25).Select(g => "- " + DelCementerio(g)));
+        }
         p.Add("Opponent's battlefield:");
         p.AddRange(rival.Length > 0 ? rival.Select(x => "- " + Describir(x.Grp, x)) : ["- (empty)"]);
         p.Add("COMBAT (computed by the app from the real board; trust these numbers, do not redo the sums):");
@@ -174,15 +199,28 @@ internal static class ConsejoLocal
         else
         {
             p.Add($"Spells the player can pay for this turn, each checked on its own against the mana and its colours (exact names): {listaJugables}.");
+            // LO QUE HAY QUE ELEGIR, DICHO (el usuario, 2027-01-01: «cuando hay una
+            // tierra que se puede escoger el color, que se diga el color»; «también
+            // puede haber consejos de cuando se dice sacrifice a creature»). El
+            // consejo decía «juega tal tierra» y dejaba a la persona ante la pregunta.
+            var tierrasQueEligen = mano.Where(g => datos.TryGetValue(g, out var d) && d.Tierra && HACE_ELEGIR.IsMatch(d.Texto))
+                .Select(g => datos[g].Nombre).Distinct().ToArray();
+            if (tierrasQueEligen.Length > 0)
+                p.Add($"Lands in hand that make the player CHOOSE when played (a colour, a basic land type, a creature type, or which basic land to fetch): {string.Join(", ", tierrasQueEligen)}.");
+            p.Add("CHOICES RULE: whenever what you recommend makes the player choose, say the choice next to it (a land's choice in \"tierra\", any other in \"jugada\"). A land that asks for a colour, a basic land type or a creature type as it enters, or that fetches a basic land: name the colour or type, the one the spells in hand need most for this turn and the next ones. A cost or effect that says \"sacrifice a creature\" (or another permanent): name which one to sacrifice, the least valuable (a token or the weakest), never the key one. A discard: which card. "
+                + "And if a permanent on the opponent's battlefield can make the player sacrifice (an edict, or a trigger like \"each opponent may sacrifice\"), say which of the player's permanents to give up when it happens, or to decline if declining costs less.");
             p.Add("");
             p.Add($"Answer in {Idioma()}, as JSON with exactly these keys (strings, no markdown):");
-            p.Add("{\"jugada\": \"what to do this main phase, in order: land drop first if there is a land in hand, then which spells (only from the affordable list) and on which targets\",");
+            // La tierra va aparte de los hechizos: en el aviso cada cosa tiene su fila, siempre en el mismo sitio.
+            p.Add("{\"tierra\": \"the land to play this turn: its exact name, and the colour or type to choose if it asks for one; \\\"\\\" if there is no land in hand or none should be played\",");
+            p.Add(" \"jugada\": \"which spells to cast this main phase, in order, and on which targets (only from the affordable list); \\\"\\\" if none should be cast. Do not repeat the land here\",");
             p.Add(" \"ataque\": \"whether to attack this turn and with which creatures, or \\\"\\\" if there is nothing sensible to attack with\",");
             p.Add(" \"por_que\": \"one short sentence with the reason\"}");
             p.Add(deDestiempo.Length > 0 ? $"Instant-speed cards in hand (instants and flash): {string.Join(", ", deDestiempo)}. Consider keeping mana open for them on the opponent's turn instead of tapping out, if that is better." : "");
-            p.Add("HARD RULES: never suggest casting a card that is not in the payable list; if a spell needs a specific land drop, say to play that land; never spend more mana than available in total (two spells together must fit the total and their colours); never mention cards that are not listed above, except the opponent-deck cards when warning about them; write every card name exactly as written above, never translated; summoning-sick creatures cannot attack. If there is LETHAL, say so first. If it is unclear, say the safest line briefly. At most 280 characters in total.");
+            p.Add("HARD RULES: never suggest casting a card that is not in the payable list" + (usaCementerio ? " (one exception: a card in the player's graveyard, under the GRAVEYARD RULE below)" : "") + "; if a spell needs a specific land drop, say to play that land; never spend more mana than available in total (two spells together must fit the total and their colours); never mention cards that are not listed above, except the opponent-deck cards when warning about them; write every card name exactly as written above, never translated; summoning-sick creatures cannot attack. If there is LETHAL, say so first. If it is unclear, say the safest line briefly. At most 280 characters in total.");
         }
         p.Add(reglaRetenidas);
+        p.Add(reglaCementerio);
         return new Cuentas(jugables, turnoMana.Total, visibles, string.Join("\n", p));
     }
 
@@ -191,7 +229,67 @@ internal static class ConsejoLocal
     {
         if (c.Pregunta is null) return new Program.RespuestaConsejo(c.Jugables, c.Mana, "", "", "", c.Datos);
         var j = Ia.LeerJson(await Ia.Preguntar(c.Pregunta, 1500, ct, alPensar));
-        return new Program.RespuestaConsejo(c.Jugables, c.Mana, Cadena(j?["jugada"]), Cadena(j?["ataque"]), Cadena(j?["por_que"]), c.Datos);
+        return new Program.RespuestaConsejo(c.Jugables, c.Mana, Cadena(j?["jugada"]), Cadena(j?["ataque"]), Cadena(j?["por_que"]), c.Datos, Cadena(j?["tierra"]));
+    }
+
+    // ── Arena pide elegir ─────────────────────────────────────────────────
+
+    /// <summary>
+    /// QUÉ ELEGIR cuando Arena pide descartar, sacrificar o escoger entre unas
+    /// cartas (ver Contexto.TeTocaElegir). La pregunta va tal como la escribe
+    /// Arena, en inglés, con las cartas candidatas y la mesa. Devuelve los
+    /// nombres elegidos (sólo de entre las candidatas) y el porqué; vacío si la
+    /// IA no dice nada que valga. Lanza <see cref="ErrorIa"/> si la IA falla.
+    /// </summary>
+    internal static async Task<(string[] Elige, string PorQue)> Eleccion(Contexto.Mesa mesa, string pregunta, int[] candidatas, int minimo, int maximo, int? origen, string? formato, string tono, CancellationToken ct)
+    {
+        // EL COMANDANTE Y EL CEMENTERIO, EN LA PREGUNTA (el usuario, 2027-01-01: «tengo a Muldrotha de
+        // comandante, lo digo para que sirva para los consejos de qué tirar»). La pregunta sólo llevaba los
+        // nombres de la mesa: la IA no sabía que lo descartado se puede volver a jugar.
+        var comandantes = Program.EsBrawl(formato) ? (mesa.Comandantes ?? []).Take(2).ToArray() : [];
+        var cementerio = (mesa.Cementerio ?? []).Take(40).ToArray();
+        int[] todas = [.. mesa.Mano, .. mesa.Mia.Select(x => x.Grp), .. mesa.DelRival.Select(x => x.Grp), .. candidatas, .. (origen is { } o ? new[] { o } : []), .. comandantes.Select(x => x.Grp), .. cementerio];
+        var datos = CartasLocales.De(todas.Where(g => g > 0).Distinct());
+        string Nombre(int g) => datos.TryGetValue(g, out var d) ? d.Nombre : "#" + g;
+        string Linea(int g) => datos.TryGetValue(g, out var d) ? $"{d.Nombre} {d.Coste} — {d.Tipo}: {Aplanar(d.Texto, 220)}" : "#" + g;
+        string EnMesa(Contexto.EnMesa x) => (x.Ficha ?? Nombre(x.Grp)) + (x.Girada ? " (tapped)" : "");
+
+        var cuantas = minimo == maximo ? $"exactly {maximo}" : $"between {minimo} and {maximo}";
+        var p = new List<string>
+        {
+            "You are a Magic: The Gathering coach watching an MTG Arena game. The game is asking the player to make a choice RIGHT NOW, and the player has a few seconds.",
+            string.Join("\n", new[] { Voz(tono), Instrucciones() }.Where(s => s.Length > 0)),
+            "",
+            $"Format: {formato ?? "unknown"}. Turn {mesa.Turno}. Life: player {mesa.VidaYo?.ToString() ?? "?"}, opponent {mesa.VidaRival?.ToString() ?? "?"}.",
+            $"Arena's prompt to the player: \"{pregunta}\"" + (origen is { } causa ? $" Caused by: {Linea(causa)}" : ""),
+            $"The player must choose {cuantas} of these cards:",
+        };
+        p.AddRange(candidatas.Select(g => "- " + Linea(g)));
+        p.Add("Player's hand: " + (mesa.Mano.Length > 0 ? string.Join(", ", mesa.Mano.Select(Nombre)) : "(empty)") + ".");
+        p.Add("Player's battlefield: " + (mesa.Mia.Length > 0 ? string.Join(", ", mesa.Mia.Select(EnMesa)) : "(empty)") + ".");
+        p.Add("Opponent's battlefield: " + (mesa.DelRival.Length > 0 ? string.Join(", ", mesa.DelRival.Select(EnMesa)) : "(empty)") + ".");
+        foreach (var x in comandantes)
+            p.Add($"Player's commander: {Linea(x.Grp)} — {(x.EnZona ? "in the command zone now (it can be cast from there)" : "out of the command zone now (on the battlefield or elsewhere)")}.");
+        var conCementerio = mesa.Mia.Select(x => x.Grp).Distinct()
+            .Where(g => !comandantes.Any(c => c.Grp == g) && datos.TryGetValue(g, out var d) && d.Texto.Contains("graveyard", StringComparison.OrdinalIgnoreCase)).Take(6).ToArray();
+        if (conCementerio.Length > 0)
+        {
+            p.Add("Player's permanents on the battlefield that care about the graveyard:");
+            p.AddRange(conCementerio.Select(g => "- " + Linea(g)));
+        }
+        p.Add("Player's graveyard: " + (cementerio.Length > 0 ? string.Join(", ", cementerio.Select(Nombre)) : "(empty)") + ".");
+        p.Add("");
+        p.Add("GRAVEYARD: read the player's commander and permanents above. If one of them lets the player play or cast cards from their own graveyard (check which card types, how many per turn, and whether it is on the battlefield now or can be cast soon), a card that goes to the graveyard is not lost when it is of a kind that text brings back. Then give up a card it can replay later (a permanent or a land, often the one that is too expensive to cast right now) and keep what cannot come back (instants and sorceries, if only permanents return) and what is needed this very turn; and say so in the reason. If nothing of the player's uses the graveyard, ignore this paragraph.");
+        p.Add("If the choice is a loss (discard, sacrifice, exile), pick what hurts the player's plan least: count the lands already on the battlefield against the lands in hand, what can really be cast in the next turns, duplicates, and cards that come back from the graveyard or want to be there. If the choice is a gain, pick what helps most right now.");
+        p.Add($"Answer in {Idioma()}, as JSON with exactly these keys:");
+        p.Add("{\"elige\": [the exact name(s) of the chosen card(s), copied from the list of cards to choose from], \"por_que\": \"one short sentence with the reason\"}");
+        p.Add("HARD RULES: choose only from the listed cards and the number asked; card names exactly as written above, never translated; at most 160 characters for por_que.");
+
+        var j = Ia.LeerJson(await Ia.Preguntar(string.Join("\n", p), 900, ct));
+        if (j is null) return ([], "");
+        var validas = candidatas.Select(Nombre).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var elige = (j["elige"] as JsonArray ?? []).Select(Cadena).Where(validas.Contains).Distinct(StringComparer.OrdinalIgnoreCase).Take(maximo).ToArray();
+        return (elige, Cadena(j["por_que"]));
     }
 
     // ── el mulligan ───────────────────────────────────────────────────────

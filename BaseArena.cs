@@ -126,6 +126,42 @@ internal static class BaseArena
     /// coste, tipo, texto y fuerza de cada carta en vez de pedírselos a una web.
     /// Vacío si no hay base o algo falla.
     /// </summary>
+    /// <summary>
+    /// El texto de una pregunta de Arena («Discard a card.», «Sacrifice a
+    /// creature.») por su número, en inglés, tal como lo guarda el juego. Sin
+    /// las llaves de los plurales de algunas («Discard {2, plural, …}»), que no
+    /// se dejan leer: de ésas, lo que va delante. null si no está.
+    /// </summary>
+    internal static string? TextoDePrompt(int id)
+    {
+        var texto = Filas($"select l.Loc from Prompts p join Localizations_enUS l on l.LocId = p.LocId where p.Id = {id} order by l.Formatted limit 1", 1).FirstOrDefault()?[0];
+        if (texto is not { Length: > 0 }) return null;
+        var llave = texto.IndexOf('{');
+        if (llave >= 0) texto = texto[..llave].TrimEnd() + "…";
+        return texto.Length > 1 ? texto : null;
+    }
+
+    private static Dictionary<int, string>? subtipos;
+
+    /// <summary>
+    /// El nombre en inglés de un subtipo por su número en el juego (25,
+    /// «Elemental»). Así dice Arena qué tipo de criatura se eligió al bajar una
+    /// Cavern of Souls (ver Contexto.TipoElegido). null si no está.
+    /// </summary>
+    internal static string? Subtipo(int valor)
+    {
+        if (subtipos is null)
+        {
+            var leidos = new Dictionary<int, string>();
+            foreach (var f in Filas("select e.Value, l.Loc from Enums e join Localizations_enUS l on l.LocId = e.LocId where e.Type = 'SubType' order by l.Formatted desc", 2))
+                if (int.TryParse(f[0], out var v) && f[1] is { Length: > 0 } nombre) leidos[v] = nombre;
+            // Sin base (Arena a medio actualizar) no se guarda el vacío: se vuelve a intentar a la siguiente.
+            if (leidos.Count == 0) return null;
+            subtipos = leidos;
+        }
+        return subtipos.TryGetValue(valor, out var s) ? s : null;
+    }
+
     internal static List<string?[]> Filas(string sql, int columnas)
     {
         var filas = new List<string?[]>();
@@ -185,7 +221,8 @@ internal static class BaseArena
                     {
                         var g = sqlite3_column_int(stmt, 0);
                         var n = Marshal.PtrToStringUni(sqlite3_column_text16(stmt, 1));
-                        if (n is { Length: > 0 }) salida[g] = n;
+                        // Arena guarda algunos nombres con marcas de formato («<nobr>Soul-Guide</nobr> Lantern»): fuera, o no casan con Scryfall ni con las tiendas.
+                        if (n is { Length: > 0 }) salida[g] = System.Text.RegularExpressions.Regex.Replace(n, "<[^>]+>", "");
                     }
                 }
                 finally { sqlite3_finalize(stmt); }

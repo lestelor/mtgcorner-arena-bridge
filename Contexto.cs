@@ -197,8 +197,10 @@ internal static class Contexto
     /// un arte cuyo número de Arena no conoce Scryfall, y sin ellos la web no
     /// sabría ni que es un Forest.
     /// </summary>
-    /// <remarks><c>Retiene</c> (1.26.1): las cartas que este permanente tiene exiliadas «hasta que abandone el campo de batalla»; si se va, vuelven a su dueño.</remarks>
-    public sealed record EnMesa(int Grp, bool Girada, bool Tierra, int Id = 0, int? Fuerza = null, int? Resistencia = null, bool Mareada = false, int? En = null, string? Ficha = null, string? Subtipos = null, int[]? Retiene = null);
+    /// <remarks><c>Retiene</c> (1.26.1): las cartas que este permanente tiene exiliadas «hasta que abandone el campo de batalla»; si se va, vuelven a su dueño.
+    /// <c>Elegido</c> (2.1.0): el tipo de criatura que se eligió al bajarlo, en inglés («Elemental» en una Cavern of Souls); null si no eligió ninguno.</remarks>
+    public sealed record EnMesa(int Grp, bool Girada, bool Tierra, int Id = 0, int? Fuerza = null, int? Resistencia = null, bool Mareada = false, int? En = null, string? Ficha = null, string? Subtipos = null, int[]? Retiene = null,
+        string? Elegido = null);
 
     /// <summary>
     /// LA MESA AL EMPEZAR TU PRIMERA FASE PRINCIPAL, para el consejo de cada
@@ -208,7 +210,10 @@ internal static class Contexto
     /// la mano del rival, y aunque la trajera no se usaría.
     /// </summary>
     public sealed record Mesa(int Turno, int[] Mano, EnMesa[] Mia, EnMesa[] DelRival, int? VidaYo, int? VidaRival,
-        Comandante[]? Comandantes = null, Comandante[]? ComandantesRival = null);
+        Comandante[]? Comandantes = null, Comandante[]? ComandantesRival = null,
+        // TU CEMENTERIO (2027-01-01): con un comandante que deja jugar desde él (Muldrotha), lo que hay ahí
+        // también es «lo que tienes», y lo que se descarta no se pierde. Ver ConsejoLocal.
+        int[]? Cementerio = null);
 
     /// <summary>
     /// BRAWL (1.25.0): un comandante de la partida, si está ahora en la zona de
@@ -265,6 +270,52 @@ internal static class Contexto
     /// jugar en su turno (el usuario, 2026-10-03). Salta en el hilo del vigía.
     /// </summary>
     public static event Action<Mesa>? TurnoDelRival;
+
+    /// <summary>
+    /// ARENA TE PIDE ELEGIR CARTAS (2027-01-01; el usuario, con una captura de
+    /// «Discard a card.»: «en discard a card me debería proponer una»). Cuando
+    /// un efecto te hace descartar, sacrificar o escoger entre unas cartas,
+    /// Arena deja en el registro un «SelectNReq» con el número de su pregunta
+    /// (su texto está en la base del juego, tabla Prompts: la 1024 es «Discard a
+    /// card.», la 1029 «Sacrifice a creature.»), las cartas entre las que hay
+    /// que elegir y cuántas. Aquí sólo se apunta; qué aconsejar lo decide quien
+    /// escucha (Program.EleccionAutonoma).
+    /// </summary>
+    /// <param name="Prompt">El número de la pregunta de Arena.</param>
+    /// <param name="Cartas">Las cartas entre las que se elige, por su número de Arena.</param>
+    /// <param name="Origen">La carta que lo causa, si se sabe.</param>
+    public sealed record Eleccion(int Prompt, int[] Cartas, int Minimo, int Maximo, int? Origen, Mesa Mesa);
+    public static event Action<Eleccion>? TeTocaElegir;
+
+    /// <summary>Lee de una línea del registro la petición de elegir cartas dirigida a ti, si la hay y es de las que se pueden aconsejar.</summary>
+    private static Eleccion? EleccionEn(string linea)
+    {
+        try
+        {
+            var desde = linea.IndexOf('{');
+            if (desde < 0) return null;
+            var mensajes = System.Text.Json.Nodes.JsonNode.Parse(linea[desde..])?["greToClientEvent"]?["greToClientMessages"] as System.Text.Json.Nodes.JsonArray;
+            foreach (var m in mensajes ?? [])
+            {
+                if (m?["type"]?.ToString() != "GREMessageType_SelectNReq") continue;
+                if (m["systemSeatIds"] is not System.Text.Json.Nodes.JsonArray asientos || !asientos.Any(a => a?.GetValue<int>() == miAsiento)) continue;
+                var s = m["selectNReq"];
+                // Sólo lo que pide un efecto al resolverse y sobre cartas concretas: el orden de los disparos y las listas de opciones no son esto.
+                if (s?["context"]?.ToString() != "SelectionContext_Resolution" || s["idType"]?.ToString() != "IdType_InstanceId") continue;
+                if (m["prompt"]?["promptId"]?.GetValue<int>() is not { } prompt) continue;
+                var ids = (s["ids"] as System.Text.Json.Nodes.JsonArray ?? []).Select(i => i!.GetValue<int>()).ToArray();
+                var cartas = ids.Select(i => objetos.TryGetValue(i, out var o) && o.EsCarta ? o.Grp : 0).ToArray();
+                // Entre dos y doce, y todas conocidas: con una sola no hay nada que elegir, y una biblioteca entera no cabe en un consejo.
+                if (cartas.Length is < 2 or > 12 || cartas.Any(g => g <= 0)) continue;
+                int minimo = s["minSel"]?.GetValue<int>() ?? 1, maximo = s["maxSel"]?.GetValue<int>() ?? 1;
+                if (maximo < 1 || maximo >= cartas.Length) continue;
+                int? origen = s["sourceId"]?.GetValue<int>() is { } src && objetos.TryGetValue(src, out var causa) && causa.Grp > 0 ? causa.Grp : null;
+                return new Eleccion(prompt, cartas, Math.Max(0, minimo), maximo, origen, MesaAhora(Math.Max(turnoAvisado, turnoRivalAvisado)));
+            }
+        }
+        catch { /* una línea que no se deja leer: sin consejo esta vez */ }
+        return null;
+    }
     /// <summary>Arena ha vuelto a empezar el registro (lo rota al arrancar): sesión nueva, marcador a cero.</summary>
     public static event Action? RegistroReiniciado;
 
@@ -306,6 +357,12 @@ internal static class Contexto
     private static readonly Regex Fuerza = new(@"""power"":\s*\{\s*(?:""value"":\s*(-?\d+))?\s*\}", RegexOptions.Compiled);
     private static readonly Regex Resistencia = new(@"""toughness"":\s*\{\s*(?:""value"":\s*(-?\d+))?\s*\}", RegexOptions.Compiled);
     private static readonly Regex Subtipos = new(@"""subtypes"":\s*\[([^\]]{0,200})\]", RegexOptions.Compiled);
+    // El tipo de criatura elegido al entrar (Cavern of Souls, Unclaimed Territory, Secluded Courtyard):
+    // «"affectorId": 460, "affectedIds": [ 6, 25 ], "type": [ "AnnotationType_LinkInfo" ], "details": [ { "key": "ChooseLinkType", …, "valueString": [ "Type" ] }».
+    // El affectorId es el permanente y el segundo número, el subtipo (25 es Elemental: BaseArena.Subtipo). Medido el 2027-01-01.
+    private static readonly Regex TipoElegido = new(
+        @"""affectorId"":\s*(\d+),\s*""affectedIds"":\s*\[\s*\d+,\s*(\d+)\s*\],\s*""type"":\s*\[\s*""AnnotationType_LinkInfo""\s*\],\s*""details"":\s*\[\s*\{\s*""key"":\s*""ChooseLinkType"",\s*""type"":\s*""[^""]*"",\s*""valueString"":\s*\[\s*""Type""\s*\]",
+        RegexOptions.Compiled);
     // Un aura o un equipo pegado: «"affectorId": 296, "affectedIds": [ 288 ], "type": [ "AnnotationType_Attachment" ]».
     private static readonly Regex Pegado = new(@"""affectorId"":\s*(\d+),\s*""affectedIds"":\s*\[\s*(\d+)\s*\],\s*""type"":\s*\[\s*""AnnotationType_Attachment""", RegexOptions.Compiled);
     // Una carta exiliada DEBAJO de otra mientras ésta siga en el campo («exilia
@@ -394,6 +451,8 @@ internal static class Contexto
     private static readonly Dictionary<int, (int? Fuerza, int? Resistencia, bool Mareada, string Subtipos)> estadoCarta = new();
     /// <summary>Aura o equipo → la instancia a la que va pegado.</summary>
     private static readonly Dictionary<int, int> pegadaA = new();
+    /// <summary>Permanente → el número del tipo de criatura que se eligió al bajarlo (ver TipoElegido).</summary>
+    private static readonly Dictionary<int, int> tipoElegido = new();
     /// <summary>Quién retiene a quién: el permanente y las cartas que tiene exiliadas debajo (ver BajoCarta).</summary>
     private static readonly Dictionary<int, HashSet<int>> retenidas = new();
     /// <summary>El turno de tu última fase principal avisada, y el que está por avisar al acabar la tanda.</summary>
@@ -486,6 +545,110 @@ internal static class Contexto
         }
         catch { /* sin registro: 0-0 */ }
         return (v, d);
+    }
+
+    // ── las partidas acabadas, para el historial (Historial.cs) ───────────
+
+    /// <summary>Una partida acabada, tal como la cuenta el registro de Arena. <c>Clase</c> y <c>Nivel</c>: el rango de ese momento, sólo en las clasificatorias.</summary>
+    public sealed record PartidaDelRegistro(string Id, DateTime Cuando, string? Mazo, string? Evento, string? Formato, bool Gane, string? Clase, int? Nivel);
+
+    private static readonly Regex PartidaPara = new(@"Match to ([A-Za-z0-9]+): MatchGameRoomStateChangedEvent", RegexOptions.Compiled);
+    private static readonly Regex EventoDePartida = new(@"""eventId"":\s*""([A-Za-z0-9_-]+)""", RegexOptions.Compiled);
+    private static readonly Regex SelloDePartida = new(@"""timestamp"":\s*""(\d{10,})""", RegexOptions.Compiled);
+    private static readonly Regex ClaseDeRango = new(@"""constructedClass"":\s*""(\w+)""", RegexOptions.Compiled);
+    private static readonly Regex NivelDeRango = new(@"""constructedLevel"":\s*(\d+)", RegexOptions.Compiled);
+
+    /// <summary>
+    /// LEE LAS PARTIDAS ACABADAS DE UN REGISTRO, y sigue donde lo dejó.
+    ///
+    /// La línea de «partida terminada» lo trae casi todo: el identificador, la
+    /// cola, la hora, los dos jugadores con su equipo y quién ganó. Quién eres
+    /// tú lo dice la cabecera de encima («Match to TU_ID: …»). El mazo es el
+    /// último que se puso en una cola, y el rango, la última foto que pidió el
+    /// juego (sin clase escrita es bronce: Arena se calla los valores por
+    /// defecto).
+    ///
+    /// Se lee a trozos y línea a línea, sin cargar el fichero (una sesión larga
+    /// pasa de 35 MB), y recuerda hasta dónde llegó: la siguiente llamada sólo
+    /// lee lo nuevo. Si el fichero ha encogido es que Arena ha empezado otra
+    /// sesión, y se vuelve al principio.
+    /// </summary>
+    public sealed class LectorDePartidas
+    {
+        private long posicion;
+        private string? usuario, mazo, formato;
+        private bool tocaRango;
+        /// <summary>El último rango de construido visto («Bronze», «Gold»…) y su nivel, o null si el registro no lo trae.</summary>
+        public string? Clase { get; private set; }
+        public int? Nivel { get; private set; }
+
+        public List<PartidaDelRegistro> Leer(string ruta)
+        {
+            var salida = new List<PartidaDelRegistro>();
+            try
+            {
+                using var fs = new FileStream(ruta, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                if (fs.Length < posicion) { posicion = 0; usuario = null; tocaRango = false; }
+                fs.Seek(posicion, SeekOrigin.Begin);
+                var trozo = new byte[1 << 18];
+                using var linea = new MemoryStream();
+                int n;
+                while ((n = fs.Read(trozo, 0, trozo.Length)) > 0)
+                {
+                    var inicio = 0;
+                    for (var i = 0; i < n; i++)
+                    {
+                        if (trozo[i] != (byte)'\n') continue;
+                        linea.Write(trozo, inicio, i - inicio);
+                        posicion += linea.Length + 1;
+                        Linea(System.Text.Encoding.UTF8.GetString(linea.GetBuffer(), 0, (int)linea.Length), salida);
+                        linea.SetLength(0);
+                        inicio = i + 1;
+                    }
+                    linea.Write(trozo, inicio, n - inicio);
+                }
+                // Lo que queda sin su salto de línea está a medio escribir: se leerá la próxima vez.
+            }
+            catch { /* sin registro, o girándose: la próxima vez */ }
+            return salida;
+        }
+
+        private void Linea(string linea, List<PartidaDelRegistro> salida)
+        {
+            if (tocaRango)
+            {
+                tocaRango = false;
+                if (linea.Contains("\"constructedSeasonOrdinal\"", StringComparison.Ordinal))
+                {
+                    var c = ClaseDeRango.Match(linea);
+                    Clase = c.Success ? c.Groups[1].Value : "Bronze";
+                    var nv = NivelDeRango.Match(linea);
+                    Nivel = nv.Success ? int.Parse(nv.Groups[1].Value) : null;
+                }
+            }
+            if (linea.Contains("<== RankGetCombinedRankInfo", StringComparison.Ordinal)) { tocaRango = true; return; }
+            if (linea.Contains("DeckUpsertDeckV3", StringComparison.Ordinal) || linea.Contains("EventSetDeckV3", StringComparison.Ordinal))
+            {
+                var m = NombreMazo.Match(linea);
+                if (m.Success && Desescapar(m.Groups[1].Value) is { Length: > 0 } nombre && !nombre.StartsWith(PrefijoPrecon, StringComparison.Ordinal)) mazo = nombre;
+                var f = FormatoMazo.Match(linea);
+                if (f.Success) formato = f.Groups[1].Value.ToLowerInvariant();
+                return;
+            }
+            if (linea.Contains("Match to ", StringComparison.Ordinal) && PartidaPara.Match(linea) is { Success: true } para) { usuario = para.Groups[1].Value; return; }
+            if (usuario is null || !linea.Contains("MatchGameRoomStateType_MatchCompleted", StringComparison.Ordinal)) return;
+            var g = Ganador.Match(linea);
+            var id = IdPartida.Match(linea);
+            if (!g.Success || !id.Success) return;
+            var mio = Regex.Match(linea, "\"userId\":\\s*\"" + Regex.Escape(usuario) + "\".{0,200}?\"teamId\":\\s*(\\d)");
+            if (!mio.Success) return;
+            var evento = EventoDePartida.Match(linea);
+            var sello = SelloDePartida.Match(linea);
+            var cuando = sello.Success && long.TryParse(sello.Groups[1].Value, out var ms) ? DateTimeOffset.FromUnixTimeMilliseconds(ms).LocalDateTime : DateTime.Now;
+            var cola = evento.Success ? evento.Groups[1].Value : null;
+            var conRango = cola?.Contains("Ladder", StringComparison.OrdinalIgnoreCase) == true;
+            salida.Add(new PartidaDelRegistro(id.Groups[1].Value, cuando, mazo, cola, formato, g.Groups[1].Value == mio.Groups[1].Value, conRango ? Clase : null, conRango ? Nivel : null));
+        }
     }
 
     public static void Iniciar(string rutaLog)
@@ -783,6 +946,9 @@ internal static class Contexto
             if (linea.Contains("AnnotationType_Attachment\"", StringComparison.Ordinal))
                 foreach (Match pg in Pegado.Matches(linea))
                     pegadaA[int.Parse(pg.Groups[1].Value)] = int.Parse(pg.Groups[2].Value);
+            if (linea.Contains("\"ChooseLinkType\"", StringComparison.Ordinal))
+                foreach (Match te in TipoElegido.Matches(linea))
+                    tipoElegido[int.Parse(te.Groups[1].Value)] = int.Parse(te.Groups[2].Value);
             if (linea.Contains("AnnotationType_DisplayCardUnderCard\"", StringComparison.Ordinal))
                 foreach (Match bc in BajoCarta.Matches(linea))
                 {
@@ -827,6 +993,10 @@ internal static class Contexto
                         try { ManoNueva?.Invoke(cartasMano, tierrasMano, mulligansHechos); } catch { /* cosa de quien escucha */ }
                 }
             }
+            // Arena te pide elegir cartas (descartar, sacrificar…): ver TeTocaElegir.
+            if (!leyendoLoViejo && miAsiento != 0 && TeTocaElegir is not null && linea.Contains("GREMessageType_SelectNReq", StringComparison.Ordinal)
+                && EleccionEn(linea) is { } eleccion)
+                try { TeTocaElegir.Invoke(eleccion); } catch { /* cosa de quien escucha */ }
             if (linea.Contains("onHover", StringComparison.Ordinal))
             {
                 var m = BajoRaton.Match(linea);
@@ -876,6 +1046,7 @@ internal static class Contexto
                 girada.Clear();
                 estadoCarta.Clear();
                 pegadaA.Clear();
+                tipoElegido.Clear();
                 retenidas.Clear();
                 turnoAvisado = turnoPorAvisar = turnoRivalAvisado = 0;
                 mesaRivalPorAvisar = null;
@@ -903,7 +1074,7 @@ internal static class Contexto
                 {
                     foreach (var c in o.Colores) if (!sb.ToString().Contains(c)) sb.Append(c);
                     // Tus combos (1.26.4): lo que tienes a mano para montarlos.
-                    if (o.EsCarta && o.Grp > 0 && o.Zona is { } zm && zonas.TryGetValue(zm, out var tzm) && tzm is "Battlefield" or "Hand" or "Command")
+                    if (o.EsCarta && o.Grp > 0 && o.Zona is { } zm && zonas.TryGetValue(zm, out var tzm) && tzm is "Battlefield" or "Hand" or "Command" or "Stack")
                         mias.Add(o.Grp);
                 }
                 else if (o.EsCarta && o.Grp > 0 && o.Dueno == 3 - miAsiento && o.Zona is { } z && zonas.TryGetValue(z, out var tz))
@@ -1079,11 +1250,19 @@ internal static class Contexto
                 int? en = pegadaA.TryGetValue(id, out var destino) && ids.Contains(destino) ? destino : null;
                 var c = new EnMesa(o.Grp, girada.GetValueOrDefault(id), o.EsTierra, id, est.Fuerza, est.Resistencia, est.Mareada, en,
                     o.EsFicha ? (est.Subtipos is { Length: > 0 } st ? st : "Token") : null,
-                    est.Subtipos is { Length: > 0 } sts ? sts : null, Retiene(id));
+                    est.Subtipos is { Length: > 0 } sts ? sts : null, Retiene(id),
+                    tipoElegido.TryGetValue(id, out var elegido) ? BaseArena.Subtipo(elegido) : null);
                 if (o.Dueno == miAsiento) mia.Add(c); else suya.Add(c);
             }
         }
-        return new Mesa(turno, mano, [.. mia], [.. suya], vidaYoAhora, vidaRivalAhora, Comandantes(miAsiento), Comandantes(3 - miAsiento));
+        var cementerio = new List<int>();
+        foreach (var (idz, ids) in idsZona)
+        {
+            if (!zonas.TryGetValue(idz, out var tipo) || tipo != "Graveyard") continue;
+            foreach (var id in ids)
+                if (objetos.TryGetValue(id, out var o) && o.Grp > 0 && !o.EsFicha && o.Dueno == miAsiento) cementerio.Add(o.Grp);
+        }
+        return new Mesa(turno, mano, [.. mia], [.. suya], vidaYoAhora, vidaRivalAhora, Comandantes(miAsiento), Comandantes(3 - miAsiento), [.. cementerio]);
     }
 
     /// <summary>

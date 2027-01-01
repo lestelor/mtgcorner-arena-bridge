@@ -296,7 +296,9 @@ internal static class Superposicion
     /// enlace. Las acciones se llaman en el hilo del aviso: quien las pone las
     /// manda a otro si tardan.
     /// </summary>
-    public sealed record Opciones(string[]? Rarezas = null, Action<int>? AlElegir = null, string? Enlace = null, Action? AlEnlace = null, uint? Borde = null);
+    // TENUE: el aviso de antes (el consejo anterior), apagado pero legible, y debajo de los de ahora.
+    // PENSANDO: la IA está contestando; los puntos van y vienen, la figura se mece y una barrita corre bajo el texto.
+    public sealed record Opciones(string[]? Rarezas = null, Action<int>? AlElegir = null, string? Enlace = null, Action? AlEnlace = null, uint? Borde = null, bool Tenue = false, bool Pensando = false);
 
     /// <summary>
     /// EL CONTORNO DE LOS COMBOS (1.26.4; el usuario, 2026-10-29: «verde si son
@@ -359,6 +361,22 @@ internal static class Superposicion
     /// <summary>La alerta en pantalla es fija: se queda hasta su X y se puede pulsar.</summary>
     [ThreadStatic] private static bool esFijo;
     /// <summary>
+    /// EL DE ANTES, APAGADO; EL QUE PIENSA, MOVIÉNDOSE; EL QUE SE VA, DESPIDIÉNDOSE
+    /// (el usuario, 2027-01-01: «lo que ya no sean activos ponerlos con algún
+    /// degradado, pero que se puedan leer», «que salga pensando o un loader, para
+    /// ver que puedo esperar antes de decidir por mi cuenta», «cuando un combo
+    /// desaparece porque se ha muerto alguna carta, se puede quitar con alguna
+    /// animación»). El apagado es el mismo aviso con la tinta a medio camino del
+    /// fondo y un punto más de transparencia.
+    /// </summary>
+    [ThreadStatic] private static bool tenue, pensando, despidiendo;
+    [ThreadStatic] private static int alfaTope, fasePensando;
+    [ThreadStatic] private static string? textoBase;
+    [ThreadStatic] private static System.Diagnostics.Stopwatch? relojSalida;
+    private const int ALFA_TENUE = 224, ALTO_BARRA = 10, MS_ADIOS_QUIETO = 900, MS_ADIOS_SALIDA = 380, ALFA_ADIOS = 150;
+    /// <summary>El color de un texto: tal cual, o apagado hacia el fondo si el aviso es el de antes o se está yendo.</summary>
+    private static uint Tinta(int r, int g, int b) => tenue ? Rgb((r * 62 + 9 * 38) / 100, (g * 62 + 13 * 38) / 100, (b * 62 + 24 * 38) / 100) : Rgb(r, g, b);
+    /// <summary>
     /// EL PRIMERO DE LA PILA HABLA CON FIGURA; LOS DEMÁS SON SUS BOCADILLOS
     /// (el usuario, 2026-10-04: «en dos bocadillos diferentes, como dos mensajes
     /// del coach»). Con el entrenador, sólo el de arriba lleva figura, banda,
@@ -369,6 +387,8 @@ internal static class Superposicion
     /// </summary>
     [ThreadStatic] private static bool esPrimera;
     private const uint WM_PRIMERA = 0x8001, WM_ENTRENADOR = 0x8002; // WM_APP + 1, + 2
+    /// <summary>«Vete, pero despidiéndote» (ver Despedir): WM_APP + 3.</summary>
+    private const uint WM_DESPEDIR = 0x8003;
     /// <summary>
     /// LAS DOS ALTURAS de la parte de texto: como primero (con sitio para la
     /// figura) y de seguida (sólo su texto, y sin la línea de «… DICE», que no
@@ -472,7 +492,7 @@ internal static class Superposicion
             // principio de su entrada, a la derecha de su sitio y medio fuera.
             // Ahora el que lo sustituye siempre lo encuentra, y su hilo, al ver que
             // ya no está, no llega a enseñarlo (ver Correr).
-            var yo = new Apilado { Ranura = ranura, Importante = importante };
+            var yo = new Apilado { Ranura = ranura, Importante = importante, Tenue = opciones?.Tenue == true };
             lock (pila) { yo.Orden = ++ordenPila; pila.Add(yo); }
             var ficheros = (imagenes ?? []).Where(f => !string.IsNullOrEmpty(f) && File.Exists(f)).Take(MAX_MINIS).ToArray();
             var ent = Entrenador?.Invoke();
@@ -503,6 +523,27 @@ internal static class Superposicion
     public static void Ocultar() => CerrarRanura(RANURA_INFO);
 
     /// <summary>
+    /// SE VA, PERO DESPIDIÉNDOSE: el aviso de esa ranura cambia su título por el
+    /// que se le dé («Combo deshecho»), se apaga, se queda un momento para que se
+    /// lea y sale deslizándose. Para lo que deja de ser verdad mientras se juega
+    /// (una pieza del combo que muere): quitarlo de golpe no decía por qué. Deja
+    /// de ser de su ranura ya, así que la frase que llegue después no lo resucita.
+    /// </summary>
+    public static void Despedir(string ranura, string? titulo = null)
+    {
+        List<IntPtr> avisar;
+        lock (pila)
+        {
+            var suyos = pila.Where(a => a.Ranura == ranura).ToList();
+            // El que aún no tiene ventana no llega a salir (su hilo lo ve al arrancar).
+            foreach (var a in suyos.Where(a => a.Ventana == IntPtr.Zero)) pila.Remove(a);
+            foreach (var a in suyos.Where(a => a.Ventana != IntPtr.Zero)) { a.Despedida = titulo; a.Ranura = null; }
+            avisar = suyos.Select(a => a.Ventana).Where(v => v != IntPtr.Zero).ToList();
+        }
+        foreach (var v in avisar) PostMessage(v, WM_DESPEDIR, IntPtr.Zero, IntPtr.Zero);
+    }
+
+    /// <summary>
     /// Si sigue en pantalla algún aviso de esa ranura. Para completar uno que ya
     /// salió (la frase de un combo que llega después) sin volver a sacar el que
     /// la persona ya cerró con su X.
@@ -524,7 +565,7 @@ internal static class Superposicion
         List<IntPtr> cerrar;
         lock (pila)
         {
-            var fuera = pila.Where(a => a.Ranura is { } r && (r.StartsWith("combo:", StringComparison.Ordinal) || r.StartsWith("sinergia:", StringComparison.Ordinal))).ToList();
+            var fuera = pila.Where(a => a.Ranura is { } r && (r.StartsWith("combo:", StringComparison.Ordinal) || r.StartsWith("micombo:", StringComparison.Ordinal) || r.StartsWith("sinergia:", StringComparison.Ordinal))).ToList();
             foreach (var a in fuera) pila.Remove(a);
             cerrar = fuera.Select(a => a.Ventana).Where(v => v != IntPtr.Zero).ToList();
         }
@@ -559,6 +600,10 @@ internal static class Superposicion
         public bool ConFigura;
         /// <summary>El de arriba del todo: el único que pinta la figura (ver esPrimera).</summary>
         public bool Primera;
+        /// <summary>El consejo de antes: debajo de los de ahora (ver Recolocar).</summary>
+        public bool Tenue;
+        /// <summary>El título con el que se despide (ver Despedir); null, el suyo.</summary>
+        public string? Despedida;
     }
     private static readonly List<Apilado> pila = new();
     private static long ordenPila;
@@ -593,7 +638,13 @@ internal static class Superposicion
             var y = arriba;
             Apilado? anterior = null;
             // Los que aún están naciendo (sin medidas) no ocupan sitio todavía.
-            foreach (var a in pila.Where(a => a.Ancho > 0).OrderBy(a => a.Importante ? 0 : 1).ThenBy(a => a.Orden))
+            // EL MÁS RECIENTE, ARRIBA (el usuario, 2027-01-01: «mejor el orden de los consejos poner el más
+            // reciente arriba, e ir desplazando los otros abajo»). Entre los consejos, el último que llegó va
+            // primero, con sus cuentas pegadas debajo; luego los de antes, apagados; y al final las alertas
+            // fijas, que siguen por orden de llegada para no bailar de sitio.
+            var delConsejo = pila.FirstOrDefault(a => a.Ranura == RANURA_CONSEJO)?.Orden;
+            double Sitio(Apilado a) => !a.Importante ? a.Orden : -(a.Ranura == RANURA_CUENTAS && delConsejo is { } oc ? oc - 0.5 : a.Orden);
+            foreach (var a in pila.Where(a => a.Ancho > 0).OrderBy(a => !a.Importante ? 2 : a.Tenue ? 1 : 0).ThenBy(Sitio))
             {
                 // Dos bocadillos seguidos se separan con su propio margen; con un aviso sin figura, aire de por medio.
                 if (anterior is not null) y += anterior.ConFigura && a.ConFigura ? 0 : HUECO_PILA;
@@ -668,7 +719,7 @@ internal static class Superposicion
         textoCuerpo = texto;
         ficherosMini = ficheros;
         opciones = opc;
-        extraAbajo = (opc?.Rarezas is { Length: > 0 } ? ALTO_GEMAS : 0) + (opc?.Enlace is { Length: > 0 } ? ALTO_ENLACE : 0);
+        extraAbajo = (opc?.Rarezas is { Length: > 0 } ? ALTO_GEMAS : 0) + (opc?.Enlace is { Length: > 0 } ? ALTO_ENLACE : 0) + (opc?.Pensando == true ? ALTO_BARRA : 0);
         minis = new();
         reloj = new();
         ventanaZoom = IntPtr.Zero;
@@ -676,6 +727,13 @@ internal static class Superposicion
         colorEntrenadorRgb = quien.Color;
         colorEntrenador = Rgb(quien.Color.R, quien.Color.G, quien.Color.B);
         esFijo = fijo;
+        tenue = opc?.Tenue == true;
+        pensando = opc?.Pensando == true;
+        despidiendo = false;
+        fasePensando = 0;
+        alfaTope = tenue ? ALFA_TENUE : 240;
+        // Los puntos del «Pensando…» se ponen y se quitan: el texto, sin los suyos.
+        textoBase = texto.TrimEnd('…', '.', ' ');
         // TODOS CON SU X (el usuario, 2026-10-04: «hay uno que no tiene la x de
         // cerrar»). Los informativos la tenían sin ella para dejar pasar el clic
         // al juego; apilados con los demás, que se vayan cuando uno quiera.
@@ -755,12 +813,14 @@ internal static class Superposicion
         // Esquinas redondeadas y un punto de transparencia, para que no parezca
         // un cuadro de diálogo de 1998 (o sólo el globo, si es un bocadillo de seguida).
         AplicarForma(ventana);
-        SetLayeredWindowAttributes(ventana, 0, (byte)(animada ? 0 : 240), LWA_ALPHA);
+        SetLayeredWindowAttributes(ventana, 0, (byte)(animada ? 0 : alfaTope), LWA_ALPHA);
 
         if (!fijo) SetTimer(ventana, new IntPtr(1), (uint)Math.Max(1, segundos) * 1000, IntPtr.Zero);
         // La animación: otro reloj, de fotogramas (el 1 es el que cierra el aviso).
         saltoFigura = 0;
         if (animada) { reloj.Restart(); SetTimer(ventana, new IntPtr(2), 16, IntPtr.Zero); }
+        // El que piensa se mueve: su reloj es el 3.
+        if (pensando) SetTimer(ventana, new IntPtr(3), 70, IntPtr.Zero);
         ShowWindow(ventana, SW_SHOWNOACTIVATE);   // sin robarle el foco al juego
         UpdateWindow(ventana);
 
@@ -866,6 +926,62 @@ internal static class Superposicion
                 InvalidateRect(ventana, IntPtr.Zero, false);
                 return IntPtr.Zero;
 
+            case WM_TIMER when wParam.ToInt64() == 3:
+            {
+                // PENSANDO: los puntos van y vienen, la barrita corre y la figura se mece.
+                if (despidiendo) return IntPtr.Zero;
+                fasePensando++;
+                textoCuerpo = textoBase + new string('.', fasePensando / 5 % 3 + 1);
+                // La figura, cuando ya ha acabado su entrada (ese bote es del reloj 2).
+                if (avatarFichero is not null && reloj!.ElapsedMilliseconds >= MS_BOTES)
+                    saltoFigura = (int)Math.Round(3 * Math.Abs(Math.Sin(fasePensando * 0.22)));
+                InvalidateRect(ventana, IntPtr.Zero, false);
+                return IntPtr.Zero;
+            }
+            case WM_DESPEDIR:
+            {
+                if (despidiendo) return IntPtr.Zero;
+                despidiendo = true;
+                tenue = true;
+                var sitio = EnPila(ventana);
+                if (sitio?.Despedida is { Length: > 0 } adios) textoTitulo = adios;
+                KillTimer(ventana, new IntPtr(1)); KillTimer(ventana, new IntPtr(2)); KillTimer(ventana, new IntPtr(3));
+                saltoFigura = 0;
+                // Si aún estaba entrando, a su sitio: desde aquí lo mueve la pila hasta que salga.
+                if (sitio is not null)
+                {
+                    lock (pila) sitio.Animando = false;
+                    SetWindowPos(ventana, IntPtr.Zero, sitio.X, sitio.Y, 0, 0, 0x1 /* NOSIZE */ | 0x4 /* NOZORDER */ | 0x10 /* NOACTIVATE */);
+                }
+                if (ventanaZoom != IntPtr.Zero) DestroyWindow(ventanaZoom);
+                relojSalida = System.Diagnostics.Stopwatch.StartNew();
+                SetTimer(ventana, new IntPtr(4), 16, IntPtr.Zero);
+                InvalidateRect(ventana, IntPtr.Zero, false);
+                return IntPtr.Zero;
+            }
+            case WM_TIMER when wParam.ToInt64() == 4:
+            {
+                // LA SALIDA: se apaga, se queda un momento con su título nuevo y se va hacia la derecha, cada vez más deprisa.
+                var ms = relojSalida!.ElapsedMilliseconds;
+                if (ms < MS_ADIOS_QUIETO)
+                {
+                    var baja = Math.Min(1.0, ms / 250.0);
+                    SetLayeredWindowAttributes(ventana, 0, (byte)Math.Round(alfaTope - (alfaTope - ALFA_ADIOS) * baja), LWA_ALPHA);
+                    return IntPtr.Zero;
+                }
+                var p = Math.Min(1.0, (ms - MS_ADIOS_QUIETO) / (double)MS_ADIOS_SALIDA);
+                var e = p * p;
+                var sitio = EnPila(ventana);
+                if (sitio is not null)
+                {
+                    // Mientras sale se coloca él solo, como al entrar.
+                    lock (pila) sitio.Animando = true;
+                    SetWindowPos(ventana, IntPtr.Zero, sitio.X + (int)Math.Round(e * DESLIZ * 3), sitio.Y, 0, 0, 0x1 /* NOSIZE */ | 0x4 /* NOZORDER */ | 0x10 /* NOACTIVATE */);
+                }
+                SetLayeredWindowAttributes(ventana, 0, (byte)Math.Round(ALFA_ADIOS * (1 - e)), LWA_ALPHA);
+                if (p >= 1) { KillTimer(ventana, new IntPtr(4)); DestroyWindow(ventana); }
+                return IntPtr.Zero;
+            }
             case WM_TIMER when wParam.ToInt64() == 2:
             {
                 // LA ENTRADA: se desliza a su sitio y aparece (curva que frena al
@@ -883,7 +999,7 @@ internal static class Superposicion
                     lock (pila) sitio.Animando = false;
                     SetWindowPos(ventana, IntPtr.Zero, sitio.X, sitio.Y, 0, 0, 0x1 /* NOSIZE */ | 0x4 /* NOZORDER */ | 0x10 /* NOACTIVATE */);
                 }
-                SetLayeredWindowAttributes(ventana, 0, (byte)Math.Round(240 * e), LWA_ALPHA);
+                SetLayeredWindowAttributes(ventana, 0, (byte)Math.Round(alfaTope * e), LWA_ALPHA);
                 var salto = ms < MS_BOTES ? (int)Math.Round(5 * Math.Abs(Math.Sin(ms / 1000.0 * Math.PI * 5))) : 0;
                 if (salto != saltoFigura) { saltoFigura = salto; InvalidateRect(ventana, IntPtr.Zero, false); }
                 if (ms >= MS_BOTES && p >= 1) KillTimer(ventana, new IntPtr(2));
@@ -949,7 +1065,7 @@ internal static class Superposicion
             GdipDeleteBrush(tinta); GdipDeletePath(arriba);
         }
         // Con un color de borde propio (combos: verde los tuyos, rojo los del rival), más grueso para que se vea.
-        GdipCreatePen1(opciones?.Borde ?? color, opciones?.Borde is null ? 1.6f : 3f, 2, out var pluma);
+        GdipCreatePen1(tenue ? 0xFF475569 : opciones?.Borde ?? color, opciones?.Borde is null || tenue ? 1.6f : 3f, 2, out var pluma);
         GdipDrawPath(g, pluma, c);
         GdipDeleteBrush(relleno); GdipDeletePen(pluma); GdipDeletePath(c); GdipDeleteGraphics(g);
     }
@@ -1204,11 +1320,79 @@ internal static class Superposicion
         var anterior = SelectObject(hdc, fuente);
         try
         {
-            var r = new RECT { Left = 0, Top = 0, Right = ANCHO - izq - 26, Bottom = 0 };
-            DrawText(hdc, cuerpo, -1, ref r, DT_LEFT | DT_WORDBREAK | DT_CALCRECT);
-            return Math.Clamp(58 + (r.Bottom - r.Top) + 12, ALTO_TEXTO_MIN, 58 + 8 * 23 + 12);
+            // En filas («ETIQUETA⇥valor»), lo que midan las filas; si no, el párrafo de siempre.
+            var enFilas = cuerpo.Contains('\t');
+            int alto;
+            if (enFilas) alto = CuerpoEnFilas(hdc, cuerpo, 0, 0, ANCHO - izq - 26, pintar: false);
+            else
+            {
+                var r = new RECT { Left = 0, Top = 0, Right = ANCHO - izq - 26, Bottom = 0 };
+                DrawText(hdc, cuerpo, -1, ref r, DT_LEFT | DT_WORDBREAK | DT_CALCRECT);
+                alto = r.Bottom - r.Top;
+            }
+            return Math.Clamp(58 + alto + 12, ALTO_TEXTO_MIN, 58 + (enFilas ? 12 : 8) * 23 + 12);
         }
         finally { SelectObject(hdc, anterior); DeleteObject(fuente); ReleaseDC(IntPtr.Zero, hdc); }
+    }
+
+    /// <summary>
+    /// EL CUERPO EN FILAS: una línea «ETIQUETA⇥valor» por dato (el usuario,
+    /// 2027-01-01: «siempre la misma información en el mismo sitio, para que la
+    /// vista vaya rápido a lo que interesa»). Los consejos del turno y de la mano
+    /// inicial eran un párrafo seguido y había que leerlo entero para encontrar
+    /// la tierra o el ataque. Ahora cada dato tiene su fila: la etiqueta en
+    /// ámbar a la izquierda, todas con el mismo ancho, y el valor a su derecha,
+    /// que dobla línea dentro de su columna. Una línea sin tabulador ocupa todo
+    /// el ancho. Devuelve el alto del conjunto; con pintar a false sólo mide.
+    /// El valor va con la letra que esté puesta; la etiqueta, con la suya.
+    /// </summary>
+    private static int CuerpoEnFilas(IntPtr hdc, string cuerpo, int izquierda, int arriba, int derecha, bool pintar)
+    {
+        var lineas = cuerpo.Split('\n');
+        var letraEtiqueta = CreateFont(13, 0, 0, 0, 700, 0, 0, 0, 1, 0, 0, 5, 0, "Segoe UI");
+        try
+        {
+            // La columna de las etiquetas: lo que pida la más ancha, con un tope para que el valor tenga sitio.
+            var deAntes = SelectObject(hdc, letraEtiqueta);
+            var columna = 0;
+            foreach (var l in lineas)
+            {
+                var t = l.IndexOf('\t');
+                if (t <= 0) continue;
+                var m = new RECT();
+                DrawText(hdc, l[..t], -1, ref m, DT_LEFT | DT_SINGLELINE | DT_CALCRECT);
+                columna = Math.Max(columna, m.Right - m.Left);
+            }
+            SelectObject(hdc, deAntes);
+            columna = Math.Min(columna + 12, (derecha - izquierda) * 2 / 5);
+            var y = arriba;
+            foreach (var l in lineas)
+            {
+                var t = l.IndexOf('\t');
+                var x = t > 0 ? izquierda + columna : izquierda;
+                var valor = t > 0 ? l[(t + 1)..] : l;
+                var r = new RECT { Left = x, Top = y, Right = derecha, Bottom = y };
+                DrawText(hdc, valor.Length > 0 ? valor : " ", -1, ref r, DT_LEFT | DT_WORDBREAK | DT_CALCRECT);
+                var alto = Math.Max(r.Bottom - r.Top, 21);
+                if (pintar)
+                {
+                    if (t > 0)
+                    {
+                        SelectObject(hdc, letraEtiqueta);
+                        SetTextColor(hdc, Tinta(252, 211, 77));
+                        var re = new RECT { Left = izquierda, Top = y + 3, Right = izquierda + columna - 4, Bottom = y + 21 };
+                        DrawText(hdc, l[..t], -1, ref re, DT_LEFT | DT_SINGLELINE | DT_END_ELLIPSIS);
+                        SelectObject(hdc, deAntes);
+                    }
+                    SetTextColor(hdc, t > 0 ? Tinta(226, 232, 240) : Tinta(203, 213, 225));
+                    var rv = new RECT { Left = x, Top = y, Right = derecha, Bottom = y + alto };
+                    DrawText(hdc, valor, -1, ref rv, DT_LEFT | DT_WORDBREAK);
+                }
+                y += alto + 4;
+            }
+            return y - arriba;
+        }
+        finally { DeleteObject(letraEtiqueta); }
     }
 
     /// <summary>Donde empiezan las opciones: al pie del globo, debajo del texto.</summary>
@@ -1356,7 +1540,7 @@ internal static class Superposicion
             }
 
             SelectObject(hdc, fuerte);
-            SetTextColor(hdc, Rgb(255, 255, 255));
+            SetTextColor(hdc, Tinta(255, 255, 255));
             // Con entrenador el globo no repite quién habla dentro del texto: el título
             // va donde en uno de seguida, más lo que haya encima (ver BajaTexto).
             var sube = 16 - BajaTexto;
@@ -1376,10 +1560,29 @@ internal static class Superposicion
             }
 
             SelectObject(hdc, normal);
-            SetTextColor(hdc, Rgb(203, 213, 225));
+            SetTextColor(hdc, Tinta(203, 213, 225));
             var rCuerpo = new RECT { Left = izq, Top = 58 - sube, Right = ANCHO - 26, Bottom = ALTO_TEXTO - 10 - extraAbajo };
-            DrawText(hdc, textoCuerpo, -1, ref rCuerpo, DT_LEFT | DT_WORDBREAK | DT_END_ELLIPSIS);
+            if (textoCuerpo is { } porFilas && porFilas.Contains('\t')) CuerpoEnFilas(hdc, porFilas, izq, 58 - sube, ANCHO - 26, pintar: true);
+            else DrawText(hdc, textoCuerpo, -1, ref rCuerpo, DT_LEFT | DT_WORDBREAK | DT_END_ELLIPSIS);
             if (opciones is not null) PintarOpciones(hdc);
+            // PENSANDO: una barrita que corre bajo el texto, del color del entrenador.
+            if (pensando && !despidiendo)
+            {
+                int bl = izq, br = ANCHO - 26, bt = ALTO_TEXTO - 10 - ALTO_BARRA + 3;
+                var carril = CreateSolidBrush(Rgb(30, 41, 59));
+                var rCarril = new RECT { Left = bl, Top = bt, Right = br, Bottom = bt + 3 };
+                FillRect(hdc, ref rCarril, carril);
+                DeleteObject(carril);
+                var largo = (br - bl) / 4;
+                var pos = bl - largo + fasePensando * 9 % (br - bl + largo);
+                var rTramo = new RECT { Left = Math.Max(bl, pos), Top = bt, Right = Math.Min(br, pos + largo), Bottom = bt + 3 };
+                if (rTramo.Right > rTramo.Left)
+                {
+                    var tramo = CreateSolidBrush(avatarFichero is not null ? colorEntrenador : Rgb(245, 158, 11));
+                    FillRect(hdc, ref rTramo, tramo);
+                    DeleteObject(tramo);
+                }
+            }
 
             // Las miniaturas, en fila bajo el texto. Se cargan la primera vez
             // que se pinta y se sueltan al cerrar.

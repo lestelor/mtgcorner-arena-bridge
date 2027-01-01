@@ -37,8 +37,14 @@ internal static partial class PanelCartas
         Func<string, string?, Task<IReadOnlyList<Seccion>?>> Cargar,
         Func<string, string> Vacio, Action<string>? AbrirWeb, string? Formato = null);
 
-    public static readonly string[] PESTANAS = ["similares", "combos", "sinergias"];
-    private static readonly string[] ClavePestana = ["col_boton_similares", "col_boton_combos", "col_boton_sinergias"];
+    private static readonly string[] TODAS = ["similares", "combos", "sinergias"], LOCALES = ["combos", "sinergias"];
+    /// <summary>
+    /// Las pestañas (el rótulo de cada una es el texto «col_boton_» + su nombre).
+    /// El programa autónomo no lleva «similares»: eso lo contestaba la web con
+    /// su base de cartas, y aquí sólo hay lo que se puede preguntar fuera
+    /// (ver MazoLocal.cs).
+    /// </summary>
+    public static string[] PESTANAS => Columna.Autonomo ? LOCALES : TODAS;
 
     private static Relacionadas? rel;
     private static string pestanaRel = "similares";
@@ -225,7 +231,7 @@ internal static partial class PanelCartas
                 cargando = cargandoRel.Contains(Clave(p));
                 cuantas = contenidoRel.TryGetValue(Clave(p), out var s) && s is not null ? s.Sum(sec => p == "combos" ? 1 : sec.Cartas.Count) : null;
             }
-            var rotulo = Textos.T(ClavePestana[k]) + (cuantas is { } n ? $"  {n}" : cargando ? "  …" : "");
+            var rotulo = Textos.T("col_boton_" + p) + (cuantas is { } n ? $"  {n}" : cargando ? "  …" : "");
             var w = Medir(hdc, rotulo, 16, 700) + 32;
             var activa = p == pestanaRel;
             var sobre = bajoRaton == BAJO_PESTANA - k;

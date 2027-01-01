@@ -1934,14 +1934,14 @@ internal static class Textos
         ],
         ["au_intro"] =
         [
-            "It reads the game on this computer and asks your AI what to play. No account, and nothing is sent to MTG Corner.",
-            "Lee la partida en este ordenador y le pregunta a tu IA qué jugar. Sin cuenta, y sin enviar nada a MTG Corner.",
-            "Es liest die Partie auf diesem Computer und fragt deine KI, was du spielen sollst. Ohne Konto, und nichts wird an MTG Corner gesendet.",
-            "Il lit la partie sur cet ordinateur et demande à votre IA quoi jouer. Sans compte, et rien n'est envoyé à MTG Corner.",
-            "Lê a partida neste computador e pergunta à tua IA o que jogar. Sem conta, e nada é enviado ao MTG Corner.",
-            "Legge la partita su questo computer e chiede alla tua IA cosa giocare. Senza account, e senza inviare nulla a MTG Corner.",
-            "このコンピューター上で対戦を読み取り、何をプレイすべきかをあなたのAIに尋ねます。アカウント不要で、MTG Corner には何も送信しません。",
-            "它在这台电脑上读取对局，并询问你的 AI 该怎么打。无需账号，也不会向 MTG Corner 发送任何内容。",
+            "It reads the game on this computer and asks your AI what to play. No account, and nothing of yours is sent to MTG Corner.",
+            "Lee la partida en este ordenador y le pregunta a tu IA qué jugar. Sin cuenta, y sin enviar nada tuyo a MTG Corner.",
+            "Es liest die Partie auf diesem Computer und fragt deine KI, was du spielen sollst. Ohne Konto, und nichts von dir wird an MTG Corner gesendet.",
+            "Il lit la partie sur cet ordinateur et demande à votre IA quoi jouer. Sans compte, et rien de ce qui est à vous n'est envoyé à MTG Corner.",
+            "Lê a partida neste computador e pergunta à tua IA o que jogar. Sem conta, e nada teu é enviado ao MTG Corner.",
+            "Legge la partita su questo computer e chiede alla tua IA cosa giocare. Senza account, e senza inviare nulla di tuo a MTG Corner.",
+            "このコンピューター上で対戦を読み取り、何をプレイすべきかをあなたのAIに尋ねます。アカウント不要で、あなたのデータを MTG Corner に送信することはありません。",
+            "它在这台电脑上读取对局，并询问你的 AI 该怎么打。无需账号，也不会向 MTG Corner 发送你的任何内容。",
         ],
         ["au_conectada"] =
         [
@@ -2277,14 +2277,14 @@ internal static class Textos
         ],
         ["ayuda_copiarcoleccion"] =
         [
-            "Reads your whole Arena collection (Arena must be open) and copies it as a text list, one card per line, ready to paste anywhere. It also saves it in Documents, in the \"MTG Corner\" folder. Nothing is sent anywhere.",
-            "Lee toda tu colección de Arena (Arena tiene que estar abierto) y la copia como una lista de texto, una carta por línea, lista para pegar donde quieras. También la guarda en Documentos, en la carpeta «MTG Corner». No se envía a ningún sitio.",
-            "Liest deine gesamte Arena-Sammlung (Arena muss geöffnet sein) und kopiert sie als Textliste, eine Karte pro Zeile, zum Einfügen an beliebiger Stelle. Sie wird auch unter Dokumente im Ordner \"MTG Corner\" gespeichert. Es wird nichts gesendet.",
-            "Lit toute ta collection Arena (Arena doit être ouvert) et la copie sous forme de liste, une carte par ligne, prête à coller où tu veux. Elle est aussi enregistrée dans Documents, dossier \"MTG Corner\". Rien n'est envoyé.",
-            "Lê toda a tua coleção do Arena (o Arena tem de estar aberto) e copia-a como lista de texto, uma carta por linha, pronta a colar onde quiseres. Também a guarda em Documentos, na pasta \"MTG Corner\". Nada é enviado.",
-            "Legge tutta la tua collezione di Arena (Arena deve essere aperto) e la copia come elenco di testo, una carta per riga, pronta da incollare dove vuoi. La salva anche in Documenti, nella cartella \"MTG Corner\". Non viene inviato nulla.",
-            "Arena のコレクション全体を読み取り（Arena を起動しておく必要があります）、1行1枚のテキストリストとしてコピーします。「ドキュメント」の「MTG Corner」フォルダーにも保存します。どこにも送信しません。",
-            "读取你的全部 Arena 收藏（需要打开 Arena），并复制为文本列表，每行一张牌，可粘贴到任何地方。同时保存到「文档」中的「MTG Corner」文件夹。不会发送到任何地方。",
+            "Reads your whole Arena collection (Arena must be open) and copies it as a text list, one card per line, ready to paste anywhere. It also saves it in the Lists folder, next to the program. Nothing is sent anywhere.",
+            "Lee toda tu colección de Arena (Arena tiene que estar abierto) y la copia como una lista de texto, una carta por línea, lista para pegar donde quieras. También la guarda en la carpeta Lists, junto al programa. No se envía a ningún sitio.",
+            "Liest deine gesamte Arena-Sammlung (Arena muss geöffnet sein) und kopiert sie als Textliste, eine Karte pro Zeile, zum Einfügen an beliebiger Stelle. Sie wird auch im Ordner Lists neben dem Programm gespeichert. Es wird nichts gesendet.",
+            "Lit toute ta collection Arena (Arena doit être ouvert) et la copie sous forme de liste, une carte par ligne, prête à coller où tu veux. Elle est aussi enregistrée dans le dossier Lists, à côté du programme. Rien n'est envoyé.",
+            "Lê toda a tua coleção do Arena (o Arena tem de estar aberto) e copia-a como lista de texto, uma carta por linha, pronta a colar onde quiseres. Também a guarda na pasta Lists, junto ao programa. Nada é enviado.",
+            "Legge tutta la tua collezione di Arena (Arena deve essere aperto) e la copia come elenco di testo, una carta per riga, pronta da incollare dove vuoi. La salva anche nella cartella Lists, accanto al programma. Non viene inviato nulla.",
+            "Arena のコレクション全体を読み取り（Arena を起動しておく必要があります）、1行1枚のテキストリストとしてコピーします。プログラムのフォルダー内の「Lists」にも保存します。どこにも送信しません。",
+            "读取你的全部 Arena 收藏（需要打开 Arena），并复制为文本列表，每行一张牌，可粘贴到任何地方。同时保存到程序文件夹中的「Lists」。不会发送到任何地方。",
         ],
         ["col_copiar_mazos"] =
         [
@@ -2293,14 +2293,14 @@ internal static class Textos
         ],
         ["ayuda_copiarmazos"] =
         [
-            "Copies the decks this program has seen (the one you are playing and the ones you opened or played while it was running) in Arena's import format. It also saves them in Documents, in the \"MTG Corner\" folder.",
-            "Copia los mazos que este programa ha visto (el que llevas ahora y los que has abierto o jugado con él en marcha) en el formato de importar de Arena. También los guarda en Documentos, en la carpeta «MTG Corner».",
-            "Kopiert die Decks, die dieses Programm gesehen hat (dein aktuelles und die, die du bei laufendem Programm geöffnet oder gespielt hast), im Importformat von Arena. Sie werden auch unter Dokumente im Ordner \"MTG Corner\" gespeichert.",
-            "Copie les decks que ce programme a vus (celui que tu joues et ceux que tu as ouverts ou joués pendant qu'il tournait) au format d'import d'Arena. Ils sont aussi enregistrés dans Documents, dossier \"MTG Corner\".",
-            "Copia os baralhos que este programa viu (o que estás a jogar e os que abriste ou jogaste com ele a correr) no formato de importação do Arena. Também os guarda em Documentos, na pasta \"MTG Corner\".",
-            "Copia i mazzi che questo programma ha visto (quello che stai giocando e quelli che hai aperto o giocato mentre era attivo) nel formato di importazione di Arena. Li salva anche in Documenti, nella cartella \"MTG Corner\".",
-            "このプログラムが確認したデッキ（現在使用中のものと、起動中に開いたりプレイしたりしたもの）を Arena のインポート形式でコピーします。「ドキュメント」の「MTG Corner」フォルダーにも保存します。",
-            "以 Arena 导入格式复制本程序见过的套牌（你正在使用的，以及程序运行时你打开或使用过的）。同时保存到「文档」中的「MTG Corner」文件夹。",
+            "Copies the decks this program has seen (the one you are playing and the ones you opened or played while it was running) in Arena's import format. It also saves them in the Lists folder, next to the program.",
+            "Copia los mazos que este programa ha visto (el que llevas ahora y los que has abierto o jugado con él en marcha) en el formato de importar de Arena. También los guarda en la carpeta Lists, junto al programa.",
+            "Kopiert die Decks, die dieses Programm gesehen hat (dein aktuelles und die, die du bei laufendem Programm geöffnet oder gespielt hast), im Importformat von Arena. Sie werden auch im Ordner Lists neben dem Programm gespeichert.",
+            "Copie les decks que ce programme a vus (celui que tu joues et ceux que tu as ouverts ou joués pendant qu'il tournait) au format d'import d'Arena. Ils sont aussi enregistrés dans le dossier Lists, à côté du programme.",
+            "Copia os baralhos que este programa viu (o que estás a jogar e os que abriste ou jogaste com ele a correr) no formato de importação do Arena. Também os guarda na pasta Lists, junto ao programa.",
+            "Copia i mazzi che questo programma ha visto (quello che stai giocando e quelli che hai aperto o giocato mentre era attivo) nel formato di importazione di Arena. Li salva anche nella cartella Lists, accanto al programma.",
+            "このプログラムが確認したデッキ（現在使用中のものと、起動中に開いたりプレイしたりしたもの）を Arena のインポート形式でコピーします。プログラムのフォルダー内の「Lists」にも保存します。",
+            "以 Arena 导入格式复制本程序见过的套牌（你正在使用的，以及程序运行时你打开或使用过的）。同时保存到程序文件夹中的「Lists」。",
         ],
         ["col_leyendo_coleccion"] =
         [
@@ -2366,6 +2366,1634 @@ internal static class Textos
         [
             "{0} decks saved in {1}", "{0} mazos guardados en {1}", "{0} Decks gespeichert in {1}", "{0} decks enregistrés dans {1}",
             "{0} baralhos guardados em {1}", "{0} mazzi salvati in {1}", "{0} 個のデッキを保存しました：{1}", "已保存 {0} 副套牌：{1}",
+        ],
+        // ── Sinergias deducidas del texto, en la versión autónoma (2.1.0; ver AmenazasLocales.cs) ──
+        ["regla_tierras"] =
+        [
+            "Lands", "Tierras", "Länder", "Terrains", "Terrenos", "Terre", "土地", "地",
+        ],
+        ["sin_porque_fichas"] =
+        [
+            "One makes creature tokens and the other triggers every time a creature enters.",
+            "Una crea fichas de criatura y la otra se dispara cada vez que entra una criatura.",
+            "Eine erzeugt Kreaturenspielsteine und die andere wird jedes Mal ausgelöst, wenn eine Kreatur ins Spiel kommt.",
+            "L'une crée des jetons de créature et l'autre se déclenche chaque fois qu'une créature arrive.",
+            "Uma cria fichas de criatura e a outra dispara sempre que entra uma criatura.",
+            "Una crea pedine creatura e l'altra si innesca ogni volta che entra una creatura.",
+            "一方がクリーチャー・トークンを生成し、もう一方はクリーチャーが出るたびに誘発します。",
+            "一张制造生物衍生物，另一张在每次有生物进战场时触发。",
+        ],
+        ["sin_porque_sacrificio"] =
+        [
+            "One supplies creatures to sacrifice and the other profits each time one is sacrificed or dies.",
+            "Una pone criaturas para sacrificar y la otra saca partido cada vez que una se sacrifica o muere.",
+            "Eine liefert Kreaturen zum Opfern und die andere profitiert jedes Mal, wenn eine geopfert wird oder stirbt.",
+            "L'une fournit des créatures à sacrifier et l'autre en profite chaque fois qu'une est sacrifiée ou meurt.",
+            "Uma fornece criaturas para sacrificar e a outra lucra sempre que uma é sacrificada ou morre.",
+            "Una fornisce creature da sacrificare e l'altra ne approfitta ogni volta che una viene sacrificata o muore.",
+            "一方が生け贄用のクリーチャーを供給し、もう一方は生け贄や死亡のたびに得をします。",
+            "一张提供可牺牲的生物，另一张在每次有生物被牺牲或死去时获益。",
+        ],
+        ["sin_porque_contadores"] =
+        [
+            "One puts +1/+1 counters and the other multiplies them with proliferate.",
+            "Una pone contadores +1/+1 y la otra los multiplica al proliferar.",
+            "Eine legt +1/+1-Marken und die andere vermehrt sie mit Wuchern.",
+            "L'une met des marqueurs +1/+1 et l'autre les multiplie avec la prolifération.",
+            "Uma coloca marcadores +1/+1 e a outra multiplica-os ao proliferar.",
+            "Una mette segnalini +1/+1 e l'altra li moltiplica con proliferare.",
+            "一方が +1/+1 カウンターを置き、もう一方が増殖でそれを増やします。",
+            "一张放置 +1/+1 指示物，另一张通过增殖让它们变多。",
+        ],
+        ["sin_porque_vida"] =
+        [
+            "One gains life and the other turns every life gain into something more.",
+            "Una gana vida y la otra convierte cada ganancia de vida en algo más.",
+            "Eine bringt Lebenspunkte und die andere macht aus jedem Lebenspunktgewinn etwas mehr.",
+            "L'une fait gagner des points de vie et l'autre transforme chaque gain en autre chose.",
+            "Uma ganha vida e a outra transforma cada ganho de vida em algo mais.",
+            "Una fa guadagnare punti vita e l'altra trasforma ogni guadagno in qualcosa di più.",
+            "一方がライフを得て、もう一方はライフを得るたびに追加の効果を生みます。",
+            "一张获得生命，另一张把每次获得生命都变成额外收益。",
+        ],
+        ["sin_porque_artefactos"] =
+        [
+            "One makes artifacts and the other triggers every time an artifact enters.",
+            "Una fabrica artefactos y la otra se dispara cada vez que entra un artefacto.",
+            "Eine erzeugt Artefakte und die andere wird jedes Mal ausgelöst, wenn ein Artefakt ins Spiel kommt.",
+            "L'une fabrique des artefacts et l'autre se déclenche chaque fois qu'un artefact arrive.",
+            "Uma fabrica artefactos e a outra dispara sempre que entra um artefacto.",
+            "Una crea artefatti e l'altra si innesca ogni volta che entra un artefatto.",
+            "一方がアーティファクトを生成し、もう一方はアーティファクトが出るたびに誘発します。",
+            "一张制造神器，另一张在每次有神器进战场时触发。",
+        ],
+        ["sin_porque_encantamientos"] =
+        [
+            "The deck plays enchantments and the other card pays off every time one enters.",
+            "El mazo juega encantamientos y la otra carta cobra cada vez que entra uno.",
+            "Das Deck spielt Verzauberungen und die andere Karte belohnt jede, die ins Spiel kommt.",
+            "Le deck joue des enchantements et l'autre carte rapporte chaque fois qu'un enchantement arrive.",
+            "O baralho joga encantamentos e a outra carta rende sempre que entra um.",
+            "Il mazzo gioca incantesimi e l'altra carta ripaga ogni volta che ne entra uno.",
+            "デッキがエンチャントを展開し、もう一方のカードはエンチャントが出るたびに得をします。",
+            "这副套牌使用结界，另一张牌在每次有结界进战场时获益。",
+        ],
+        ["sin_porque_tierras"] =
+        [
+            "One puts extra lands onto the battlefield and the other pays off with every land that enters.",
+            "Una adelanta tierras al campo y la otra cobra con cada tierra que entra.",
+            "Eine bringt zusätzliche Länder ins Spiel und die andere belohnt jedes Land, das ins Spiel kommt.",
+            "L'une met des terrains supplémentaires en jeu et l'autre rapporte à chaque terrain qui arrive.",
+            "Uma põe terrenos extra em jogo e a outra rende com cada terreno que entra.",
+            "Una mette terre extra in campo e l'altra ripaga a ogni terra che entra.",
+            "一方が追加の土地を戦場に出し、もう一方は土地が出るたびに得をします。",
+            "一张把额外的地放进战场，另一张在每次有地进战场时获益。",
+        ],
+        ["sin_porque_descarte"] =
+        [
+            "One makes its controller discard and the other wants exactly that.",
+            "Una hace descartar a su controlador y la otra quiere justo eso.",
+            "Eine lässt ihren Beherrscher abwerfen und die andere will genau das.",
+            "L'une fait défausser son contrôleur et l'autre veut exactement cela.",
+            "Uma faz o seu controlador descartar e a outra quer exatamente isso.",
+            "Una fa scartare il suo controllore e l'altra vuole proprio questo.",
+            "一方がコントローラーにカードを捨てさせ、もう一方はまさにそれを求めています。",
+            "一张让其操控者弃牌，另一张正需要这一点。",
+        ],
+        // ── EL ASISTENTE: la ventana que guía para conectar la IA (2.1.0; ver Asistente.cs) ──
+        ["as_titulo"] =
+        [
+            "MTG Corner Arena Companion", "MTG Corner Arena Companion", "MTG Corner Arena Companion", "MTG Corner Arena Companion",
+            "MTG Corner Arena Companion", "MTG Corner Arena Companion", "MTG Corner Arena Companion", "MTG Corner Arena Companion",
+        ],
+        ["as_bienvenida"] =
+        [
+            "Hi! I'm one of your coaches. We'll watch your MTG Arena games and tell you what we'd play. First we need an AI to think with: yours. How do you want to connect it?",
+            "¡Hola! Soy uno de tus entrenadores. Vamos a mirar tus partidas de MTG Arena y a decirte qué jugaríamos. Antes nos hace falta una IA con la que pensar: la tuya. ¿Cómo quieres conectarla?",
+            "Hallo! Ich bin einer deiner Coaches. Wir schauen bei deinen MTG-Arena-Partien zu und sagen dir, was wir spielen würden. Zuerst brauchen wir eine KI zum Denken: deine. Wie möchtest du sie verbinden?",
+            "Salut ! Je suis l'un de tes coachs. Nous allons suivre tes parties de MTG Arena et te dire ce que nous jouerions. D'abord il nous faut une IA pour réfléchir : la tienne. Comment veux-tu la connecter ?",
+            "Olá! Sou um dos teus treinadores. Vamos ver as tuas partidas de MTG Arena e dizer-te o que jogaríamos. Primeiro precisamos de uma IA para pensar: a tua. Como a queres ligar?",
+            "Ciao! Sono uno dei tuoi allenatori. Guarderemo le tue partite di MTG Arena e ti diremo cosa giocheremmo. Prima ci serve un'IA con cui pensare: la tua. Come vuoi collegarla?",
+            "こんにちは！私はあなたのコーチの一人です。MTG Arena の対戦を見て、どうプレイするかをお伝えします。まずは考えるためのAIが必要です。あなたのAIです。どの方法で接続しますか？",
+            "你好！我是你的教练之一。我们会观看你的 MTG Arena 对局，告诉你我们会怎么打。首先我们需要一个用来思考的 AI：你自己的。你想怎么连接它？",
+        ],
+        ["as_ya_conectada"] =
+        [
+            "Welcome back! Your AI is already connected: {0}. Shall we keep it?",
+            "¡Hola otra vez! Tu IA ya está conectada: {0}. ¿La dejamos como está?",
+            "Willkommen zurück! Deine KI ist schon verbunden: {0}. Lassen wir sie so?",
+            "Content de te revoir ! Ton IA est déjà connectée : {0}. On la garde ?",
+            "Olá outra vez! A tua IA já está ligada: {0}. Deixamo-la assim?",
+            "Bentornato! La tua IA è già collegata: {0}. La lasciamo così?",
+            "おかえりなさい！AIはすでに接続されています：{0}。このままにしますか？",
+            "欢迎回来！你的 AI 已经连接：{0}。保持不变吗？",
+        ],
+        ["as_op_chatgpt"] =
+        [
+            "Continue with ChatGPT", "Continue with ChatGPT", "Continue with ChatGPT", "Continue with ChatGPT",
+            "Continue with ChatGPT", "Continue with ChatGPT", "Continue with ChatGPT", "Continue with ChatGPT",
+        ],
+        ["as_op_chatgpt_sub"] =
+        [
+            "Uses your ChatGPT Plus or Pro plan. No keys to copy.", "Usa tu plan ChatGPT Plus o Pro. Sin copiar claves.", "Nutzt deinen ChatGPT-Plus- oder -Pro-Tarif. Keine Schlüssel nötig.", "Utilise ton abonnement ChatGPT Plus ou Pro. Aucune clé à copier.",
+            "Usa o teu plano ChatGPT Plus ou Pro. Sem copiar chaves.", "Usa il tuo piano ChatGPT Plus o Pro. Nessuna chiave da copiare.", "ChatGPT Plus / Pro プランを使用。キーのコピーは不要です。", "使用你的 ChatGPT Plus 或 Pro 套餐，无需复制密钥。",
+        ],
+        ["as_op_openrouter"] =
+        [
+            "OpenRouter", "OpenRouter", "OpenRouter", "OpenRouter", "OpenRouter", "OpenRouter", "OpenRouter", "OpenRouter",
+        ],
+        ["as_op_openrouter_sub"] =
+        [
+            "A free account is enough: it has free models.", "Basta una cuenta gratuita: tiene modelos gratis.", "Ein kostenloses Konto genügt: Es gibt kostenlose Modelle.", "Un compte gratuit suffit : il propose des modèles gratuits.",
+            "Basta uma conta gratuita: tem modelos grátis.", "Basta un account gratuito: ha modelli gratuiti.", "無料アカウントで十分です。無料モデルがあります。", "免费账号即可：提供免费模型。",
+        ],
+        ["as_op_clave"] =
+        [
+            "My own API key", "Mi propia clave de API", "Mein eigener API-Schlüssel", "Ma propre clé d'API",
+            "A minha própria chave de API", "La mia chiave API", "自分のAPIキー", "我自己的 API 密钥",
+        ],
+        ["as_op_clave_sub"] =
+        [
+            "OpenAI, OpenRouter or any compatible service.", "OpenAI, OpenRouter o cualquier servicio compatible.", "OpenAI, OpenRouter oder ein kompatibler Dienst.", "OpenAI, OpenRouter ou tout service compatible.",
+            "OpenAI, OpenRouter ou qualquer serviço compatível.", "OpenAI, OpenRouter o qualsiasi servizio compatibile.", "OpenAI、OpenRouter、または互換サービス。", "OpenAI、OpenRouter 或任何兼容的服务。",
+        ],
+        ["as_navegador"] =
+        [
+            "I've opened your browser. Approve the connection there and come back: I'll wait right here.",
+            "Te he abierto el navegador. Acepta allí la conexión y vuelve: te espero aquí mismo.",
+            "Ich habe deinen Browser geöffnet. Bestätige dort die Verbindung und komm zurück: Ich warte hier.",
+            "J'ai ouvert ton navigateur. Accepte la connexion là-bas et reviens : je t'attends ici.",
+            "Abri o teu navegador. Aceita lá a ligação e volta: espero por ti aqui.",
+            "Ho aperto il browser. Approva lì il collegamento e torna: ti aspetto qui.",
+            "ブラウザーを開きました。そちらで接続を承認して戻ってきてください。ここで待っています。",
+            "我已打开你的浏览器。请在那里确认连接后回来：我在这里等你。",
+        ],
+        ["as_abrir_otra_vez"] =
+        [
+            "Open the browser again", "Abrir el navegador otra vez", "Browser erneut öffnen", "Rouvrir le navigateur",
+            "Abrir o navegador outra vez", "Riapri il browser", "ブラウザーをもう一度開く", "再次打开浏览器",
+        ],
+        ["as_clave"] =
+        [
+            "Paste your API key. It stays on this computer, encrypted by Windows. If you leave the model empty, I'll show you the list.",
+            "Pega tu clave de API. Se queda en este ordenador, cifrada por Windows. Si dejas el modelo vacío, te enseño la lista.",
+            "Füge deinen API-Schlüssel ein. Er bleibt auf diesem Computer, von Windows verschlüsselt. Lässt du das Modell leer, zeige ich dir die Liste.",
+            "Colle ta clé d'API. Elle reste sur cet ordinateur, chiffrée par Windows. Si tu laisses le modèle vide, je te montre la liste.",
+            "Cola a tua chave de API. Fica neste computador, cifrada pelo Windows. Se deixares o modelo vazio, mostro-te a lista.",
+            "Incolla la tua chiave API. Resta su questo computer, cifrata da Windows. Se lasci vuoto il modello, ti mostro l'elenco.",
+            "APIキーを貼り付けてください。このコンピューター内に Windows の暗号化で保存されます。モデルを空欄にすると一覧を表示します。",
+            "粘贴你的 API 密钥。它会留在这台电脑上，由 Windows 加密。模型留空的话，我会给你看列表。",
+        ],
+        ["as_campo_clave"] =
+        [
+            "API key", "Clave de API", "API-Schlüssel", "Clé d'API", "Chave de API", "Chiave API", "APIキー", "API 密钥",
+        ],
+        ["as_campo_direccion"] =
+        [
+            "Service address", "Dirección del servicio", "Adresse des Dienstes", "Adresse du service", "Endereço do serviço", "Indirizzo del servizio", "サービスのアドレス", "服务地址",
+        ],
+        ["as_campo_modelo"] =
+        [
+            "Model (optional)", "Modelo (opcional)", "Modell (optional)", "Modèle (facultatif)", "Modelo (opcional)", "Modello (facoltativo)", "モデル（任意）", "模型（可选）",
+        ],
+        ["as_falta_clave"] =
+        [
+            "I need the key, and an address that starts with https://.", "Me hace falta la clave, y una dirección que empiece por https://.", "Ich brauche den Schlüssel und eine Adresse, die mit https:// beginnt.", "Il me faut la clé, et une adresse qui commence par https://.",
+            "Preciso da chave e de um endereço que comece por https://.", "Mi servono la chiave e un indirizzo che inizi con https://.", "キーと、https:// で始まるアドレスが必要です。", "我需要密钥，以及以 https:// 开头的地址。",
+        ],
+        ["as_falta_modelo"] =
+        [
+            "That service doesn't list its models: write the model's name.", "Ese servicio no da la lista de modelos: escribe el nombre del modelo.", "Dieser Dienst listet seine Modelle nicht auf: Gib den Modellnamen ein.", "Ce service ne liste pas ses modèles : écris le nom du modèle.",
+            "Esse serviço não dá a lista de modelos: escreve o nome do modelo.", "Quel servizio non elenca i modelli: scrivi il nome del modello.", "このサービスはモデル一覧を返しません。モデル名を入力してください。", "该服务不提供模型列表：请填写模型名称。",
+        ],
+        ["as_cargando_modelos"] =
+        [
+            "Connected. Let me see which models your account can use…", "Conectado. Déjame ver qué modelos puede usar tu cuenta…", "Verbunden. Ich sehe nach, welche Modelle dein Konto nutzen kann…", "Connecté. Voyons quels modèles ton compte peut utiliser…",
+            "Ligado. Deixa-me ver que modelos a tua conta pode usar…", "Collegato. Vediamo quali modelli può usare il tuo account…", "接続しました。アカウントで使えるモデルを確認しています…", "已连接。让我看看你的账号能用哪些模型…",
+        ],
+        ["as_modelos"] =
+        [
+            "Which model shall we think with? The first one is a good place to start. You can change it whenever you like.",
+            "¿Con qué modelo pensamos? El primero es un buen punto de partida. Lo puedes cambiar cuando quieras.",
+            "Mit welchem Modell sollen wir denken? Das erste ist ein guter Anfang. Du kannst es jederzeit ändern.",
+            "Avec quel modèle allons-nous réfléchir ? Le premier est un bon point de départ. Tu peux en changer quand tu veux.",
+            "Com que modelo pensamos? O primeiro é um bom ponto de partida. Podes mudá-lo quando quiseres.",
+            "Con quale modello pensiamo? Il primo è un buon punto di partenza. Puoi cambiarlo quando vuoi.",
+            "どのモデルで考えましょうか？最初のモデルがおすすめです。いつでも変更できます。",
+            "我们用哪个模型来思考？第一个是不错的起点，随时可以更换。",
+        ],
+        ["as_usar_modelo"] =
+        [
+            "Use this model", "Usar este modelo", "Dieses Modell verwenden", "Utiliser ce modèle", "Usar este modelo", "Usa questo modello", "このモデルを使う", "使用此模型",
+        ],
+        ["as_probando"] =
+        [
+            "Let me ask it something simple, to check it answers…", "Le pregunto algo sencillo, para comprobar que contesta…", "Ich frage sie etwas Einfaches, um zu prüfen, ob sie antwortet…", "Je lui pose une question simple, pour vérifier qu'elle répond…",
+            "Vou perguntar-lhe algo simples, para ver se responde…", "Le chiedo qualcosa di semplice, per vedere se risponde…", "簡単な質問をして、応答するか確認します…", "我问它一个简单的问题，看看它是否回应…",
+        ],
+        ["as_resultado"] =
+        [
+            "It answers! Your AI says: \"{0}\"", "¡Contesta! Tu IA dice: «{0}»", "Sie antwortet! Deine KI sagt: \"{0}\"", "Elle répond ! Ton IA dit : « {0} »",
+            "Responde! A tua IA diz: \"{0}\"", "Risponde! La tua IA dice: \"{0}\"", "応答がありました！AIの返事：「{0}」", "它回应了！你的 AI 说：「{0}」",
+        ],
+        ["as_fallo"] =
+        [
+            "That didn't work. {0}", "Eso no ha funcionado. {0}", "Das hat nicht funktioniert. {0}", "Cela n'a pas fonctionné. {0}",
+            "Isso não funcionou. {0}", "Non ha funzionato. {0}", "うまくいきませんでした。{0}", "没有成功。{0}",
+        ],
+        ["as_entrenador"] =
+        [
+            "One last thing: who do you want in your corner during the games? I'll remember your choice, and you can change coach whenever you like, here in the program or from any tip while you play.",
+            "Una última cosa: ¿a quién quieres en tu esquina durante las partidas? Me acordaré de tu elección, y puedes cambiar de entrenador cuando quieras, aquí en el programa o desde cualquier aviso mientras juegas.",
+            "Noch etwas: Wen möchtest du während der Partien in deiner Ecke haben? Ich merke mir deine Wahl, und du kannst den Coach jederzeit wechseln, hier im Programm oder in jedem Hinweis während des Spiels.",
+            "Une dernière chose : qui veux-tu dans ton coin pendant les parties ? Je retiens ton choix, et tu peux changer de coach quand tu veux, ici dans le programme ou depuis n'importe quel conseil en jeu.",
+            "Uma última coisa: quem queres no teu canto durante as partidas? Vou lembrar-me da tua escolha, e podes mudar de treinador quando quiseres, aqui no programa ou em qualquer aviso enquanto jogas.",
+            "Un'ultima cosa: chi vuoi al tuo angolo durante le partite? Mi ricorderò della tua scelta, e puoi cambiare allenatore quando vuoi, qui nel programma o da qualsiasi avviso mentre giochi.",
+            "最後にひとつ：対戦中は誰にそばにいてほしいですか？選んだコーチは覚えておきます。このプログラムでも、プレイ中のどの通知からでも、いつでも変更できます。",
+            "最后一件事：对局时你想让谁在你身边？我会记住你的选择，你随时可以更换教练，在这个程序里或对局中的任何提示里都行。",
+        ],
+        ["as_hecho_amable"] =
+        [
+            "All set! Open MTG Arena and you'll find me on the right edge of the game. We're going to do great.",
+            "¡Todo listo! Abre MTG Arena y me encontrarás en el borde derecho del juego. Nos va a ir muy bien.",
+            "Alles bereit! Öffne MTG Arena und du findest mich am rechten Rand des Spiels. Das wird richtig gut.",
+            "Tout est prêt ! Ouvre MTG Arena et tu me trouveras sur le bord droit du jeu. Ça va très bien se passer.",
+            "Tudo pronto! Abre o MTG Arena e encontras-me na margem direita do jogo. Vai correr muito bem.",
+            "Tutto pronto! Apri MTG Arena e mi troverai sul bordo destro del gioco. Andrà benissimo.",
+            "準備完了です！MTG Arena を開くと、ゲームの右端に私がいます。きっとうまくいきますよ。",
+            "一切就绪！打开 MTG Arena，你会在游戏右边缘找到我。我们会打得很好的。",
+        ],
+        ["as_hecho_directo"] =
+        [
+            "Done. Open MTG Arena: my column is on the right edge of the game. I'll give you the numbers and the play.",
+            "Hecho. Abre MTG Arena: mi columna está en el borde derecho del juego. Te daré las cuentas y la jugada.",
+            "Fertig. Öffne MTG Arena: Meine Spalte ist am rechten Rand des Spiels. Ich liefere dir die Zahlen und den Spielzug.",
+            "C'est fait. Ouvre MTG Arena : ma colonne est sur le bord droit du jeu. Je te donnerai les chiffres et le coup à jouer.",
+            "Feito. Abre o MTG Arena: a minha coluna está na margem direita do jogo. Dou-te as contas e a jogada.",
+            "Fatto. Apri MTG Arena: la mia colonna è sul bordo destro del gioco. Ti darò i numeri e la giocata.",
+            "完了です。MTG Arena を開いてください。私の列はゲームの右端にあります。数字とプレイをお伝えします。",
+            "完成。打开 MTG Arena：我的侧栏在游戏右边缘。我会给你数据和打法。",
+        ],
+        ["as_hecho_sargento"] =
+        [
+            "Ready, soldier! Open MTG Arena! My column is on the right edge of the game. Move, move, move!",
+            "¡Listo, soldado! ¡Abre MTG Arena! Mi columna está en el borde derecho del juego. ¡Vamos, vamos, vamos!",
+            "Bereit, Soldat! MTG Arena öffnen! Meine Spalte ist am rechten Rand des Spiels. Los, los, los!",
+            "Prêt, soldat ! Ouvre MTG Arena ! Ma colonne est sur le bord droit du jeu. Allez, allez, allez !",
+            "Pronto, soldado! Abre o MTG Arena! A minha coluna está na margem direita do jogo. Vamos, vamos, vamos!",
+            "Pronto, soldato! Apri MTG Arena! La mia colonna è sul bordo destro del gioco. Forza, forza, forza!",
+            "準備よし、兵士！MTG Arena を開け！私の列はゲームの右端だ。行け、行け、行け！",
+            "准备好了，士兵！打开 MTG Arena！我的侧栏在游戏右边缘。快，快，快！",
+        ],
+        ["as_arranque"] =
+        [
+            "Start with Windows, quietly, and wait for Arena", "Arrancar con Windows, sin molestar, y esperar a Arena", "Mit Windows starten, unauffällig, und auf Arena warten", "Démarrer avec Windows, discrètement, et attendre Arena",
+            "Arrancar com o Windows, sem incomodar, e esperar pelo Arena", "Avviati con Windows, in silenzio, e aspetta Arena", "Windows と一緒に静かに起動して Arena を待つ", "随 Windows 安静启动并等待 Arena",
+        ],
+        ["as_seguir"] =
+        [
+            "Continue", "Continuar", "Weiter", "Continuer", "Continuar", "Continua", "続ける", "继续",
+        ],
+        ["as_atras"] =
+        [
+            "Back", "Atrás", "Zurück", "Retour", "Voltar", "Indietro", "戻る", "返回",
+        ],
+        ["as_dejar"] =
+        [
+            "Keep it", "Dejarla así", "So lassen", "La garder", "Deixar assim", "Lasciala così", "このままにする", "保持不变",
+        ],
+        ["as_cambiar"] =
+        [
+            "Change it", "Cambiarla", "Ändern", "La changer", "Mudar", "Cambiala", "変更する", "更换",
+        ],
+        ["as_desconectar"] =
+        [
+            "Disconnect", "Desconectar", "Trennen", "Déconnecter", "Desligar", "Scollega", "切断する", "断开",
+        ],
+        ["as_reintentar"] =
+        [
+            "Try again", "Probar otra vez", "Erneut versuchen", "Réessayer", "Tentar outra vez", "Riprova", "もう一度試す", "再试一次",
+        ],
+        ["as_otra_manera"] =
+        [
+            "Connect another way", "Conectar de otra manera", "Anders verbinden", "Connecter autrement", "Ligar de outra maneira", "Collega in un altro modo", "別の方法で接続", "换一种方式连接",
+        ],
+        ["as_terminar"] =
+        [
+            "Finish", "Terminar", "Fertig", "Terminer", "Terminar", "Fine", "完了", "完成",
+        ],
+        ["as_pie"] =
+        [
+            "Free and open source. Nothing of yours is sent to MTG Corner.", "Gratis y de código abierto. No se envía nada tuyo a MTG Corner.", "Kostenlos und Open Source. Nichts von dir wird an MTG Corner gesendet.", "Gratuit et open source. Rien de ce qui est à toi n'est envoyé à MTG Corner.",
+            "Grátis e de código aberto. Nada teu é enviado ao MTG Corner.", "Gratis e open source. Nulla di tuo viene inviato a MTG Corner.", "無料・オープンソース。あなたのデータを MTG Corner に送信することはありません。", "免费开源。不会向 MTG Corner 发送你的任何内容。",
+        ],
+        // ── EL PASO DE INSTALAR: dónde se guarda el programa y, dentro, las listas (2.1.0; ver Autonomo.Instalar) ──
+        ["as_instalar"] =
+        [
+            "One last thing: where should I live? This is the usual folder for programs, and you can type another one. Your collection and deck lists will be saved there too, in Lists.",
+            "Lo último: ¿dónde me instalo? Esta es la carpeta habitual de los programas, y puedes escribir otra. Las listas de tu colección y de tus mazos se guardarán también ahí, en Lists.",
+            "Noch eine Sache: Wo soll ich wohnen? Das ist der übliche Ordner für Programme, du kannst auch einen anderen eintragen. Die Listen deiner Sammlung und deiner Decks werden ebenfalls dort gespeichert, unter Lists.",
+            "Dernière chose : où dois-je m'installer ? Voici le dossier habituel des programmes, tu peux en écrire un autre. Les listes de ta collection et de tes decks y seront aussi enregistrées, dans Lists.",
+            "Uma última coisa: onde me instalo? Esta é a pasta habitual dos programas, e podes escrever outra. As listas da tua coleção e dos teus baralhos também ficam guardadas aí, em Lists.",
+            "Un'ultima cosa: dove mi installo? Questa è la cartella abituale dei programmi, e puoi scriverne un'altra. Anche le liste della tua collezione e dei tuoi mazzi verranno salvate lì, in Lists.",
+            "最後にひとつ。どこにインストールしましょうか？これはプログラム用の通常のフォルダーで、別の場所に書き換えることもできます。コレクションとデッキのリストも、その中の「Lists」に保存されます。",
+            "最后一件事：把我安装在哪里？这是程序通常所在的文件夹，你也可以改成别的。你的收藏和套牌列表也会保存在那里的「Lists」中。",
+        ],
+        ["as_campo_carpeta"] =
+        [
+            "Install folder", "Carpeta de instalación", "Installationsordner", "Dossier d'installation",
+            "Pasta de instalação", "Cartella di installazione", "インストール先フォルダー", "安装文件夹",
+        ],
+        ["as_instalar_mal"] =
+        [
+            "I can't write in that folder. Try another one, or leave the one proposed.",
+            "No puedo escribir en esa carpeta. Prueba con otra, o deja la propuesta.",
+            "In diesen Ordner kann ich nicht schreiben. Versuch einen anderen oder lass den vorgeschlagenen.",
+            "Je ne peux pas écrire dans ce dossier. Essaie un autre, ou garde celui proposé.",
+            "Não consigo escrever nessa pasta. Experimenta outra, ou deixa a proposta.",
+            "Non riesco a scrivere in quella cartella. Prova con un'altra, o lascia quella proposta.",
+            "そのフォルダーには書き込めません。別の場所を試すか、提案されたままにしてください。",
+            "无法写入该文件夹。请换一个，或保留建议的位置。",
+        ],
+        // ── EL CONSTRUCTOR DE MAZOS DE LA WEB, desde el programa autónomo (ver Autonomo.AbrirConstructor) ──
+        ["sup_constructor_preparando"] =
+        [
+            "Packing your deck, your wildcards and your collection for the deck builder…",
+            "Preparando tu mazo, tus comodines y tu colección para el creador de mazos…",
+            "Ich packe dein Deck, deine Wildcards und deine Sammlung für den Deckbauer…",
+            "Je prépare ton deck, tes jokers et ta collection pour le créateur de decks…",
+            "A preparar o teu baralho, os teus wildcards e a tua coleção para o criador de baralhos…",
+            "Preparo il tuo mazzo, i tuoi jolly e la tua collezione per il creatore di mazzi…",
+            "デッキ、ワイルドカード、コレクションをデッキビルダー用にまとめています…",
+            "正在为组牌器整理你的套牌、万用牌和收藏…",
+        ],
+        ["sup_constructor_listo"] =
+        [
+            "Ready and copied: “{0}”, your wildcards and your collection. The deck builder is opening in your browser: press Ctrl+V on the page. Combos one card away: {1}.",
+            "Listo y copiado: «{0}», tus comodines y tu colección. El creador de mazos se está abriendo en tu navegador: pulsa Ctrl+V en la página. Combos a una carta: {1}.",
+            "Fertig und kopiert: „{0}“, deine Wildcards und deine Sammlung. Der Deckbauer öffnet sich im Browser: Drücke dort Strg+V. Kombos, denen eine Karte fehlt: {1}.",
+            "Prêt et copié : « {0} », tes jokers et ta collection. Le créateur de decks s'ouvre dans ton navigateur : appuie sur Ctrl+V sur la page. Combos à une carte près : {1}.",
+            "Pronto e copiado: «{0}», os teus wildcards e a tua coleção. O criador de baralhos está a abrir no navegador: carrega em Ctrl+V na página. Combos a uma carta: {1}.",
+            "Pronto e copiato: «{0}», i tuoi jolly e la tua collezione. Il creatore di mazzi si sta aprendo nel browser: premi Ctrl+V sulla pagina. Combo a una carta: {1}.",
+            "準備完了、コピーしました：「{0}」、ワイルドカード、コレクション。ブラウザーでデッキビルダーが開きます。ページ上で Ctrl+V を押してください。あと1枚で揃うコンボ：{1}。",
+            "已准备并复制：“{0}”、你的万用牌和收藏。组牌器正在浏览器中打开：在页面上按 Ctrl+V。只差一张牌的组合技：{1}。",
+        ],
+        ["sup_constructor_listo_sin"] =
+        [
+            "Ready and copied: “{0}” and your wildcards. Your collection could not be read (open MTG Arena and try again to include it). The deck builder is opening in your browser: press Ctrl+V on the page. Combos one card away: {1}.",
+            "Listo y copiado: «{0}» y tus comodines. Tu colección no se ha podido leer (abre MTG Arena y vuelve a intentarlo para incluirla). El creador de mazos se está abriendo en tu navegador: pulsa Ctrl+V en la página. Combos a una carta: {1}.",
+            "Fertig und kopiert: „{0}“ und deine Wildcards. Deine Sammlung konnte nicht gelesen werden (öffne MTG Arena und versuch es noch einmal). Der Deckbauer öffnet sich im Browser: Drücke dort Strg+V. Kombos, denen eine Karte fehlt: {1}.",
+            "Prêt et copié : « {0} » et tes jokers. Ta collection n'a pas pu être lue (ouvre MTG Arena et réessaie pour l'inclure). Le créateur de decks s'ouvre dans ton navigateur : appuie sur Ctrl+V sur la page. Combos à une carte près : {1}.",
+            "Pronto e copiado: «{0}» e os teus wildcards. Não foi possível ler a tua coleção (abre o MTG Arena e tenta outra vez para a incluir). O criador de baralhos está a abrir no navegador: carrega em Ctrl+V na página. Combos a uma carta: {1}.",
+            "Pronto e copiato: «{0}» e i tuoi jolly. Non è stato possibile leggere la tua collezione (apri MTG Arena e riprova per includerla). Il creatore di mazzi si sta aprendo nel browser: premi Ctrl+V sulla pagina. Combo a una carta: {1}.",
+            "準備完了、コピーしました：「{0}」とワイルドカード。コレクションは読み取れませんでした（MTG Arena を開いてもう一度試すと含められます）。ブラウザーでデッキビルダーが開きます。ページ上で Ctrl+V を押してください。あと1枚で揃うコンボ：{1}。",
+            "已准备并复制：“{0}”和你的万用牌。无法读取你的收藏（打开 MTG Arena 后重试即可包含）。组牌器正在浏览器中打开：在页面上按 Ctrl+V。只差一张牌的组合技：{1}。",
+        ],
+        ["sup_constructor_no"] =
+        [
+            "I don't have that deck's list yet, or I couldn't copy it. Open the deck in MTG Arena and try again.",
+            "Todavía no tengo la lista de ese mazo, o no he podido copiarla. Abre el mazo en MTG Arena y vuelve a intentarlo.",
+            "Ich habe die Liste dieses Decks noch nicht oder konnte sie nicht kopieren. Öffne das Deck in MTG Arena und versuch es noch einmal.",
+            "Je n'ai pas encore la liste de ce deck, ou je n'ai pas pu la copier. Ouvre le deck dans MTG Arena et réessaie.",
+            "Ainda não tenho a lista desse baralho, ou não a consegui copiar. Abre o baralho no MTG Arena e tenta outra vez.",
+            "Non ho ancora la lista di quel mazzo, o non sono riuscito a copiarla. Apri il mazzo in MTG Arena e riprova.",
+            "そのデッキのリストがまだないか、コピーできませんでした。MTG Arena でデッキを開いて、もう一度お試しください。",
+            "我还没有那副套牌的列表，或者无法复制。请在 MTG Arena 中打开该套牌后重试。",
+        ],
+        ["au_consejo_titulo"] =
+        [
+            "Advice · your turn {0}", "Consejo · tu turno {0}", "Tipp · dein Zug {0}", "Conseil · ton tour {0}",
+            "Conselho · o teu turno {0}", "Consiglio · il tuo turno {0}", "アドバイス・あなたの{0}ターン目", "建议・你的第 {0} 回合",
+        ],
+        ["au_consejo_titulo_rival"] =
+        [
+            "Advice · opponent's turn {0}", "Consejo · turno {0} del rival", "Tipp · Zug {0} des Gegners", "Conseil · tour {0} de l'adversaire",
+            "Conselho · turno {0} do adversário", "Consiglio · turno {0} dell'avversario", "アドバイス・相手の{0}ターン目", "建议・对手的第 {0} 回合",
+        ],
+        ["consejo_l_tierra"] =
+        [
+            "LAND", "TIERRA", "LAND", "TERRAIN",
+            "TERRENO", "TERRA", "土地", "地",
+        ],
+        ["consejo_l_juega"] =
+        [
+            "CAST", "JUEGA", "SPIELE", "JOUE",
+            "JOGA", "GIOCA", "唱える", "施放",
+        ],
+        ["consejo_l_ataca"] =
+        [
+            "ATTACK", "ATACA", "ANGRIFF", "ATTAQUE",
+            "ATACA", "ATTACCA", "攻撃", "进攻",
+        ],
+        ["consejo_l_porque"] =
+        [
+            "WHY", "POR QUÉ", "WARUM", "POURQUOI",
+            "PORQUÊ", "PERCHÉ", "理由", "原因",
+        ],
+        ["consejo_l_responde"] =
+        [
+            "RESPOND", "RESPONDE", "REAGIERE", "RÉPONDS",
+            "RESPONDE", "RISPONDI", "対応", "应对",
+        ],
+        ["mul_l_decision"] =
+        [
+            "VERDICT", "DECISIÓN", "URTEIL", "VERDICT",
+            "DECISÃO", "VERDETTO", "判断", "判断",
+        ],
+        ["mul_l_fondo"] =
+        [
+            "BOTTOM", "AL FONDO", "NACH UNTEN", "DESSOUS",
+            "FUNDO", "IN FONDO", "ボトム", "置底",
+        ],
+        ["mul_l_mano"] =
+        [
+            "HAND", "MANO", "HAND", "MAIN",
+            "MÃO", "MANO", "手札", "起手",
+        ],
+        ["mul_l_cuentas"] =
+        [
+            "ODDS", "CUENTAS", "CHANCEN", "PROBAS",
+            "CONTAS", "CONTI", "確率", "概率",
+        ],
+        ["aviso_t_combo_rival"] =
+        [
+            "Opponent's combo on the board", "Combo del rival en mesa", "Combo des Gegners auf dem Feld", "Combo de l'adversaire en jeu",
+            "Combo do adversário em mesa", "Combo dell'avversario in campo", "相手のコンボが盤面に", "对手的组合技已在场",
+        ],
+        ["aviso_t_combo_rival_casi"] =
+        [
+            "Opponent is one card from a combo", "El rival, a una carta de un combo", "Gegner: eine Karte bis zur Combo", "L'adversaire est à une carte d'un combo",
+            "O adversário está a uma carta de um combo", "L'avversario è a una carta da una combo", "相手はコンボまであと1枚", "对手距组合技只差一张牌",
+        ],
+        ["aviso_t_mi_combo"] =
+        [
+            "You have a combo ready", "Tienes un combo listo", "Du hast eine Combo bereit", "Tu as un combo prêt",
+            "Tens um combo pronto", "Hai una combo pronta", "コンボがそろっています", "你的组合技已就绪",
+        ],
+        ["aviso_t_mi_combo_casi"] =
+        [
+            "One card from your combo", "A una carta de tu combo", "Eine Karte bis zu deiner Combo", "À une carte de ton combo",
+            "A uma carta do teu combo", "A una carta dalla tua combo", "コンボまであと1枚", "距你的组合技只差一张牌",
+        ],
+        ["aviso_t_sinergia_rival"] =
+        [
+            "Opponent's synergy: {0}", "Sinergia del rival: {0}", "Synergie des Gegners: {0}", "Synergie de l'adversaire : {0}",
+            "Sinergia do adversário: {0}", "Sinergia dell'avversario: {0}", "相手のシナジー：{0}", "对手的协同：{0}",
+        ],
+        ["aviso_en_tu_mazo"] =
+        [
+            "(it is in your deck)", "(está en tu mazo)", "(ist in deinem Deck)", "(elle est dans ton deck)",
+            "(está no teu baralho)", "(è nel tuo mazzo)", "（デッキにあります）", "（在你的套牌里）",
+        ],
+        ["aviso_l_cartas"] =
+        [
+            "CARDS", "CARTAS", "KARTEN", "CARTES",
+            "CARTAS", "CARTE", "カード", "牌",
+        ],
+        ["aviso_l_falta"] =
+        [
+            "MISSING", "FALTA", "FEHLT", "MANQUE",
+            "FALTA", "MANCA", "不足", "缺少",
+        ],
+        ["aviso_l_hace"] =
+        [
+            "DOES", "HACE", "BEWIRKT", "FAIT",
+            "FAZ", "FA", "効果", "效果",
+        ],
+        ["aviso_l_como"] =
+        [
+            "HOW", "CÓMO", "WIE", "COMMENT",
+            "COMO", "COME", "仕組み", "原理",
+        ],
+        ["au_eleccion_titulo"] =
+        [
+            "Advice · your choice", "Consejo · te toca elegir", "Tipp · deine Wahl", "Conseil · à toi de choisir",
+            "Conselho · a tua escolha", "Consiglio · tocca a te scegliere", "アドバイス・選択", "建议・由你选择",
+        ],
+        ["consejo_l_arena"] =
+        [
+            "ARENA", "ARENA", "ARENA", "ARENA",
+            "ARENA", "ARENA", "ARENA", "ARENA",
+        ],
+        ["consejo_l_elige"] =
+        [
+            "CHOOSE", "ELIGE", "WÄHLE", "CHOISIS",
+            "ESCOLHE", "SCEGLI", "選ぶ", "选择",
+        ],
+        ["casa_hola_amable"] =
+        [
+            "Hello again! I'm up and running: open MTG Arena and I'll be with you in every game. What would you like to do?", "¡Hola de nuevo! Ya estoy en marcha: abre MTG Arena y te acompaño en cada partida. ¿Qué te apetece hacer?", "Hallo wieder! Ich laufe schon: Öffne MTG Arena und ich begleite dich in jeder Partie. Was möchtest du tun?", "Re-bonjour ! Je suis déjà en route : ouvre MTG Arena et je t'accompagne à chaque partie. Que veux-tu faire ?",
+            "Olá de novo! Já estou a funcionar: abre o MTG Arena e acompanho-te em cada partida. O que queres fazer?", "Ciao di nuovo! Sono già in funzione: apri MTG Arena e ti accompagno in ogni partita. Cosa vuoi fare?", "おかえりなさい！もう起動しています。MTG Arena を開けば、毎試合そばにいます。何をしますか？", "欢迎回来！我已经在运行了：打开 MTG Arena，每一局我都陪着你。想做什么？",
+        ],
+        ["casa_hola_directo"] =
+        [
+            "Everything is ready. With Arena open, I advise you every turn. Here you have your decks, your lists and the settings.", "Todo listo. Con Arena abierto te aconsejo en cada turno. Aquí tienes tus mazos, tus listas y los ajustes.", "Alles bereit. Ist Arena offen, berate ich dich in jedem Zug. Hier sind deine Decks, deine Listen und die Einstellungen.", "Tout est prêt. Avec Arena ouvert, je te conseille à chaque tour. Voici tes decks, tes listes et les réglages.",
+            "Tudo pronto. Com o Arena aberto aconselho-te em cada turno. Aqui tens os teus baralhos, as tuas listas e as definições.", "Tutto pronto. Con Arena aperto ti consiglio a ogni turno. Qui trovi i tuoi mazzi, le tue liste e le impostazioni.", "準備完了です。Arena を開いていれば毎ターン助言します。ここにデッキ、リスト、設定があります。", "一切就绪。只要 Arena 开着，我每回合都会给你建议。这里有你的套牌、列表和设置。",
+        ],
+        ["casa_hola_sargento"] =
+        [
+            "On your feet, planeswalker! I'm already on watch: open Arena and let's win. What's next?", "¡En pie, planeswalker! Yo ya estoy de guardia: abre Arena y a ganar. ¿Qué toca ahora?", "Auf die Beine, Planeswalker! Ich halte schon Wache: Öffne Arena und los, gewinnen. Was steht an?", "Debout, planeswalker ! Je monte déjà la garde : ouvre Arena et allons gagner. On fait quoi ?",
+            "De pé, planeswalker! Já estou de guarda: abre o Arena e vamos ganhar. O que fazemos agora?", "In piedi, planeswalker! Sono già di guardia: apri Arena e andiamo a vincere. Cosa si fa adesso?", "立て、プレインズウォーカー！こちらはもう見張りについている。Arena を開いて勝ちに行くぞ。次は何だ？", "站起来，鹏洛客！我已经在站岗了：打开 Arena，去赢吧。接下来干什么？",
+        ],
+        ["casa_entrenador"] =
+        [
+            "Who do you want in your corner during the games? Pick one and I'll remember it.", "¿A quién quieres en tu esquina durante las partidas? Elige y me acordaré.", "Wen willst du während der Partien in deiner Ecke? Wähle, und ich merke es mir.", "Qui veux-tu dans ton coin pendant les parties ? Choisis et je m'en souviendrai.",
+            "Quem queres no teu canto durante as partidas? Escolhe e eu lembro-me.", "Chi vuoi al tuo angolo durante le partite? Scegli e me lo ricorderò.", "対戦中、誰にそばにいてほしいですか？選べば覚えておきます。", "对局时你想让谁站在你这边？选一个，我会记住。",
+        ],
+        ["casa_op_mazos"] =
+        [
+            "My decks", "Mis mazos", "Meine Decks", "Mes decks",
+            "Os meus baralhos", "I miei mazzi", "マイデッキ", "我的套牌",
+        ],
+        ["casa_op_mazos_sub"] =
+        [
+            "{0} saved: combos, copy for Arena and buy in paper", "{0} guardados: combos, copiar para Arena y comprar en papel", "{0} gespeichert: Combos, für Arena kopieren und in Papier kaufen", "{0} enregistrés : combos, copier pour Arena et acheter en papier",
+            "{0} guardados: combos, copiar para o Arena e comprar em papel", "{0} salvati: combo, copia per Arena e compra in carta", "{0} 個保存：コンボ、Arena 用コピー、紙で購入", "已保存 {0} 个：组合技、复制到 Arena、购买实体牌",
+        ],
+        ["casa_op_guardar"] =
+        [
+            "Save and copy from Arena", "Guardar y copiar de Arena", "Aus Arena speichern und kopieren", "Enregistrer et copier depuis Arena",
+            "Guardar e copiar do Arena", "Salva e copia da Arena", "Arena から保存してコピー", "从 Arena 保存并复制",
+        ],
+        ["casa_op_guardar_sub"] =
+        [
+            "Your collection, decks and wildcards, here and on the clipboard", "Tu colección, tus mazos y tus comodines, aquí y en el portapapeles", "Deine Sammlung, Decks und Joker, hier und in der Zwischenablage", "Ta collection, tes decks et tes jokers, ici et dans le presse-papiers",
+            "A tua coleção, os teus baralhos e os teus curingas, aqui e na área de transferência", "La tua collezione, i tuoi mazzi e i tuoi jolly, qui e negli appunti", "コレクション、デッキ、ワイルドカードをここに保存し、クリップボードにも", "你的收藏、套牌和万用牌，保存在这里并复制到剪贴板",
+        ],
+        ["casa_op_entrenador"] =
+        [
+            "Coach: {0}", "Entrenador: {0}", "Trainer: {0}", "Coach : {0}",
+            "Treinador: {0}", "Allenatore: {0}", "コーチ：{0}", "教练：{0}",
+        ],
+        ["casa_op_entrenador_sub"] =
+        [
+            "Change it here, or from any tip while you play", "Cámbialo aquí o desde cualquier aviso mientras juegas", "Hier ändern oder in jedem Hinweis während des Spiels", "Change-le ici ou depuis n'importe quel conseil en jeu",
+            "Muda-o aqui ou em qualquer aviso enquanto jogas", "Cambialo qui o da qualsiasi avviso mentre giochi", "ここで、またはプレイ中のどの通知からでも変更できます", "可在这里更换，或在对局中的任何提示里更换",
+        ],
+        ["casa_op_ia_sub"] =
+        [
+            "Change it or disconnect it", "Cambiarla o desconectarla", "Ändern oder trennen", "La changer ou la déconnecter",
+            "Mudá-la ou desligá-la", "Cambiala o scollegala", "変更または接続解除", "更换或断开",
+        ],
+        ["casa_op_ia_no_sub"] =
+        [
+            "Without it I can't advise you", "Sin ella no puedo aconsejarte", "Ohne sie kann ich dich nicht beraten", "Sans elle, je ne peux pas te conseiller",
+            "Sem ela não te posso aconselhar", "Senza di lei non posso consigliarti", "これがないと助言できません", "没有它我无法给你建议",
+        ],
+        ["casa_op_opciones"] =
+        [
+            "Options", "Opciones", "Optionen", "Options",
+            "Opções", "Opzioni", "オプション", "选项",
+        ],
+        ["casa_op_opciones_sub"] =
+        [
+            "Start with Windows, desktop shortcut, advice and folder", "Arranque con Windows, acceso directo, consejo y carpeta", "Start mit Windows, Desktop-Verknüpfung, Tipps und Ordner", "Démarrage avec Windows, raccourci, conseils et dossier",
+            "Arranque com o Windows, atalho, conselhos e pasta", "Avvio con Windows, collegamento, consigli e cartella", "Windows 起動、ショートカット、アドバイス、フォルダー", "随 Windows 启动、桌面快捷方式、建议和文件夹",
+        ],
+        ["casa_mazos"] =
+        [
+            "These are the decks you have shown me in Arena: the ones you open or play while I'm running. Pick one.", "Estos son los mazos que me has enseñado en Arena: los que abres o juegas conmigo en marcha. Elige uno.", "Das sind die Decks, die du mir in Arena gezeigt hast: die, die du öffnest oder spielst, während ich laufe. Wähle eines.", "Voici les decks que tu m'as montrés dans Arena : ceux que tu ouvres ou joues pendant que je tourne. Choisis-en un.",
+            "Estes são os baralhos que me mostraste no Arena: os que abres ou jogas comigo a funcionar. Escolhe um.", "Questi sono i mazzi che mi hai mostrato in Arena: quelli che apri o giochi mentre sono in funzione. Scegline uno.", "これは Arena で見せてもらったデッキです。私の起動中に開いたり使ったりしたものです。ひとつ選んでください。", "这些是你在 Arena 里给我看过的套牌：我运行时你打开或使用过的。选一个吧。",
+        ],
+        ["casa_n_cartas"] =
+        [
+            "{0} cards", "{0} cartas", "{0} Karten", "{0} cartes",
+            "{0} cartas", "{0} carte", "{0} 枚", "{0} 张",
+        ],
+        ["casa_mazo"] =
+        [
+            "\"{0}\", {1} cards.", "\"{0}\", {1} cartas.", "\"{0}\", {1} Karten.", "\"{0}\", {1} cartes.",
+            "\"{0}\", {1} cartas.", "\"{0}\", {1} carte.", "「{0}」、{1} 枚。", "“{0}”，{1} 张。",
+        ],
+        ["casa_combos_buscando"] =
+        [
+            "I'm looking up its combos…", "Estoy buscando sus combos…", "Ich suche seine Combos…", "Je cherche ses combos…",
+            "Estou a procurar os combos…", "Sto cercando le sue combo…", "コンボを調べています…", "正在查找它的组合技…",
+        ],
+        ["casa_combos_hay"] =
+        [
+            "It has {0} complete combos and is one card away from {1} more.", "Lleva {0} combos completos y está a una carta de otros {1}.", "Es enthält {0} vollständige Combos und ist eine Karte von {1} weiteren entfernt.", "Il contient {0} combos complets et il lui manque une carte pour {1} autres.",
+            "Tem {0} combos completos e está a uma carta de mais {1}.", "Ha {0} combo complete ed è a una carta da altre {1}.", "完成しているコンボが {0} 個、あと 1 枚で揃うコンボが {1} 個あります。", "已有 {0} 个完整组合技，另有 {1} 个只差一张牌。",
+        ],
+        ["casa_combos_solo"] =
+        [
+            "It has {0} complete combos.", "Lleva {0} combos completos.", "Es enthält {0} vollständige Combos.", "Il contient {0} combos complets.",
+            "Tem {0} combos completos.", "Ha {0} combo complete.", "完成しているコンボが {0} 個あります。", "已有 {0} 个完整组合技。",
+        ],
+        ["casa_combos_casi"] =
+        [
+            "It has no complete combo, but it is one card away from {0}.", "No lleva ningún combo completo, pero está a una carta de {0}.", "Es enthält keine vollständige Combo, ist aber eine Karte von {0} entfernt.", "Il ne contient aucun combo complet, mais il lui manque une carte pour {0}.",
+            "Não tem nenhum combo completo, mas está a uma carta de {0}.", "Non ha nessuna combo completa, ma è a una carta da {0}.", "完成しているコンボはありませんが、あと 1 枚で揃うコンボが {0} 個あります。", "没有完整的组合技，但有 {0} 个只差一张牌。",
+        ],
+        ["casa_combos_ninguno"] =
+        [
+            "I can't find any known combo in it.", "No le encuentro ningún combo conocido.", "Ich finde darin keine bekannte Combo.", "Je n'y trouve aucun combo connu.",
+            "Não lhe encontro nenhum combo conhecido.", "Non ci trovo nessuna combo conosciuta.", "既知のコンボは見つかりません。", "没有找到已知的组合技。",
+        ],
+        ["casa_combos_fallo"] =
+        [
+            "I couldn't check its combos right now.", "Ahora no he podido consultar sus combos.", "Ich konnte seine Combos gerade nicht abfragen.", "Je n'ai pas pu consulter ses combos pour l'instant.",
+            "Agora não consegui consultar os combos.", "Adesso non sono riuscito a consultare le sue combo.", "今はコンボを確認できませんでした。", "现在无法查询它的组合技。",
+        ],
+        ["casa_op_copiar_mazo"] =
+        [
+            "Copy it to import it in Arena", "Copiarlo para importarlo en Arena", "Kopieren, um es in Arena zu importieren", "Le copier pour l'importer dans Arena",
+            "Copiá-lo para o importar no Arena", "Copialo per importarlo in Arena", "Arena にインポートできるようコピー", "复制以导入 Arena",
+        ],
+        ["casa_op_copiar_mazo_sub"] =
+        [
+            "To the clipboard: in Arena, Decks, then Import", "Al portapapeles: en Arena, Mazos y luego Importar", "In die Zwischenablage: in Arena Decks, dann Importieren", "Dans le presse-papiers : dans Arena, Decks puis Importer",
+            "Para a área de transferência: no Arena, Baralhos e depois Importar", "Negli appunti: in Arena, Mazzi e poi Importa", "クリップボードへ：Arena で「デッキ」→「インポート」", "复制到剪贴板：在 Arena 中进入“套牌”，再点“导入”",
+        ],
+        ["casa_mazo_copiado"] =
+        [
+            "Copied. In Arena, go to Decks and press Import.", "Copiado. En Arena, ve a Mazos y pulsa Importar.", "Kopiert. Gehe in Arena zu Decks und drücke Importieren.", "Copié. Dans Arena, va dans Decks et appuie sur Importer.",
+            "Copiado. No Arena, vai a Baralhos e carrega em Importar.", "Copiato. In Arena vai su Mazzi e premi Importa.", "コピーしました。Arena で「デッキ」を開き「インポート」を押してください。", "已复制。在 Arena 中进入“套牌”，然后点“导入”。",
+        ],
+        ["casa_op_combos"] =
+        [
+            "See its combos", "Ver sus combos", "Seine Combos ansehen", "Voir ses combos",
+            "Ver os combos", "Vedi le sue combo", "コンボを見る", "查看组合技",
+        ],
+        ["casa_op_combos_sub"] =
+        [
+            "{0} complete · {1} one card away", "{0} completos · {1} a una carta", "{0} vollständig · {1} eine Karte entfernt", "{0} complets · {1} à une carte",
+            "{0} completos · {1} a uma carta", "{0} complete · {1} a una carta", "完成 {0} 個 · あと 1 枚 {1} 個", "完整 {0} 个 · 差一张 {1} 个",
+        ],
+        ["casa_comprar"] =
+        [
+            "Buy it in paper", "Comprarlo en papel", "In Papier kaufen", "L'acheter en papier",
+            "Comprá-lo em papel", "Compralo in carta", "紙のカードで買う", "购买实体牌",
+        ],
+        ["casa_comprar_sub"] =
+        [
+            "{0} cards, without basic lands", "{0} cartas, sin tierras básicas", "{0} Karten, ohne Standardländer", "{0} cartes, sans terrains de base",
+            "{0} cartas, sem terrenos básicos", "{0} carte, senza terre base", "{0} 枚（基本土地を除く）", "{0} 张，不含基本地",
+        ],
+        ["casa_comprar_digitales"] =
+        [
+            "{0} exist only in Arena and are left out", "{0} solo existen en Arena y se quedan fuera", "{0} gibt es nur in Arena und bleiben außen vor", "{0} n'existent que dans Arena et sont exclues",
+            "{0} só existem no Arena e ficam de fora", "{0} esistono solo in Arena e restano fuori", "{0} 枚は Arena 専用のため除外", "{0} 张仅存在于 Arena，已排除",
+        ],
+        ["casa_comprar_abierto"] =
+        [
+            "I've opened {0} in your browser with the whole list.", "He abierto {0} en tu navegador con la lista entera.", "Ich habe {0} mit der ganzen Liste in deinem Browser geöffnet.", "J'ai ouvert {0} dans ton navigateur avec toute la liste.",
+            "Abri {0} no teu navegador com a lista inteira.", "Ho aperto {0} nel tuo browser con tutta la lista.", "{0} をブラウザーで開き、リスト全体を渡しました。", "已在浏览器中打开 {0}，并带上了整份列表。",
+        ],
+        ["casa_op_mejorar"] =
+        [
+            "Improve it on the web", "Mejorarlo en la web", "Im Web verbessern", "L'améliorer sur le site",
+            "Melhorá-lo no site", "Miglioralo sul sito", "ウェブで改良する", "在网站上改进",
+        ],
+        ["casa_op_mejorar_sub"] =
+        [
+            "With your collection, your wildcards and its one-card-away combos", "Con tu colección, tus comodines y sus combos a una carta", "Mit deiner Sammlung, deinen Jokern und seinen Combos mit einer fehlenden Karte", "Avec ta collection, tes jokers et ses combos à une carte",
+            "Com a tua coleção, os teus curingas e os combos a uma carta", "Con la tua collezione, i tuoi jolly e le sue combo a una carta", "コレクション、ワイルドカード、あと 1 枚のコンボを使って", "结合你的收藏、万用牌和只差一张的组合技",
+        ],
+        ["casa_mejorar_listo"] =
+        [
+            "Copied. On the page I just opened, press Ctrl+V.", "Copiado. En la página que acabo de abrir, pulsa Ctrl+V.", "Kopiert. Drücke auf der Seite, die ich gerade geöffnet habe, Strg+V.", "Copié. Sur la page que je viens d'ouvrir, appuie sur Ctrl+V.",
+            "Copiado. Na página que acabei de abrir, carrega em Ctrl+V.", "Copiato. Nella pagina che ho appena aperto, premi Ctrl+V.", "コピーしました。今開いたページで Ctrl+V を押してください。", "已复制。在我刚打开的页面按 Ctrl+V。",
+        ],
+        ["casa_combos"] =
+        [
+            "The combos of \"{0}\", from Commander Spellbook. In amber, the card you are missing. Click one to see how it works.", "Los combos de \"{0}\", según Commander Spellbook. En ámbar, la carta que te falta. Pulsa uno para ver cómo funciona.", "Die Combos von \"{0}\" laut Commander Spellbook. In Bernstein die Karte, die dir fehlt. Klicke eine an, um zu sehen, wie sie funktioniert.", "Les combos de \"{0}\", d'après Commander Spellbook. En ambre, la carte qui te manque. Clique sur un combo pour voir comment il marche.",
+            "Os combos de \"{0}\", segundo o Commander Spellbook. A âmbar, a carta que te falta. Carrega num para ver como funciona.", "Le combo di \"{0}\", secondo Commander Spellbook. In ambra, la carta che ti manca. Premi su una per vedere come funziona.", "「{0}」のコンボ（Commander Spellbook より）。琥珀色は足りないカードです。クリックすると仕組みが見られます。", "“{0}”的组合技，来自 Commander Spellbook。琥珀色是你缺的那张牌。点击可查看原理。",
+        ],
+        ["casa_combo_completo"] =
+        [
+            "COMPLETE", "COMPLETO", "VOLLSTÄNDIG", "COMPLET",
+            "COMPLETO", "COMPLETA", "完成", "完整",
+        ],
+        ["casa_combo_falta"] =
+        [
+            "MISSING: {0}", "FALTA: {0}", "FEHLT: {0}", "MANQUE : {0}",
+            "FALTA: {0}", "MANCA: {0}", "不足：{0}", "缺少：{0}",
+        ],
+        ["casa_guardar"] =
+        [
+            "I read your Arena and keep it here, in the program. I also leave you a text copy on the clipboard, to paste wherever you want. Keep Arena open.", "Leo tu Arena y lo guardo aquí, en el programa. Además te dejo una copia como texto en el portapapeles, para pegarla donde quieras. Ten Arena abierto.", "Ich lese dein Arena aus und bewahre es hier im Programm auf. Außerdem lege ich dir eine Textkopie in die Zwischenablage, zum Einfügen, wo du willst. Lass Arena offen.", "Je lis ton Arena et je le garde ici, dans le programme. Je te laisse aussi une copie en texte dans le presse-papiers, à coller où tu veux. Garde Arena ouvert.",
+            "Leio o teu Arena e guardo-o aqui, no programa. Também te deixo uma cópia em texto na área de transferência, para colares onde quiseres. Mantém o Arena aberto.", "Leggo la tua Arena e la conservo qui, nel programma. Ti lascio anche una copia come testo negli appunti, da incollare dove vuoi. Tieni Arena aperto.", "Arena を読み取り、このプログラムに保存します。テキストのコピーもクリップボードに置くので、好きな場所に貼り付けられます。Arena は開いたままにしてください。", "我读取你的 Arena 并保存在这个程序里。同时把文本副本放到剪贴板，方便你粘贴到任何地方。请保持 Arena 打开。",
+        ],
+        ["casa_guardar_leyendo"] =
+        [
+            "Reading your Arena…", "Leyendo tu Arena…", "Dein Arena wird gelesen…", "Lecture de ton Arena…",
+            "A ler o teu Arena…", "Sto leggendo la tua Arena…", "Arena を読み取っています…", "正在读取你的 Arena…",
+        ],
+        ["casa_op_todo"] =
+        [
+            "Everything", "Todo", "Alles", "Tout",
+            "Tudo", "Tutto", "すべて", "全部",
+        ],
+        ["casa_op_todo_sub"] =
+        [
+            "Collection, decks and wildcards", "Colección, mazos y comodines", "Sammlung, Decks und Joker", "Collection, decks et jokers",
+            "Coleção, baralhos e curingas", "Collezione, mazzi e jolly", "コレクション、デッキ、ワイルドカード", "收藏、套牌和万用牌",
+        ],
+        ["casa_op_coleccion"] =
+        [
+            "My collection", "Mi colección", "Meine Sammlung", "Ma collection",
+            "A minha coleção", "La mia collezione", "マイコレクション", "我的收藏",
+        ],
+        ["casa_op_coleccion_sub"] =
+        [
+            "Every card you own, one per line", "Todas las cartas que tienes, una por línea", "Alle Karten, die du besitzt, eine pro Zeile", "Toutes les cartes que tu possèdes, une par ligne",
+            "Todas as cartas que tens, uma por linha", "Tutte le carte che possiedi, una per riga", "所持カードすべて、1 行に 1 枚", "你拥有的所有牌，每行一张",
+        ],
+        ["casa_op_mis_mazos_sub"] =
+        [
+            "In Arena's import format", "En el formato de importar de Arena", "Im Importformat von Arena", "Au format d'import d'Arena",
+            "No formato de importação do Arena", "Nel formato di importazione di Arena", "Arena のインポート形式で", "采用 Arena 的导入格式",
+        ],
+        ["casa_op_comodines"] =
+        [
+            "My wildcards", "Mis comodines", "Meine Joker", "Mes jokers",
+            "Os meus curingas", "I miei jolly", "マイワイルドカード", "我的万用牌",
+        ],
+        ["casa_op_comodines_sub"] =
+        [
+            "How many you have of each rarity", "Cuántos tienes de cada rareza", "Wie viele du von jeder Seltenheit hast", "Combien tu en as de chaque rareté",
+            "Quantos tens de cada raridade", "Quanti ne hai di ogni rarità", "レアリティごとの所持数", "每种稀有度各有多少",
+        ],
+        ["casa_abrir_carpeta"] =
+        [
+            "Open the folder", "Abrir la carpeta", "Ordner öffnen", "Ouvrir le dossier",
+            "Abrir a pasta", "Apri la cartella", "フォルダーを開く", "打开文件夹",
+        ],
+        ["guardar_l_coleccion"] =
+        [
+            "Collection", "Colección", "Sammlung", "Collection",
+            "Coleção", "Collezione", "コレクション", "收藏",
+        ],
+        ["guardar_coleccion"] =
+        [
+            "{0} different cards, {1} copies", "{0} cartas distintas, {1} copias", "{0} verschiedene Karten, {1} Exemplare", "{0} cartes différentes, {1} exemplaires",
+            "{0} cartas diferentes, {1} cópias", "{0} carte diverse, {1} copie", "{0} 種類、{1} 枚", "{0} 种牌，共 {1} 张",
+        ],
+        ["guardar_coleccion_no"] =
+        [
+            "I couldn't read it: Arena has to be open and past the loading screen", "No he podido leerla: Arena tiene que estar abierto y pasada la pantalla de carga", "Ich konnte sie nicht lesen: Arena muss offen und über den Ladebildschirm hinaus sein", "Je n'ai pas pu la lire : Arena doit être ouvert et avoir passé l'écran de chargement",
+            "Não a consegui ler: o Arena tem de estar aberto e depois do ecrã de carregamento", "Non sono riuscito a leggerla: Arena deve essere aperto e oltre la schermata di caricamento", "読み取れませんでした。Arena を開き、ロード画面を過ぎている必要があります", "无法读取：Arena 必须已打开并过了加载画面",
+        ],
+        ["guardar_l_mazos"] =
+        [
+            "Decks", "Mazos", "Decks", "Decks",
+            "Baralhos", "Mazzi", "デッキ", "套牌",
+        ],
+        ["guardar_mazos"] =
+        [
+            "{0} decks, in Arena's import format", "{0} mazos, en el formato de importar de Arena", "{0} Decks im Importformat von Arena", "{0} decks, au format d'import d'Arena",
+            "{0} baralhos, no formato de importação do Arena", "{0} mazzi, nel formato di importazione di Arena", "{0} 個のデッキ（Arena のインポート形式）", "{0} 个套牌，采用 Arena 的导入格式",
+        ],
+        ["guardar_mazos_no"] =
+        [
+            "I haven't seen any yet: open or play a deck in Arena while I'm running", "Todavía no he visto ninguno: abre o juega un mazo en Arena conmigo en marcha", "Ich habe noch keines gesehen: Öffne oder spiele ein Deck in Arena, während ich laufe", "Je n'en ai encore vu aucun : ouvre ou joue un deck dans Arena pendant que je tourne",
+            "Ainda não vi nenhum: abre ou joga um baralho no Arena comigo a funcionar", "Non ne ho ancora visto nessuno: apri o gioca un mazzo in Arena mentre sono in funzione", "まだ見ていません。私の起動中に Arena でデッキを開くか使ってください", "还没见过：请在我运行时于 Arena 中打开或使用一个套牌",
+        ],
+        ["guardar_l_comodines"] =
+        [
+            "Wildcards", "Comodines", "Joker", "Jokers",
+            "Curingas", "Jolly", "ワイルドカード", "万用牌",
+        ],
+        ["guardar_comodines"] =
+        [
+            "{0} common, {1} uncommon, {2} rare, {3} mythic", "{0} comunes, {1} infrecuentes, {2} raras, {3} míticas", "{0} häufig, {1} nicht so häufig, {2} selten, {3} sagenhaft", "{0} communes, {1} peu communes, {2} rares, {3} mythiques",
+            "{0} comuns, {1} incomuns, {2} raras, {3} míticas", "{0} comuni, {1} non comuni, {2} rare, {3} mitiche", "コモン {0}、アンコモン {1}、レア {2}、神話レア {3}", "普通 {0}、非普通 {1}、稀有 {2}、秘稀 {3}",
+        ],
+        ["guardar_comodines_no"] =
+        [
+            "They are not in Arena's log yet: open Arena and try again", "Todavía no están en el registro de Arena: ábrelo y prueba otra vez", "Sie stehen noch nicht im Arena-Protokoll: Öffne Arena und versuche es erneut", "Ils ne sont pas encore dans le journal d'Arena : ouvre-le et réessaie",
+            "Ainda não estão no registo do Arena: abre-o e tenta outra vez", "Non sono ancora nel registro di Arena: aprilo e riprova", "まだ Arena のログにありません。Arena を開いてもう一度試してください", "Arena 日志里还没有：请打开 Arena 后再试",
+        ],
+        ["guardar_l_guardado"] =
+        [
+            "Saved", "Guardado", "Gespeichert", "Enregistré",
+            "Guardado", "Salvato", "保存", "已保存",
+        ],
+        ["guardar_en_programa"] =
+        [
+            "In the program.", "En el programa.", "Im Programm.", "Dans le programme.",
+            "No programa.", "Nel programma.", "プログラム内に。", "在程序里。",
+        ],
+        ["guardar_portapapeles"] =
+        [
+            "You also have a text copy on the clipboard.", "También tienes una copia como texto en el portapapeles.", "Außerdem hast du eine Textkopie in der Zwischenablage.", "Tu as aussi une copie en texte dans le presse-papiers.",
+            "Também tens uma cópia em texto na área de transferência.", "Hai anche una copia come testo negli appunti.", "テキストのコピーもクリップボードにあります。", "剪贴板里也有一份文本副本。",
+        ],
+        ["casa_opciones"] =
+        [
+            "These are my settings. Whatever you change applies right away, in the game too.", "Estos son mis ajustes. Lo que cambies se aplica al momento, también en el juego.", "Das sind meine Einstellungen. Was du änderst, gilt sofort, auch im Spiel.", "Voici mes réglages. Ce que tu changes s'applique tout de suite, en jeu aussi.",
+            "Estas são as minhas definições. O que mudares aplica-se de imediato, também no jogo.", "Queste sono le mie impostazioni. Quello che cambi vale subito, anche in gioco.", "これが私の設定です。変更はすぐに、ゲーム内にも反映されます。", "这些是我的设置。你的更改会立即生效，在游戏里也一样。",
+        ],
+        ["casa_escritorio"] =
+        [
+            "Shortcut on the desktop", "Acceso directo en el escritorio", "Verknüpfung auf dem Desktop", "Raccourci sur le bureau",
+            "Atalho no ambiente de trabalho", "Collegamento sul desktop", "デスクトップにショートカット", "桌面快捷方式",
+        ],
+        ["casa_carpeta"] =
+        [
+            "Folder: {0}", "Carpeta: {0}", "Ordner: {0}", "Dossier : {0}",
+            "Pasta: {0}", "Cartella: {0}", "フォルダー：{0}", "文件夹：{0}",
+        ],
+        ["as_instalando"] =
+        [
+            "Settling in and getting everything ready…", "Me estoy instalando y dejándolo todo listo…", "Ich richte mich ein und mache alles bereit…", "Je m'installe et je prépare tout…",
+            "Estou a instalar-me e a deixar tudo pronto…", "Mi sto installando e preparo tutto…", "インストールして準備しています…", "正在安装并准备就绪…",
+        ],
+        ["casa_no_pude"] =
+        [
+            "I couldn't do it. Try again in a moment.", "No he podido hacerlo. Prueba otra vez en un momento.", "Das hat nicht geklappt. Versuche es gleich noch einmal.", "Je n'ai pas pu le faire. Réessaie dans un instant.",
+            "Não consegui. Tenta outra vez daqui a pouco.", "Non ci sono riuscito. Riprova tra un momento.", "できませんでした。少ししてからもう一度試してください。", "没能完成。请稍后再试。",
+        ],
+        ["col_copiar"] =
+        [
+            "Copy from Arena", "Copiar de Arena", "Aus Arena kopieren", "Copier depuis Arena",
+            "Copiar do Arena", "Copia da Arena", "Arena からコピー", "从 Arena 复制",
+        ],
+        ["col_copiar_comodines"] =
+        [
+            "Copy my wildcards as text", "Copiar mis comodines como texto", "Meine Joker als Text kopieren", "Copier mes jokers en texte",
+            "Copiar os meus curingas como texto", "Copia i miei jolly come testo", "ワイルドカードをテキストでコピー", "将我的万用牌复制为文本",
+        ],
+        ["ayuda_copiar"] =
+        [
+            "Reads your collection, your decks and your wildcards from Arena, saves them in the program and leaves a text copy on the clipboard. Click the row for everything, or one of its three buttons for just that part. Nothing is sent anywhere.", "Lee de Arena tu colección, tus mazos y tus comodines, los guarda en el programa y deja una copia como texto en el portapapeles. Pulsa la fila para todo, o uno de sus tres botones para solo esa parte. No se envía a ningún sitio.", "Liest deine Sammlung, deine Decks und deine Joker aus Arena, speichert sie im Programm und legt eine Textkopie in die Zwischenablage. Klicke auf die Zeile für alles oder auf einen der drei Knöpfe nur für diesen Teil. Es wird nichts irgendwohin gesendet.", "Lit ta collection, tes decks et tes jokers dans Arena, les enregistre dans le programme et laisse une copie en texte dans le presse-papiers. Clique sur la ligne pour tout, ou sur l'un de ses trois boutons pour cette partie seulement. Rien n'est envoyé nulle part.",
+            "Lê do Arena a tua coleção, os teus baralhos e os teus curingas, guarda-os no programa e deixa uma cópia em texto na área de transferência. Carrega na linha para tudo, ou num dos três botões só para essa parte. Nada é enviado para lado nenhum.", "Legge da Arena la tua collezione, i tuoi mazzi e i tuoi jolly, li salva nel programma e lascia una copia come testo negli appunti. Premi la riga per tutto, o uno dei tre pulsanti solo per quella parte. Non viene inviato nulla da nessuna parte.", "Arena からコレクション、デッキ、ワイルドカードを読み取り、プログラムに保存して、テキストのコピーをクリップボードに置きます。行を押すとすべて、3 つのボタンのどれかを押すとその部分だけ。どこにも送信されません。", "从 Arena 读取你的收藏、套牌和万用牌，保存在程序里，并把文本副本放到剪贴板。点击这一行复制全部，或点三个按钮之一只复制那一部分。不会发送到任何地方。",
+        ],
+        ["casa_op_nuevo"] =
+        [
+            "New deck", "Mazo nuevo", "Neues Deck", "Nouveau deck",
+            "Novo baralho", "Nuovo mazzo", "新しいデッキ", "新套牌",
+        ],
+        ["casa_op_ia"] =
+        [
+            "My AI", "Mi IA", "Meine KI", "Mon IA",
+            "A minha IA", "La mia IA", "マイ AI", "我的 AI",
+        ],
+        ["casa_t_mazos"] =
+        [
+            "{0} saved", "{0} guardados", "{0} gespeichert", "{0} enregistrés",
+            "{0} guardados", "{0} salvati", "{0} 個保存済み", "已保存 {0} 个",
+        ],
+        ["casa_t_nuevo"] =
+        [
+            "Build it with your AI or paste a list", "Créalo con tu IA o pega una lista", "Mit deiner KI bauen oder Liste einfügen", "Crée-le avec ton IA ou colle une liste",
+            "Cria-o com a tua IA ou cola uma lista", "Crealo con la tua IA o incolla una lista", "AI で組むか、リストを貼る", "用你的 AI 组牌，或粘贴列表",
+        ],
+        ["casa_t_entrenador"] =
+        [
+            "Change who coaches you", "Cambia quién te entrena", "Wähle, wer dich trainiert", "Change de coach",
+            "Muda quem te treina", "Cambia chi ti allena", "コーチを変える", "更换教练",
+        ],
+        ["casa_t_opciones"] =
+        [
+            "Your AI, startup and advice", "Tu IA, arranque y consejos", "Deine KI, Autostart und Tipps", "Ton IA, démarrage et conseils",
+            "A tua IA, arranque e conselhos", "La tua IA, avvio e consigli", "AI、起動、アドバイス", "你的 AI、启动和建议",
+        ],
+        ["casa_credito_arte"] =
+        [
+            "Card art © Wizards of the Coast, via Scryfall", "Ilustraciones © Wizards of the Coast, vía Scryfall", "Kartenbilder © Wizards of the Coast, über Scryfall", "Illustrations © Wizards of the Coast, via Scryfall",
+            "Ilustrações © Wizards of the Coast, via Scryfall", "Illustrazioni © Wizards of the Coast, via Scryfall", "カードアート © Wizards of the Coast（Scryfall 経由）", "牌画 © Wizards of the Coast，来自 Scryfall",
+        ],
+        ["casa_mazos2"] =
+        [
+            "Your decks: the ones you make here and the ones you open or play in Arena while I'm running. Pick one to see it card by card.", "Tus mazos: los que creas aquí y los que abres o juegas en Arena conmigo en marcha. Elige uno para verlo carta a carta.", "Deine Decks: die, die du hier erstellst, und die, die du in Arena öffnest oder spielst, während ich laufe. Wähle eins, um es Karte für Karte zu sehen.", "Tes decks : ceux que tu crées ici et ceux que tu ouvres ou joues dans Arena pendant que je tourne. Choisis-en un pour le voir carte par carte.",
+            "Os teus baralhos: os que crias aqui e os que abres ou jogas no Arena comigo a funcionar. Escolhe um para o veres carta a carta.", "I tuoi mazzi: quelli che crei qui e quelli che apri o giochi in Arena mentre sono in funzione. Scegline uno per vederlo carta per carta.", "あなたのデッキ：ここで作ったものと、私の起動中に Arena で開いたり使ったりしたもの。1 つ選ぶとカードごとに見られます。", "你的套牌：在这里创建的，以及我运行时你在 Arena 中打开或使用过的。选一个，逐张查看。",
+        ],
+        ["mazo_tuyo"] =
+        [
+            "yours", "tuyo", "eigenes", "à toi",
+            "teu", "tuo", "自作", "自建",
+        ],
+        ["mazo_resumen"] =
+        [
+            "“{0}”, {1} cards. Click a card to see what it combines with. Tick its box to copy or buy just those.", "\"{0}\", {1} cartas. Pulsa una carta para ver con cuáles combina. Marca su casilla para copiar o comprar solo esas.", "„{0}“, {1} Karten. Klicke auf eine Karte, um zu sehen, womit sie zusammenspielt. Hake ihr Kästchen an, um nur diese zu kopieren oder zu kaufen.", "« {0} », {1} cartes. Clique sur une carte pour voir avec lesquelles elle se combine. Coche sa case pour ne copier ou n'acheter que celles-là.",
+            "«{0}», {1} cartas. Clica numa carta para veres com quais combina. Marca a caixa para copiar ou comprar só essas.", "«{0}», {1} carte. Clicca su una carta per vedere con quali si combina. Spunta la casella per copiare o comprare solo quelle.", "「{0}」、{1} 枚。カードをクリックすると相性の良いカードが分かります。チェックを入れると、そのカードだけコピーや購入ができます。", "“{0}”，共 {1} 张。点击一张牌，查看它能与哪些牌配合。勾选后可只复制或购买这些牌。",
+        ],
+        ["mazo_foco_combo"] =
+        [
+            "Combo with {0}: {1}.", "Combo con {0}: {1}.", "Combo mit {0}: {1}.", "Combo avec {0} : {1}.",
+            "Combo com {0}: {1}.", "Combo con {0}: {1}.", "{0} とコンボ：{1}。", "与 {0} 组成组合技：{1}。",
+        ],
+        ["mazo_foco_mas"] =
+        [
+            "(+{0} more)", "(y {0} más)", "(+{0} weitere)", "(+{0} autres)",
+            "(e mais {0})", "(e altre {0})", "（他 {0} 件）", "（另有 {0} 个）",
+        ],
+        ["mazo_foco_casi"] =
+        [
+            "One card away from a combo: with {0} you get {1}.", "A una carta de un combo: con {0} consigues {1}.", "Eine Karte fehlt zur Combo: Mit {0} erreichst du {1}.", "À une carte d'un combo : avec {0}, tu obtiens {1}.",
+            "A uma carta de um combo: com {0} consegues {1}.", "A una carta da una combo: con {0} ottieni {1}.", "コンボまであと 1 枚：{0} を加えると {1}。", "距离组合技只差一张：加入 {0} 即可 {1}。",
+        ],
+        ["mazo_foco_falta"] =
+        [
+            "Not in your deck yet. With {0} it makes a combo: {1}.", "Aún no está en tu mazo. Con {0} hace combo: {1}.", "Noch nicht in deinem Deck. Mit {0} ergibt sie eine Combo: {1}.", "Pas encore dans ton deck. Avec {0}, elle fait un combo : {1}.",
+            "Ainda não está no teu baralho. Com {0} faz combo: {1}.", "Non è ancora nel tuo mazzo. Con {0} fa combo: {1}.", "まだデッキにありません。{0} とコンボになります：{1}。", "还不在你的套牌里。与 {0} 组成组合技：{1}。",
+        ],
+        ["mazo_foco_sinergia"] =
+        [
+            "Synergy ({0}) with {1}.", "Sinergia ({0}) con {1}.", "Synergie ({0}) mit {1}.", "Synergie ({0}) avec {1}.",
+            "Sinergia ({0}) com {1}.", "Sinergia ({0}) con {1}.", "シナジー（{0}）：{1}。", "协同（{0}）：{1}。",
+        ],
+        ["mazo_foco_nada"] =
+        [
+            "I see no combos or synergies with the rest of the deck.", "No le veo combos ni sinergias con el resto del mazo.", "Ich sehe keine Combos oder Synergien mit dem Rest des Decks.", "Je ne vois ni combo ni synergie avec le reste du deck.",
+            "Não lhe vejo combos nem sinergias com o resto do baralho.", "Non vedo combo né sinergie con il resto del mazzo.", "デッキの他のカードとのコンボやシナジーは見当たりません。", "没发现它与套牌其他牌的组合技或协同。",
+        ],
+        ["mazo_copiadas"] =
+        [
+            "{0} cards copied. Paste them wherever you like.", "{0} cartas copiadas. Pégalas donde quieras.", "{0} Karten kopiert. Füge sie ein, wo du willst.", "{0} cartes copiées. Colle-les où tu veux.",
+            "{0} cartas copiadas. Cola-as onde quiseres.", "{0} carte copiate. Incollale dove vuoi.", "{0} 種をコピーしました。好きな場所に貼り付けてください。", "已复制 {0} 种牌。可粘贴到任意位置。",
+        ],
+        ["mazo_borrar_seguro"] =
+        [
+            "Delete “{0}”? Press Delete again to confirm.", "¿Borrar \"{0}\"? Pulsa Borrar otra vez para confirmarlo.", "„{0}“ löschen? Drücke zur Bestätigung erneut auf Löschen.", "Supprimer « {0} » ? Appuie encore sur Supprimer pour confirmer.",
+            "Apagar «{0}»? Carrega outra vez em Apagar para confirmar.", "Eliminare «{0}»? Premi di nuovo Elimina per confermare.", "「{0}」を削除しますか？もう一度「削除」を押すと確定します。", "删除“{0}”？再点一次“删除”确认。",
+        ],
+        ["grupo_comandante"] =
+        [
+            "Commander", "Comandante", "Kommandeur", "Commandant",
+            "Comandante", "Comandante", "統率者", "指挥官",
+        ],
+        ["grupo_criaturas"] =
+        [
+            "Creatures", "Criaturas", "Kreaturen", "Créatures",
+            "Criaturas", "Creature", "クリーチャー", "生物",
+        ],
+        ["grupo_planeswalkers"] =
+        [
+            "Planeswalkers", "Planeswalkers", "Planeswalker", "Planeswalkers",
+            "Planeswalkers", "Planeswalker", "プレインズウォーカー", "鹏洛客",
+        ],
+        ["grupo_batallas"] =
+        [
+            "Battles", "Batallas", "Schlachten", "Batailles",
+            "Batalhas", "Battaglie", "バトル", "战役",
+        ],
+        ["grupo_instantaneos"] =
+        [
+            "Instants", "Instantáneos", "Spontanzauber", "Éphémères",
+            "Mágicas instantâneas", "Istantanei", "インスタント", "瞬间",
+        ],
+        ["grupo_conjuros"] =
+        [
+            "Sorceries", "Conjuros", "Hexereien", "Rituels",
+            "Feitiços", "Stregonerie", "ソーサリー", "法术",
+        ],
+        ["grupo_artefactos"] =
+        [
+            "Artifacts", "Artefactos", "Artefakte", "Artefacts",
+            "Artefatos", "Artefatti", "アーティファクト", "神器",
+        ],
+        ["grupo_encantamientos"] =
+        [
+            "Enchantments", "Encantamientos", "Verzauberungen", "Enchantements",
+            "Encantamentos", "Incantesimi", "エンチャント", "结界",
+        ],
+        ["grupo_tierras"] =
+        [
+            "Lands", "Tierras", "Länder", "Terrains",
+            "Terrenos", "Terre", "土地", "地",
+        ],
+        ["grupo_otras"] =
+        [
+            "Other", "Otras", "Sonstige", "Autres",
+            "Outras", "Altre", "その他", "其他",
+        ],
+        ["grupo_faltan"] =
+        [
+            "One card from a combo", "Te falta para un combo", "Fehlt für eine Combo", "Il te manque pour un combo",
+            "Falta-te para um combo", "Ti manca per una combo", "コンボに足りないカード", "组合技所缺的牌",
+        ],
+        ["mazo_formato"] =
+        [
+            "Format", "Formato", "Format", "Format",
+            "Formato", "Formato", "フォーマット", "赛制",
+        ],
+        ["mazo_chip_buscando"] =
+        [
+            "Looking for combos", "Buscando combos", "Suche Combos", "Recherche de combos",
+            "A procurar combos", "Cerco combo", "コンボを検索中", "正在查找组合技",
+        ],
+        ["mazo_leyenda_combo"] =
+        [
+            "combo", "combo", "Combo", "combo",
+            "combo", "combo", "コンボ", "组合技",
+        ],
+        ["mazo_leyenda_casi"] =
+        [
+            "one card away", "a una carta", "eine Karte fehlt", "à une carte",
+            "a uma carta", "a una carta", "あと 1 枚", "差一张",
+        ],
+        ["mazo_leyenda_sinergia"] =
+        [
+            "synergy", "sinergia", "Synergie", "synergie",
+            "sinergia", "sinergia", "シナジー", "协同",
+        ],
+        ["mazo_papel"] =
+        [
+            "paper", "papel", "Papier", "papier",
+            "papel", "cartaceo", "紙のみ", "仅实体",
+        ],
+        ["mazo_comprar"] =
+        [
+            "Buy it in paper", "Comprarlo en papel", "In Papier kaufen", "L'acheter en papier",
+            "Comprá-lo em papel", "Compralo in cartaceo", "紙のカードを購入", "购买实体牌",
+        ],
+        ["mazo_comprar_elegidas"] =
+        [
+            "Buy the {0} selected", "Comprar las {0} elegidas", "Die {0} gewählten kaufen", "Acheter les {0} choisies",
+            "Comprar as {0} escolhidas", "Compra le {0} scelte", "選択した {0} 種を購入", "购买所选的 {0} 种",
+        ],
+        ["mazo_nada_que_comprar"] =
+        [
+            "Nothing to buy: only basic lands and Arena-only cards", "Nada que comprar: solo tierras básicas y cartas de Arena", "Nichts zu kaufen: nur Standardländer und reine Arena-Karten", "Rien à acheter : seulement des terrains de base et des cartes propres à Arena",
+            "Nada para comprar: só terrenos básicos e cartas do Arena", "Niente da comprare: solo terre base e carte di Arena", "購入するものはありません（基本土地と Arena 専用カードのみ）", "没有可购买的：只有基本地和 Arena 专属牌",
+        ],
+        ["mazo_ver_carta"] =
+        [
+            "View card", "Ver la carta", "Karte ansehen", "Voir la carte",
+            "Ver a carta", "Vedi la carta", "カードを見る", "查看此牌",
+        ],
+        ["mazo_ver_combo"] =
+        [
+            "View the combo", "Ver el combo", "Combo ansehen", "Voir le combo",
+            "Ver o combo", "Vedi la combo", "コンボを見る", "查看组合技",
+        ],
+        ["mazo_borrar"] =
+        [
+            "Delete", "Borrar", "Löschen", "Supprimer",
+            "Apagar", "Elimina", "削除", "删除",
+        ],
+        ["mazo_quitar_seleccion"] =
+        [
+            "Clear selection", "Quitar selección", "Auswahl aufheben", "Tout décocher",
+            "Limpar seleção", "Deseleziona", "選択を解除", "取消选择",
+        ],
+        ["mazo_copiar"] =
+        [
+            "Copy for Arena", "Copiar para Arena", "Für Arena kopieren", "Copier pour Arena",
+            "Copiar para o Arena", "Copia per Arena", "Arena 用にコピー", "复制到 Arena",
+        ],
+        ["mazo_copiar_elegidas"] =
+        [
+            "Copy the {0} selected", "Copiar las {0} elegidas", "Die {0} gewählten kopieren", "Copier les {0} choisies",
+            "Copiar as {0} escolhidas", "Copia le {0} scelte", "選択した {0} 種をコピー", "复制所选的 {0} 种",
+        ],
+        ["mazo_mejorar"] =
+        [
+            "Improve it", "Mejorarlo", "Verbessern", "L'améliorer",
+            "Melhorá-lo", "Miglioralo", "改良する", "改进",
+        ],
+        ["nuevo_dice"] =
+        [
+            "Paste a deck list here (the one Arena exports, or one card per line like \"4 Llanowar Elves\"). Or just write an idea, like \"cheap black-green sacrifice for Standard\", and I'll build it with your AI.", "Pega aquí una lista (la que exporta Arena, o una carta por línea como \"4 Llanowar Elves\"). O escribe una idea, como \"sacrificio verde y negro barato para Standard\", y lo monto con tu IA.", "Füge hier eine Deckliste ein (die aus Arena exportierte oder eine Karte pro Zeile wie \"4 Llanowar Elves\"). Oder schreib einfach eine Idee, etwa \"günstiges schwarz-grünes Opfer-Deck für Standard\", und ich baue es mit deiner KI.", "Colle ici une liste (celle qu'exporte Arena, ou une carte par ligne comme \"4 Llanowar Elves\"). Ou écris simplement une idée, par exemple \"sacrifice noir-vert pas cher pour le Standard\", et je le construis avec ton IA.",
+            "Cola aqui uma lista (a que o Arena exporta, ou uma carta por linha como \"4 Llanowar Elves\"). Ou escreve uma ideia, como \"sacrifício verde e preto barato para Standard\", e eu monto-o com a tua IA.", "Incolla qui una lista (quella esportata da Arena, o una carta per riga come \"4 Llanowar Elves\"). Oppure scrivi un'idea, come \"sacrificio nero-verde economico per Standard\", e lo costruisco con la tua IA.", "ここにデッキリストを貼り付けてください（Arena のエクスポート形式、または「4 Llanowar Elves」のように 1 行に 1 枚）。「スタンダード用の安い黒緑サクリファイス」のようにアイデアだけ書いても、あなたの AI で組み上げます。", "把套牌列表粘贴到这里（Arena 导出的格式，或每行一张，如“4 Llanowar Elves”）。也可以只写一个想法，比如“标准赛制的便宜黑绿牺牲套牌”，我会用你的 AI 把它组出来。",
+        ],
+        ["nuevo_nombre"] =
+        [
+            "Name", "Nombre", "Name", "Nom",
+            "Nome", "Nome", "名前", "名称",
+        ],
+        ["nuevo_pegar"] =
+        [
+            "Paste", "Pegar", "Einfügen", "Coller",
+            "Colar", "Incolla", "貼り付け", "粘贴",
+        ],
+        ["nuevo_vacio"] =
+        [
+            "Write or paste something first.", "Escribe o pega algo primero.", "Schreib oder füge zuerst etwas ein.", "Écris ou colle d'abord quelque chose.",
+            "Escreve ou cola algo primeiro.", "Prima scrivi o incolla qualcosa.", "まず何か入力するか貼り付けてください。", "请先输入或粘贴内容。",
+        ],
+        ["nuevo_guardado"] =
+        [
+            "Saved as “{0}”, {1} cards.", "Guardado como \"{0}\", {1} cartas.", "Gespeichert als „{0}“, {1} Karten.", "Enregistré sous « {0} », {1} cartes.",
+            "Guardado como «{0}», {1} cartas.", "Salvato come «{0}», {1} carte.", "「{0}」として保存しました（{1} 枚）。", "已保存为“{0}”，共 {1} 张。",
+        ],
+        ["nuevo_sin_nombre"] =
+        [
+            "New deck", "Mazo nuevo", "Neues Deck", "Nouveau deck",
+            "Novo baralho", "Nuovo mazzo", "新しいデッキ", "新套牌",
+        ],
+        ["nuevo_leyendo"] =
+        [
+            "Reading the list…", "Leyendo la lista…", "Lese die Liste…", "Lecture de la liste…",
+            "A ler a lista…", "Leggo la lista…", "リストを読み込み中…", "正在读取列表…",
+        ],
+        ["nuevo_desconocidas"] =
+        [
+            "I didn't recognise: {0}.", "No he reconocido: {0}.", "Nicht erkannt: {0}.", "Je n'ai pas reconnu : {0}.",
+            "Não reconheci: {0}.", "Non ho riconosciuto: {0}.", "認識できなかったカード：{0}。", "未能识别：{0}。",
+        ],
+        ["nuevo_nada"] =
+        [
+            "I found no cards there. One card per line, like \"4 Llanowar Elves\".", "No he encontrado ninguna carta ahí. Una carta por línea, como \"4 Llanowar Elves\".", "Ich habe dort keine Karten gefunden. Eine Karte pro Zeile, etwa \"4 Llanowar Elves\".", "Je n'ai trouvé aucune carte. Une carte par ligne, comme \"4 Llanowar Elves\".",
+            "Não encontrei nenhuma carta aí. Uma carta por linha, como \"4 Llanowar Elves\".", "Non ho trovato nessuna carta. Una carta per riga, come \"4 Llanowar Elves\".", "カードが見つかりませんでした。「4 Llanowar Elves」のように 1 行に 1 枚で書いてください。", "没有找到任何牌。请每行一张，如“4 Llanowar Elves”。",
+        ],
+        ["creador_sin_ia"] =
+        [
+            "To build or improve decks I need your AI. Connect it first.", "Para crear o mejorar mazos necesito tu IA. Conéctala primero.", "Um Decks zu bauen oder zu verbessern, brauche ich deine KI. Verbinde sie zuerst.", "Pour créer ou améliorer des decks, j'ai besoin de ton IA. Connecte-la d'abord.",
+            "Para criar ou melhorar baralhos preciso da tua IA. Liga-a primeiro.", "Per creare o migliorare mazzi mi serve la tua IA. Collegala prima.", "デッキの作成や改良にはあなたの AI が必要です。まず接続してください。", "创建或改进套牌需要你的 AI。请先连接。",
+        ],
+        ["creador_dice"] =
+        [
+            "I'll ask your AI for swaps for “{0}”: first the combos you are one card away from, then the synergies and the curve. Your deck is not touched: the result is saved as a new one.", "Le pido a tu IA cambios para \"{0}\": primero los combos que tienes a una carta, luego las sinergias y la curva. Tu mazo no se toca: el resultado se guarda como uno nuevo.", "Ich bitte deine KI um Tausche für „{0}“: zuerst die Combos, denen eine Karte fehlt, dann Synergien und Kurve. Dein Deck bleibt unberührt: Das Ergebnis wird als neues gespeichert.", "Je demande à ton IA des échanges pour « {0} » : d'abord les combos auxquels il manque une carte, puis les synergies et la courbe. Ton deck n'est pas modifié : le résultat est enregistré comme un nouveau.",
+            "Peço à tua IA trocas para «{0}»: primeiro os combos a que falta uma carta, depois as sinergias e a curva. O teu baralho não é alterado: o resultado é guardado como um novo.", "Chiedo alla tua IA degli scambi per «{0}»: prima le combo a cui manca una carta, poi le sinergie e la curva. Il tuo mazzo non viene toccato: il risultato viene salvato come nuovo.", "「{0}」の入れ替え案をあなたの AI に聞きます。まずあと 1 枚で揃うコンボ、次にシナジーとマナカーブ。元のデッキは変更せず、結果は新しいデッキとして保存します。", "我会让你的 AI 为“{0}”提出替换方案：先是只差一张的组合技，然后是协同和法术力曲线。原套牌不会改动，结果另存为新套牌。",
+        ],
+        ["creador_dice_completar"] =
+        [
+            "“{0}” is short of cards. I'll ask your AI to complete it with cards that combine with what it already has.", "A \"{0}\" le faltan cartas. Le pido a tu IA que lo complete con cartas que combinen con las que ya lleva.", "„{0}“ fehlen Karten. Ich bitte deine KI, es mit Karten zu vervollständigen, die zu den vorhandenen passen.", "Il manque des cartes à « {0} ». Je demande à ton IA de le compléter avec des cartes qui se combinent avec celles qu'il contient déjà.",
+            "A «{0}» faltam cartas. Peço à tua IA que o complete com cartas que combinem com as que já tem.", "A «{0}» mancano carte. Chiedo alla tua IA di completarlo con carte che si combinino con quelle che ha già.", "「{0}」はカードが足りません。今あるカードと相性の良いカードで、あなたの AI に完成させてもらいます。", "“{0}”的牌数不够。我会让你的 AI 用能与现有牌配合的牌把它补全。",
+        ],
+        ["creador_dice_idea"] =
+        [
+            "Tell me the idea and the format, and your AI builds the whole deck with cards that exist in Arena. I check every card before saving it.", "Dime la idea y el formato, y tu IA monta el mazo entero con cartas que existen en Arena. Compruebo cada carta antes de guardarlo.", "Nenn mir die Idee und das Format, und deine KI baut das ganze Deck mit Karten, die es in Arena gibt. Ich prüfe jede Karte vor dem Speichern.", "Donne-moi l'idée et le format, et ton IA construit le deck entier avec des cartes qui existent dans Arena. Je vérifie chaque carte avant de l'enregistrer.",
+            "Diz-me a ideia e o formato, e a tua IA monta o baralho inteiro com cartas que existem no Arena. Verifico cada carta antes de o guardar.", "Dimmi l'idea e il formato, e la tua IA costruisce l'intero mazzo con carte che esistono in Arena. Controllo ogni carta prima di salvarlo.", "アイデアとフォーマットを教えてください。あなたの AI が Arena に存在するカードでデッキ全体を組みます。保存前に全カードを確認します。", "告诉我想法和赛制，你的 AI 会用 Arena 中存在的牌组出整副套牌。保存前我会逐张检查。",
+        ],
+        ["creador_formato"] =
+        [
+            "Format: {0}", "Formato: {0}", "Format: {0}", "Format : {0}",
+            "Formato: {0}", "Formato: {0}", "フォーマット：{0}", "赛制：{0}",
+        ],
+        ["creador_comodines"] =
+        [
+            "It may spend my wildcards ({2} rare, {3} mythic, {1} uncommon, {0} common)", "Puede gastar mis comodines ({2} raros, {3} míticos, {1} infrecuentes, {0} comunes)", "Darf meine Joker ausgeben ({2} selten, {3} sagenhaft, {1} ungewöhnlich, {0} häufig)", "Peut dépenser mes jokers ({2} rares, {3} mythiques, {1} peu communs, {0} communs)",
+            "Pode gastar os meus curingas ({2} raros, {3} míticos, {1} incomuns, {0} comuns)", "Può spendere i miei jolly ({2} rari, {3} mitici, {1} non comuni, {0} comuni)", "ワイルドカードを使ってよい（レア {2}、神話レア {3}、アンコモン {1}、コモン {0}）", "可以使用我的万用牌（稀有 {2}、秘稀 {3}、非普通 {1}、普通 {0}）",
+        ],
+        ["creador_comodines_no"] =
+        [
+            "It may propose cards I don't own (open Arena so I can see your wildcards)", "Puede proponer cartas que no tengo (abre Arena para que vea tus comodines)", "Darf Karten vorschlagen, die ich nicht besitze (öffne Arena, damit ich deine Joker sehe)", "Peut proposer des cartes que je n'ai pas (ouvre Arena pour que je voie tes jokers)",
+            "Pode propor cartas que não tenho (abre o Arena para eu ver os teus curingas)", "Può proporre carte che non ho (apri Arena così vedo i tuoi jolly)", "持っていないカードを提案してよい（ワイルドカードを確認するには Arena を開いてください）", "可以推荐我没有的牌（打开 Arena 以便我查看你的万用牌）",
+        ],
+        ["creador_idea"] =
+        [
+            "Anything else? (optional: a style, a card you want in, what you don't want to spend)", "¿Algo más? (opcional: un estilo, una carta que quieres dentro, lo que no quieres gastar)", "Noch etwas? (optional: ein Stil, eine Karte, die rein soll, was du nicht ausgeben willst)", "Autre chose ? (facultatif : un style, une carte à inclure, ce que tu ne veux pas dépenser)",
+            "Mais alguma coisa? (opcional: um estilo, uma carta que queres dentro, o que não queres gastar)", "Altro? (facoltativo: uno stile, una carta che vuoi dentro, cosa non vuoi spendere)", "他に希望は？（任意：スタイル、入れたいカード、使いたくないもの）", "还有别的要求吗？（可选：风格、想加入的牌、不想花费的资源）",
+        ],
+        ["creador_conectar"] =
+        [
+            "Connect my AI", "Conectar mi IA", "Meine KI verbinden", "Connecter mon IA",
+            "Ligar a minha IA", "Collega la mia IA", "AI を接続", "连接我的 AI",
+        ],
+        ["creador_pedir"] =
+        [
+            "Ask my AI", "Pedírselo a mi IA", "Meine KI fragen", "Demander à mon IA",
+            "Pedir à minha IA", "Chiedi alla mia IA", "AI に依頼", "让我的 AI 来做",
+        ],
+        ["creador_cancelar"] =
+        [
+            "Cancel", "Cancelar", "Abbrechen", "Annuler",
+            "Cancelar", "Annulla", "キャンセル", "取消",
+        ],
+        ["creador_leyendo"] =
+        [
+            "Reading your deck and your collection…", "Leyendo tu mazo y tu colección…", "Lese dein Deck und deine Sammlung…", "Lecture de ton deck et de ta collection…",
+            "A ler o teu baralho e a tua coleção…", "Leggo il tuo mazzo e la tua collezione…", "デッキとコレクションを読み込み中…", "正在读取你的套牌和收藏…",
+        ],
+        ["creador_preguntando"] =
+        [
+            "Asking your AI. It can take a minute or two: it has all your cards to read.", "Preguntando a tu IA. Puede tardar un minuto o dos: tiene que leer todas tus cartas.", "Ich frage deine KI. Das kann ein, zwei Minuten dauern: Sie muss alle deine Karten lesen.", "Je demande à ton IA. Cela peut prendre une minute ou deux : elle doit lire toutes tes cartes.",
+            "A perguntar à tua IA. Pode demorar um ou dois minutos: tem de ler todas as tuas cartas.", "Chiedo alla tua IA. Può volerci un minuto o due: deve leggere tutte le tue carte.", "あなたの AI に問い合わせ中。全カードを読むため 1～2 分かかることがあります。", "正在询问你的 AI。可能需要一两分钟：它要读完你所有的牌。",
+        ],
+        ["creador_pensando"] =
+        [
+            "Your AI is thinking…", "Tu IA está pensando…", "Deine KI denkt nach…", "Ton IA réfléchit…",
+            "A tua IA está a pensar…", "La tua IA sta pensando…", "AI が考えています…", "你的 AI 正在思考…",
+        ],
+        ["creador_comprobando"] =
+        [
+            "Checking every card: that it exists in Arena, is legal and fits your colours…", "Comprobando cada carta: que existe en Arena, que es legal y que entra en tus colores…", "Prüfe jede Karte: ob es sie in Arena gibt, ob sie legal ist und zu deinen Farben passt…", "Vérification de chaque carte : qu'elle existe dans Arena, qu'elle est légale et dans tes couleurs…",
+            "A verificar cada carta: se existe no Arena, se é legal e se cabe nas tuas cores…", "Controllo ogni carta: che esista in Arena, che sia legale e nei tuoi colori…", "各カードを確認中：Arena に存在するか、使用可能か、色が合うか…", "正在逐张检查：是否存在于 Arena、是否合法、是否符合你的颜色…",
+        ],
+        ["creador_no_arena"] =
+        [
+            "not in Arena", "no está en Arena", "nicht in Arena", "pas dans Arena",
+            "não está no Arena", "non è in Arena", "Arena にない", "Arena 中没有",
+        ],
+        ["creador_no_color"] =
+        [
+            "outside your colours", "fuera de tus colores", "außerhalb deiner Farben", "hors de tes couleurs",
+            "fora das tuas cores", "fuori dai tuoi colori", "色が合わない", "颜色不符",
+        ],
+        ["creador_no_formato"] =
+        [
+            "not legal in {0}", "no es legal en {0}", "in {0} nicht legal", "pas légale en {0}",
+            "não é legal em {0}", "non legale in {0}", "{0} で使用不可", "在 {0} 中不合法",
+        ],
+        ["creador_no_tienes"] =
+        [
+            "you don't own it", "no la tienes", "besitzt du nicht", "tu ne l'as pas",
+            "não a tens", "non ce l'hai", "未所持", "你没有",
+        ],
+        ["creador_sin_comodin"] =
+        [
+            "no wildcard left for it", "sin comodín para ella", "kein Joker mehr dafür", "plus de joker pour elle",
+            "sem curinga para ela", "nessun jolly rimasto", "ワイルドカード不足", "万用牌不足",
+        ],
+        ["creador_nada"] =
+        [
+            "Your AI gave me nothing I can use. Try again, or with another model.", "Tu IA no me ha dado nada que pueda usar. Prueba otra vez, o con otro modelo.", "Deine KI hat mir nichts Brauchbares gegeben. Versuch es noch einmal oder mit einem anderen Modell.", "Ton IA ne m'a rien donné d'utilisable. Réessaie, ou avec un autre modèle.",
+            "A tua IA não me deu nada que eu possa usar. Tenta outra vez, ou com outro modelo.", "La tua IA non mi ha dato nulla di utilizzabile. Riprova, o con un altro modello.", "AI から使える回答が得られませんでした。もう一度、または別のモデルで試してください。", "你的 AI 没有给出可用的结果。请重试，或换一个模型。",
+        ],
+        ["creador_descartadas"] =
+        [
+            "Left out: {0}.", "He dejado fuera: {0}.", "Weggelassen: {0}.", "Écartées : {0}.",
+            "Deixei de fora: {0}.", "Escluse: {0}.", "除外：{0}。", "已排除：{0}。",
+        ],
+        ["creador_sin_coleccion"] =
+        [
+            "I couldn't read your collection, so it may include cards you don't own: save it first with \"Save and copy from Arena\".", "No he podido leer tu colección, así que puede llevar cartas que no tienes: guárdala antes con \"Guardar y copiar de Arena\".", "Ich konnte deine Sammlung nicht lesen, es können also Karten dabei sein, die du nicht besitzt: Speichere sie zuerst mit \"Aus Arena speichern und kopieren\".", "Je n'ai pas pu lire ta collection, il peut donc y avoir des cartes que tu n'as pas : enregistre-la d'abord avec \"Enregistrer et copier depuis Arena\".",
+            "Não consegui ler a tua coleção, por isso pode ter cartas que não tens: guarda-a primeiro com \"Guardar e copiar do Arena\".", "Non ho potuto leggere la tua collezione, quindi può contenere carte che non hai: salvala prima con \"Salva e copia da Arena\".", "コレクションを読み込めなかったため、持っていないカードが含まれる場合があります。先に「Arena から保存してコピー」で保存してください。", "没能读取你的收藏，所以可能包含你没有的牌：请先用“从 Arena 保存并复制”保存收藏。",
+        ],
+        ["creador_ninguno"] =
+        [
+            "Tick at least one swap.", "Marca al menos un cambio.", "Wähle mindestens einen Tausch.", "Coche au moins un échange.",
+            "Marca pelo menos uma troca.", "Seleziona almeno uno scambio.", "少なくとも 1 つ選んでください。", "请至少勾选一项。",
+        ],
+        ["creador_guardado"] =
+        [
+            "Saved as “{0}”. Copy it for Arena and import it there.", "Guardado como \"{0}\". Cópialo para Arena e impórtalo allí.", "Gespeichert als „{0}“. Kopiere es für Arena und importiere es dort.", "Enregistré sous « {0} ». Copie-le pour Arena et importe-le là-bas.",
+            "Guardado como «{0}». Copia-o para o Arena e importa-o lá.", "Salvato come «{0}». Copialo per Arena e importalo lì.", "「{0}」として保存しました。Arena 用にコピーしてインポートしてください。", "已保存为“{0}”。复制到 Arena 并在那里导入。",
+        ],
+        ["creador_marca"] =
+        [
+            "improved", "mejorado", "verbessert", "amélioré",
+            "melhorado", "migliorato", "改良版", "改进版",
+        ],
+        ["creador_gasto"] =
+        [
+            "Wildcards needed: {0}.", "Comodines que pide: {0}.", "Benötigte Joker: {0}.", "Jokers nécessaires : {0}.",
+            "Curingas necessários: {0}.", "Jolly necessari: {0}.", "必要なワイルドカード：{0}。", "所需万用牌：{0}。",
+        ],
+        ["creador_comodin"] =
+        [
+            "{0} wildcard", "comodín {0}", "Joker: {0}", "joker {0}",
+            "curinga {0}", "jolly {0}", "{0}ワイルドカード", "{0}万用牌",
+        ],
+        ["creador_guardar"] =
+        [
+            "Save with {0} swaps", "Guardar con {0} cambios", "Mit {0} Tauschen speichern", "Enregistrer avec {0} échanges",
+            "Guardar com {0} trocas", "Salva con {0} scambi", "{0} 件の入れ替えで保存", "保存（含 {0} 项替换）",
+        ],
+        ["rar_2"] =
+        [
+            "common", "común", "häufig", "commun",
+            "comum", "comune", "コモン", "普通",
+        ],
+        ["rar_3"] =
+        [
+            "uncommon", "infrecuente", "ungewöhnlich", "peu commun",
+            "incomum", "non comune", "アンコモン", "非普通",
+        ],
+        ["rar_4"] =
+        [
+            "rare", "raro", "selten", "rare",
+            "raro", "raro", "レア", "稀有",
+        ],
+        ["rar_5"] =
+        [
+            "mythic", "mítico", "sagenhaft", "mythique",
+            "mítico", "mitico", "神話レア", "秘稀",
+        ],
+        ["guardar_fecha"] =
+        [
+            "saved {0}", "guardado el {0}", "gespeichert am {0}", "enregistré le {0}",
+            "guardado em {0}", "salvato il {0}", "{0} に保存", "保存于 {0}",
+        ],
+        ["guardar_aun_no"] =
+        [
+            "not saved yet", "aún sin guardar", "noch nicht gespeichert", "pas encore enregistré",
+            "ainda por guardar", "non ancora salvato", "未保存", "尚未保存",
+        ],
+        ["ayuda_mejorar_programa"] =
+        [
+            "Opens the program on this deck: its cards by type, combos and synergies, and how to improve it.", "Abre el programa en este mazo: sus cartas por tipo, combos y sinergias, y cómo mejorarlo.", "Öffnet das Programm mit diesem Deck: Karten nach Typ, Kombos und Synergien, und wie du es verbesserst.", "Ouvre le programme sur ce deck : ses cartes par type, combos et synergies, et comment l'améliorer.",
+            "Abre o programa neste baralho: as cartas por tipo, combos e sinergias, e como melhorá-lo.", "Apre il programma su questo mazzo: le carte per tipo, combo e sinergie, e come migliorarlo.", "このデッキをプログラムで開きます：タイプ別のカード、コンボとシナジー、改善方法。", "在程序中打开这副套牌：按类别查看卡牌、组合技与协同，以及如何改进。",
+        ],
+        ["aviso_t_combo_roto"] =
+        [
+            "Combo broken up", "Combo deshecho", "Kombo zerschlagen", "Combo défait",
+            "Combo desfeito", "Combo spezzata", "コンボ崩壊", "组合技已瓦解",
+        ],
+        ["rival_mazo_titulo"] =
+        [
+            "Did you like the opponent's deck?", "¿Te ha gustado el mazo del rival?", "Hat dir das Deck des Gegners gefallen?", "Le deck de l'adversaire t'a plu ?",
+            "Gostaste do baralho do adversário?", "Ti è piaciuto il mazzo dell'avversario?", "相手のデッキ、気に入った？", "喜欢对手的套牌吗？",
+        ],
+        ["rival_mazo_texto"] =
+        [
+            "It showed {0} cards. Save them as a deck: the program completes it as the known deck it most resembles, and you can copy it for Arena.", "Ha enseñado {0} cartas. Guárdalas como mazo: el programa lo completa como el mazo conocido al que más se parece y lo puedes copiar para Arena.", "Er hat {0} Karten gezeigt. Speichere sie als Deck: Das Programm ergänzt es zum bekannten Deck, dem es am meisten ähnelt, und du kannst es für Arena kopieren.", "Il a montré {0} cartes. Garde-les comme deck : le programme le complète comme le deck connu auquel il ressemble le plus, et tu peux le copier pour Arena.",
+            "Mostrou {0} cartas. Guarda-as como baralho: o programa completa-o como o baralho conhecido a que mais se parece e podes copiá-lo para o Arena.", "Ha mostrato {0} carte. Salvale come mazzo: il programma lo completa come il mazzo noto a cui somiglia di più e puoi copiarlo per Arena.", "相手は{0}枚のカードを見せました。デッキとして保存すると、最も近い既知のデッキとしてプログラムが補完し、Arena用にコピーできます。", "对手展示了 {0} 张牌。把它们存为套牌：程序会按最相近的已知套牌补全，并可复制到 Arena。",
+        ],
+        ["rival_mazo_enlace"] =
+        [
+            "Save it and open it", "Guardarlo y abrirlo", "Speichern und öffnen", "Le garder et l'ouvrir",
+            "Guardar e abrir", "Salvalo e aprilo", "保存して開く", "保存并打开",
+        ],
+        ["rival_mazo_nombre"] =
+        [
+            "Opponent: {0}", "Rival: {0}", "Gegner: {0}", "Adversaire : {0}",
+            "Adversário: {0}", "Avversario: {0}", "相手：{0}", "对手：{0}",
+        ],
+        ["rival_mazo_idea"] =
+        [
+            "These are the cards an opponent showed in a game. Complete it as the known deck it most resembles.", "Son las cartas que enseñó un rival en una partida. Complétalo como el mazo conocido al que más se parece.", "Das sind die Karten, die ein Gegner in einer Partie gezeigt hat. Ergänze es zum bekannten Deck, dem es am meisten ähnelt.", "Ce sont les cartes qu'un adversaire a montrées en partie. Complète-le comme le deck connu auquel il ressemble le plus.",
+            "São as cartas que um adversário mostrou numa partida. Completa-o como o baralho conhecido a que mais se parece.", "Sono le carte che un avversario ha mostrato in partita. Completalo come il mazzo noto a cui somiglia di più.", "対戦相手が対戦中に見せたカードです。最も近い既知のデッキとして補完してください。", "这些是对手在对局中展示的牌。请按最相近的已知套牌补全。",
+        ],
+        ["mazo_comprar_carta"] =
+        [
+            "Buy this card", "Comprar esta carta", "Diese Karte kaufen", "Acheter cette carte",
+            "Comprar esta carta", "Compra questa carta", "このカードを購入", "购买此牌",
+        ],
+        ["carta_comprar_abierta"] =
+        [
+            "I've opened {0} in your browser with {1}.", "He abierto {0} en tu navegador con {1}.", "Ich habe {0} mit {1} in deinem Browser geöffnet.", "J'ai ouvert {0} dans ton navigateur avec {1}.",
+            "Abri {0} no teu navegador com {1}.", "Ho aperto {0} nel tuo browser con {1}.", "{0} をブラウザーで開き、{1} を表示しました。", "已在浏览器中打开 {0}，并找到了 {1}。",
+        ],
+        ["mazo_elegidas_chip"] =
+        [
+            "{0} selected", "{0} elegidas", "{0} gewählt", "{0} choisies",
+            "{0} escolhidas", "{0} scelte", "{0} 種を選択中", "已选 {0} 种",
+        ],
+        ["nuevo_elige_dice"] =
+        [
+            "How do you want to start? Your AI can build the whole deck from an idea or start from one of your decks. And if you already have the list, paste it.", "¿Cómo quieres empezar? Tu IA puede montar el mazo entero desde una idea o partir de uno de tus mazos. Y si ya tienes la lista, pégala.", "Wie möchtest du anfangen? Deine KI kann das ganze Deck aus einer Idee bauen oder von einem deiner Decks ausgehen. Und wenn du die Liste schon hast, füge sie ein.", "Comment veux-tu commencer ? Ton IA peut monter tout le deck à partir d'une idée ou partir d'un de tes decks. Et si tu as déjà la liste, colle-la.",
+            "Como queres começar? A tua IA pode montar o baralho inteiro a partir de uma ideia ou partir de um dos teus baralhos. E se já tens a lista, cola-a.", "Come vuoi iniziare? La tua IA può costruire l'intero mazzo da un'idea o partire da uno dei tuoi mazzi. E se hai già la lista, incollala.", "どう始めますか？AI がアイデアからデッキ全体を組むことも、あなたのデッキを土台にすることもできます。リストがあるなら貼り付けてください。", "想怎么开始？你的 AI 可以根据一个想法组出整副套牌，也可以从你的某副套牌出发。如果已经有列表，直接粘贴即可。",
+        ],
+        ["nuevo_op_cero"] =
+        [
+            "From scratch", "Desde cero", "Von Grund auf", "De zéro",
+            "Do zero", "Da zero", "ゼロから作る", "从零开始",
+        ],
+        ["nuevo_op_cero_sub"] =
+        [
+            "Tell your AI the idea and it builds the whole deck", "Cuéntale la idea a tu IA y ella monta el mazo entero", "Sag deiner KI die Idee, und sie baut das ganze Deck", "Donne l'idée à ton IA et elle monte tout le deck",
+            "Conta a ideia à tua IA e ela monta o baralho inteiro", "Racconta l'idea alla tua IA e lei costruisce l'intero mazzo", "アイデアを伝えると、AI がデッキ全体を組みます", "把想法告诉你的 AI，它会组出整副套牌",
+        ],
+        ["nuevo_op_mazo"] =
+        [
+            "From one of my decks", "A partir de un mazo mío", "Von einem meiner Decks aus", "À partir d'un de mes decks",
+            "A partir de um baralho meu", "Da uno dei miei mazzi", "自分のデッキを土台に", "从我的套牌出发",
+        ],
+        ["nuevo_op_mazo_sub"] =
+        [
+            "Pick a deck and your AI proposes how to improve it", "Elige un mazo y tu IA propone cómo mejorarlo", "Wähle ein Deck, und deine KI schlägt Verbesserungen vor", "Choisis un deck et ton IA propose comment l'améliorer",
+            "Escolhe um baralho e a tua IA propõe como melhorá-lo", "Scegli un mazzo e la tua IA propone come migliorarlo", "デッキを選ぶと、AI が改善案を出します", "选一副套牌，你的 AI 会提出改进方案",
+        ],
+        ["nuevo_op_pegar"] =
+        [
+            "Paste a list", "Pegar una lista", "Liste einfügen", "Coller une liste",
+            "Colar uma lista", "Incolla una lista", "リストを貼り付ける", "粘贴列表",
+        ],
+        ["nuevo_op_pegar_sub"] =
+        [
+            "The one Arena exports, or one card per line", "La que exporta Arena, o una carta por línea", "Die von Arena exportierte oder eine Karte pro Zeile", "Celle qu'exporte Arena, ou une carte par ligne",
+            "A que o Arena exporta, ou uma carta por linha", "Quella esportata da Arena, o una carta per riga", "Arena の書き出し形式、または 1 行に 1 枚", "Arena 导出的列表，或每行一张牌",
+        ],
+        ["mazos_elige_dice"] =
+        [
+            "Pick the deck your AI will start from. Yours is not touched: the result is saved as a new one.", "Elige el mazo del que partirá tu IA. El tuyo no se toca: el resultado se guarda como uno nuevo.", "Wähle das Deck, von dem deine KI ausgeht. Deins bleibt unberührt: Das Ergebnis wird als neues gespeichert.", "Choisis le deck dont partira ton IA. Le tien n'est pas modifié : le résultat est enregistré comme un nouveau.",
+            "Escolhe o baralho de que a tua IA vai partir. O teu não é alterado: o resultado é guardado como um novo.", "Scegli il mazzo da cui partirà la tua IA. Il tuo non viene toccato: il risultato viene salvato come nuovo.", "AI の土台にするデッキを選んでください。元のデッキは変わらず、結果は新しいデッキとして保存されます。", "选择你的 AI 要作为起点的套牌。原套牌不会改动：结果会另存为新套牌。",
+        ],
+        ["creador_piensa_titulo"] =
+        [
+            "What your AI is thinking", "Lo que va pensando tu IA", "Was deine KI gerade denkt", "Ce que pense ton IA",
+            "O que a tua IA vai pensando", "Cosa sta pensando la tua IA", "AI が考えていること", "你的 AI 正在想什么",
+        ],
+        ["creador_idea_cero"] =
+        [
+            "Your idea: colours, style, cards you want in", "Tu idea: colores, estilo, cartas que quieres dentro", "Deine Idee: Farben, Stil, Karten, die rein sollen", "Ton idée : couleurs, style, cartes à inclure",
+            "A tua ideia: cores, estilo, cartas que queres lá dentro", "La tua idea: colori, stile, carte che vuoi dentro", "アイデア：色、スタイル、入れたいカード", "你的想法：颜色、风格、想放进去的牌",
+        ],
+        ["creador_ejemplos"] =
+        [
+            "For example: \"cheap black-green sacrifice\", \"dragons with lots of ramp\" or \"blue control with counterspells\".", "Por ejemplo: \"sacrificio negro y verde barato\", \"dragones con mucha rampa\" o \"control azul con contrahechizos\".", "Zum Beispiel: „günstiges schwarz-grünes Opfer-Deck“, „Drachen mit viel Ramp“ oder „blaue Kontrolle mit Gegenzaubern“.", "Par exemple : « sacrifice noir-vert pas cher », « dragons avec beaucoup de rampe » ou « contrôle bleu avec des contresorts ».",
+            "Por exemplo: \"sacrifício preto e verde barato\", \"dragões com muita rampa\" ou \"controlo azul com contrafeitiços\".", "Per esempio: \"sacrificio nero-verde economico\", \"draghi con tanta rampa\" o \"controllo blu con contromagie\".", "例：「安い黒緑サクリファイス」「マナ加速たっぷりのドラゴン」「打ち消し満載の青コントロール」。", "例如：“便宜的黑绿牺牲”“大量加速的龙族”或“带反击咒语的蓝色控制”。",
+        ],
+        ["casa_op_historial"] =
+        [
+            "Match history", "Historial", "Verlauf", "Historique",
+            "Histórico", "Cronologia", "対戦履歴", "对战记录",
+        ],
+        ["casa_t_historial"] =
+        [
+            "Wins and losses with each deck", "Victorias y derrotas con cada mazo", "Siege und Niederlagen mit jedem Deck", "Victoires et défaites avec chaque deck",
+            "Vitórias e derrotas com cada baralho", "Vittorie e sconfitte con ogni mazzo", "デッキごとの勝敗", "每套牌的胜负",
+        ],
+        ["casa_op_recomendados"] =
+        [
+            "Recommended decks", "Mazos recomendados", "Empfohlene Decks", "Decks recommandés",
+            "Baralhos recomendados", "Mazzi consigliati", "おすすめデッキ", "推荐套牌",
+        ],
+        ["casa_t_recomendados"] =
+        [
+            "The ones that win most, by game type", "Los que más ganan, por tipo de juego", "Die erfolgreichsten, nach Spielart", "Ceux qui gagnent le plus, par type de jeu",
+            "Os que mais ganham, por tipo de jogo", "Quelli che vincono di più, per tipo di gioco", "ゲームの種類ごとの勝てるデッキ", "按游戏类型，胜率最高的套牌",
+        ],
+        ["casa_cambiar_entrenador"] =
+        [
+            "Change coach", "Cambiar de entrenador", "Trainer wechseln", "Changer d'entraîneur",
+            "Mudar de treinador", "Cambia allenatore", "コーチを変更", "更换教练",
+        ],
+        ["hist_t_partidas"] =
+        [
+            "Matches", "Partidas", "Partien", "Parties",
+            "Partidas", "Partite", "対戦", "对局",
+        ],
+        ["hist_t_hoy"] =
+        [
+            "Today", "Hoy", "Heute", "Aujourd'hui",
+            "Hoje", "Oggi", "今日", "今天",
+        ],
+        ["hist_t_racha"] =
+        [
+            "Streak", "Racha", "Serie", "Série",
+            "Sequência", "Serie", "連続", "连续",
+        ],
+        ["hist_t_rango"] =
+        [
+            "Rank", "Rango", "Rang", "Rang",
+            "Rank", "Grado", "ランク", "段位",
+        ],
+        ["hist_n_partidas"] =
+        [
+            "{0} matches", "{0} partidas", "{0} Partien", "{0} parties",
+            "{0} partidas", "{0} partite", "{0}戦", "{0} 局",
+        ],
+        ["hist_racha_gana"] =
+        [
+            "Winning streak", "Racha ganadora", "Siegesserie", "Série de victoires",
+            "Sequência de vitórias", "Serie di vittorie", "連勝中", "连胜",
+        ],
+        ["hist_racha_pierde"] =
+        [
+            "Losing streak", "Racha perdedora", "Niederlagenserie", "Série de défaites",
+            "Sequência de derrotas", "Serie di sconfitte", "連敗中", "连败",
+        ],
+        ["hist_sin_rango"] =
+        [
+            "No rank yet", "Aún sin rango", "Noch kein Rang", "Pas encore de rang",
+            "Ainda sem rank", "Ancora nessun grado", "ランクなし", "暂无段位",
+        ],
+        ["hist_por_mazo"] =
+        [
+            "By deck", "Por mazo", "Nach Deck", "Par deck",
+            "Por baralho", "Per mazzo", "デッキ別", "按套牌",
+        ],
+        ["hist_ultimas"] =
+        [
+            "Latest matches", "Últimas partidas", "Letzte Partien", "Dernières parties",
+            "Últimas partidas", "Ultime partite", "最近の対戦", "最近对局",
+        ],
+        ["hist_todos"] =
+        [
+            "All decks", "Todos los mazos", "Alle Decks", "Tous les decks",
+            "Todos os baralhos", "Tutti i mazzi", "すべてのデッキ", "所有套牌",
+        ],
+        ["hist_sin_mazo"] =
+        [
+            "Unnamed deck", "Mazo sin nombre", "Deck ohne Namen", "Deck sans nom",
+            "Baralho sem nome", "Mazzo senza nome", "名前のないデッキ", "未命名套牌",
+        ],
+        ["hist_victoria"] =
+        [
+            "Win", "Victoria", "Sieg", "Victoire",
+            "Vitória", "Vittoria", "勝ち", "胜",
+        ],
+        ["hist_derrota"] =
+        [
+            "Loss", "Derrota", "Niederlage", "Défaite",
+            "Derrota", "Sconfitta", "負け", "负",
+        ],
+        ["hist_clasificatoria"] =
+        [
+            "Ranked", "Clasificatoria", "Rangliste", "Classée",
+            "Ranqueada", "Classificata", "ランク戦", "排位",
+        ],
+        ["hist_vacio"] =
+        [
+            "No matches yet. Play one with Arena open and it will show up here.", "Aún no hay partidas. Juega una con Arena abierto y aparecerá aquí.", "Noch keine Partien. Spiele eine mit geöffnetem Arena, dann erscheint sie hier.", "Pas encore de parties. Joues-en une avec Arena ouvert et elle apparaîtra ici.",
+            "Ainda não há partidas. Joga uma com o Arena aberto e aparecerá aqui.", "Ancora nessuna partita. Giocane una con Arena aperto e apparirà qui.", "まだ対戦がありません。Arenaを開いて1戦すると、ここに表示されます。", "还没有对局。打开 Arena 打一局，就会显示在这里。",
+        ],
+        ["hist_abrir_mazo"] =
+        [
+            "Open the deck", "Abrir el mazo", "Deck öffnen", "Ouvrir le deck",
+            "Abrir o baralho", "Apri il mazzo", "デッキを開く", "打开套牌",
+        ],
+        ["hist_dice"] =
+        [
+            "This is what you have played: wins and losses with each deck. Click a deck to see only its matches.", "Esto es lo que llevas jugado: victorias y derrotas con cada mazo. Pulsa un mazo para ver sólo sus partidas.", "Das hast du bisher gespielt: Siege und Niederlagen mit jedem Deck. Klicke auf ein Deck, um nur seine Partien zu sehen.", "Voici ce que tu as joué : victoires et défaites avec chaque deck. Clique sur un deck pour ne voir que ses parties.",
+            "Isto é o que já jogaste: vitórias e derrotas com cada baralho. Clica num baralho para ver só as suas partidas.", "Ecco quello che hai giocato: vittorie e sconfitte con ogni mazzo. Clicca su un mazzo per vedere solo le sue partite.", "これまでの対戦です。デッキごとの勝敗が分かります。デッキをクリックすると、そのデッキの対戦だけを表示します。", "这是你打过的对局：每套牌的胜负。点击一套牌，只看它的对局。",
+        ],
+        ["hist_dice_vacio"] =
+        [
+            "I have not seen any match yet. Play one with Arena open and I will keep count from then on. It stays on this computer.", "Todavía no he visto ninguna partida. Juega una con Arena abierto y desde ahí llevo la cuenta. Se queda en este ordenador.", "Ich habe noch keine Partie gesehen. Spiele eine mit geöffnetem Arena, ab dann zähle ich mit. Alles bleibt auf diesem Computer.", "Je n'ai encore vu aucune partie. Joues-en une avec Arena ouvert et je tiendrai le compte à partir de là. Tout reste sur cet ordinateur.",
+            "Ainda não vi nenhuma partida. Joga uma com o Arena aberto e a partir daí faço a contagem. Fica neste computador.", "Non ho ancora visto nessuna partita. Giocane una con Arena aperto e da lì tengo il conto. Resta su questo computer.", "まだ対戦を見ていません。Arenaを開いて1戦すれば、そこから記録します。データはこのパソコンに残ります。", "我还没看到任何对局。打开 Arena 打一局，我就从那时开始记录。数据只保存在这台电脑上。",
+        ],
+        ["hist_dice_mazo"] =
+        [
+            "{0}: {1} wins and {2} losses.", "{0}: {1} victorias y {2} derrotas.", "{0}: {1} Siege und {2} Niederlagen.", "{0} : {1} victoires et {2} défaites.",
+            "{0}: {1} vitórias e {2} derrotas.", "{0}: {1} vittorie e {2} sconfitte.", "{0}：{1}勝{2}敗。", "{0}：{1} 胜 {2} 负。",
+        ],
+        ["reco_dice"] =
+        [
+            "Pick the game type. These are decks that work there and, if you want one made for you, your AI builds it with your cards.", "Elige el tipo de juego. Te enseño mazos que funcionan ahí y, si quieres uno a tu medida, tu IA lo monta con tus cartas.", "Wähle die Spielart. Ich zeige dir Decks, die dort funktionieren, und wenn du eines nach Maß willst, baut es deine KI mit deinen Karten.", "Choisis le type de jeu. Je te montre des decks qui y fonctionnent et, si tu en veux un sur mesure, ton IA le construit avec tes cartes.",
+            "Escolhe o tipo de jogo. Mostro-te baralhos que funcionam aí e, se quiseres um à tua medida, a tua IA monta-o com as tuas cartas.", "Scegli il tipo di gioco. Ti mostro mazzi che funzionano lì e, se ne vuoi uno su misura, la tua IA lo costruisce con le tue carte.", "ゲームの種類を選んでください。そこで勝てるデッキを紹介します。自分向けのデッキが欲しければ、あなたのAIが手持ちのカードで組みます。", "选择游戏类型。我给你看在那里好用的套牌；想要量身定做的，你的 AI 会用你的牌来组。",
+        ],
+        ["reco_ganan"] =
+        [
+            "The ones that win most", "Los que más ganan", "Die erfolgreichsten", "Ceux qui gagnent le plus",
+            "Os que mais ganham", "Quelli che vincono di più", "勝率の高いデッキ", "胜率最高",
+        ],
+        ["reco_tuyos"] =
+        [
+            "Your best ones", "Los que mejor te van a ti", "Deine besten", "Tes meilleurs",
+            "Os teus melhores", "I tuoi migliori", "あなたの好成績デッキ", "你打得最好的",
+        ],
+        ["reco_moxfield"] =
+        [
+            "Popular on Moxfield", "Populares en Moxfield", "Beliebt auf Moxfield", "Populaires sur Moxfield",
+            "Populares no Moxfield", "Popolari su Moxfield", "Moxfieldで人気", "Moxfield 热门",
+        ],
+        ["reco_moxfield_nota"] =
+        [
+            "They open on moxfield.com", "Se abren en moxfield.com", "Sie öffnen sich auf moxfield.com", "Ils s'ouvrent sur moxfield.com",
+            "Abrem em moxfield.com", "Si aprono su moxfield.com", "moxfield.com で開きます", "在 moxfield.com 打开",
+        ],
+        ["reco_cuota"] =
+        [
+            "{0} % of the field", "{0} % de los mazos", "{0} % des Feldes", "{0} % du métagame",
+            "{0} % do meta", "{0} % del meta", "使用率 {0} %", "占比 {0} %",
+        ],
+        ["reco_estilos"] =
+        [
+            "Made for you, with your AI", "A tu medida, con tu IA", "Nach Maß, mit deiner KI", "Sur mesure, avec ton IA",
+            "À tua medida, com a tua IA", "Su misura, con la tua IA", "あなたのAIでオーダーメイド", "用你的 AI 量身定做",
+        ],
+        ["estilo_agresivo"] =
+        [
+            "Aggro", "Agresivo", "Aggro", "Agressif",
+            "Agressivo", "Aggro", "アグロ", "快攻",
+        ],
+        ["estilo_agresivo_sub"] =
+        [
+            "Cheap creatures and fast damage", "Criaturas baratas y daño rápido", "Günstige Kreaturen und schneller Schaden", "Créatures bon marché et dégâts rapides",
+            "Criaturas baratas e dano rápido", "Creature economiche e danni veloci", "軽いクリーチャーで素早く攻める", "便宜生物，快速打伤害",
+        ],
+        ["estilo_medio"] =
+        [
+            "Midrange", "Medio juego", "Midrange", "Midrange",
+            "Midrange", "Midrange", "ミッドレンジ", "中速",
+        ],
+        ["estilo_medio_sub"] =
+        [
+            "Solid threats and answers for everything", "Amenazas sólidas y respuestas para todo", "Solide Bedrohungen und Antworten auf alles", "Des menaces solides et des réponses à tout",
+            "Ameaças sólidas e respostas para tudo", "Minacce solide e risposte a tutto", "強力な脅威と万能な対応", "扎实的威胁，样样能解",
+        ],
+        ["estilo_control"] =
+        [
+            "Control", "Control", "Kontrolle", "Contrôle",
+            "Controlo", "Controllo", "コントロール", "控制",
+        ],
+        ["estilo_control_sub"] =
+        [
+            "Counter, remove and win late", "Contrarrestar, eliminar y ganar al final", "Neutralisieren, entfernen und spät gewinnen", "Contrecarrer, éliminer et gagner sur la fin",
+            "Anular, remover e ganhar no fim", "Neutralizzare, rimuovere e vincere alla fine", "打ち消しと除去で後半に勝つ", "反击、去除，后期取胜",
+        ],
+        ["estilo_combo"] =
+        [
+            "Combo", "Combo", "Combo", "Combo",
+            "Combo", "Combo", "コンボ", "组合技",
+        ],
+        ["estilo_combo_sub"] =
+        [
+            "Pieces that win together", "Piezas que juntas ganan la partida", "Teile, die zusammen gewinnen", "Des pièces qui gagnent ensemble",
+            "Peças que juntas ganham o jogo", "Pezzi che insieme vincono la partita", "そろえば勝てるカードの組み合わせ", "凑齐就能赢的组合",
+        ],
+        ["estilo_rampa"] =
+        [
+            "Ramp", "Rampa", "Ramp", "Rampe",
+            "Ramp", "Ramp", "ランプ", "跳费",
+        ],
+        ["estilo_rampa_sub"] =
+        [
+            "Extra mana and huge creatures", "Maná de más y criaturas enormes", "Zusätzliches Mana und riesige Kreaturen", "Du mana en plus et d'énormes créatures",
+            "Mana extra e criaturas enormes", "Mana extra e creature enormi", "マナを伸ばして巨大クリーチャー", "多产法术力，出大生物",
+        ],
+        ["estilo_tempo"] =
+        [
+            "Tempo", "Tempo", "Tempo", "Tempo",
+            "Tempo", "Tempo", "テンポ", "节奏",
+        ],
+        ["estilo_tempo_sub"] =
+        [
+            "Cheap threats protected with tricks", "Amenazas baratas protegidas con trucos", "Günstige Bedrohungen, mit Tricks geschützt", "Des menaces bon marché protégées par des astuces",
+            "Ameaças baratas protegidas com truques", "Minacce economiche protette con trucchi", "軽い脅威をトリックで守る", "便宜威胁，用戏法保护",
+        ],
+        ["casa_menu"] =
+        [
+            "Menu", "Menú", "Menü", "Menu",
+            "Menu", "Menu", "メニュー", "菜单",
         ],
         ["col_consejo_no"] =
         [

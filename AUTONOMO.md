@@ -195,3 +195,256 @@ Probado por el dueño el 2026-12-31 en partida: **Continue with ChatGPT funciona
 respuesta en unos 2 s). Tras su prueba: el consejo anterior se queda a la vista junto al nuevo, una respuesta
 sólo se descarta si hay otra pregunta más nueva, y dos filas nuevas en la columna copian la colección y los
 mazos vistos como texto (portapapeles y Documentos\MTG Corner). Taller: `--probar-exportar`.
+
+## 8. Versión 2.1 (2026-12-31): combos, sinergias y sus avisos, sin nuestra web
+
+`AmenazasLocales.cs`. Las sinergias del rival se deducen del texto de las cartas (reglas de `lib/sinergias.ts`,
+sin las que daban falsos avisos) y llevan una explicación fija en los ocho idiomas. Los combos del rival y los
+propios se preguntan a Commander Spellbook (`find-my-combos`, público y sin clave): se mandan sólo nombres de
+cartas, con caché por conjunto de cartas y seis segundos entre preguntas, y cada panel enlaza a su página. La
+frase de qué hace un combo la escribe la IA de la persona, sólo con el consejo en «cada turno». Los avisos y los
+paneles son los de siempre (`VigilarAmenazas`, `VigilarMisCombos`). Taller: `--probar-amenazas mesa=… [mio]`.
+
+## 9. Versión 2.1, segunda tanda (2027-01-01): parece un programa
+
+Todo pedido por el dueño mientras lo probaba en partida.
+
+- **La configuración es una ventana con los personajes** (`Asistente.cs`), no la ventana negra: bienvenida,
+  conectar la IA, elegir modelo, probarla, elegir entrenador, dónde instalar y final. El programa pasa a
+  `WinExe`; la consola de antes queda en `--consola`. Ver un paso sin cambiar nada: `--probar-asistente [Paso]`.
+- **Se instala.** El paso "Instalar" propone la carpeta de programas del usuario (LocalAppData/Programs/MTG
+  Corner Arena Companion), que se puede sobrescribir. Al terminar se copia ahí el ejecutable, se deja un acceso
+  en el menú Inicio y el arranque con Windows apunta a esa copia (`Instalar`, en `Autonomo.cs`). La carpeta
+  queda en los ajustes (`carpetaInstalacion`). Taller: `--probar-instalar <carpeta>`.
+- **Las listas, dentro**: "Copiar mi colección" y "Copiar mis mazos" guardan en la subcarpeta `Lists` de la
+  instalación (sin instalar, en Descargas).
+- **El mazo, carta a carta, fuera de partida** (`MazoLocal.cs`): vuelve la fila "Mejorar «mazo»", que se
+  despliega con las cartas (con su ilustración) y cada una abre la ventana de siempre con dos pestañas: los
+  combos en los que entra (Commander Spellbook) y sus sinergias (las mismas reglas de los avisos, como búsquedas
+  de Scryfall). Sobre cada carta, cuántas llevas en el mazo. Taller: `--probar-mazo <grp> [formato]`,
+  `--probar-mazo reglas`, `--probar-mazo fotos`.
+- **Las fotos de los avisos**: Scryfall contesta 400 a lo que llega sin cabecera `Accept`, y por eso el aviso de
+  una sinergia salía sin cartas. Arreglado en `BajarImagen`, y todo lo de su API pasa por un turno de dos por
+  segundo (`MazoLocal.TurnoScryfall`). Una búsqueda que Scryfall ignora ("warnings") cuenta como fallo.
+- **El consejo dice qué elegir**: el color o el tipo de una tierra que lo pide, qué criatura sacrificar, qué
+  descartar (`CHOICES RULE`, en `ConsejoLocal.cs`).
+- **Registro**: cada consejo se apunta en AppData/MtgCornerArenaBridge/consejos.log.
+- **El constructor de la web**: la fila "Abrir en el creador de mazos inteligente" prepara un paquete (mazo,
+  comodines, colección y combos a una carta), lo copia y abre el constructor con `#arena`. ESCONDIDA hasta que
+  la web sepa recibirlo (`CONSTRUCTOR_LISTO`, en `Autonomo.cs`; para probar, `MTGCORNER_CONSTRUCTOR=1`). El
+  formato y lo que falta en la web, en `CONSTRUCTOR-ARENA.md` del repositorio `cards`. Taller:
+  `--probar-constructor <fichero>`.
+
+## 10. Versión 2.1, tercera tanda (2027-01-01, tarde): la ventana del programa y los consejos en filas
+
+Pedido por el dueño tras instalarlo y jugar con él.
+
+- **Abrir el programa ya no repite el asistente** (`Casa.cs`, `AbrirPrograma`). La primera vez se configura;
+  después, desde el menú Inicio, el escritorio o la fila de la IA de la columna sale SU VENTANA, con el
+  entrenador elegido de anfitrión: mis mazos, guardar y copiar de Arena, entrenador, IA y opciones. Sólo hay
+  una ventana (`Asistente.AlFrente`). Si lo que se abre es una copia más nueva que la instalada (una descarga),
+  antes sustituye a la instalada y relanza el de fondo. La copia de desarrollo (con su .dll al lado) nunca se
+  instala (`SeBastaSolo`).
+- **Dos procesos, un fichero de ajustes.** La ventana escribe en `ajustes.json` releyéndolo antes
+  (`CambiarAjuste`) y el de fondo lo recoge cada dos segundos y medio (`VigilarAjustesDeFuera`): cambiar de
+  entrenador o de modo de consejo en la ventana se nota en la partida sin reiniciar nada.
+- **Mis mazos**: los que el programa ha visto (`mazos-arena.json`). En la ficha de cada uno: copiarlo para
+  importarlo en Arena, ver sus combos (enteros y a una carta, Commander Spellbook, una pregunta por mazo y
+  citado), **comprarlo en papel** en TCGplayer, Card Kingdom y Mana Pool (los enlaces de lista entera de la web,
+  con su afiliado; sin tierras básicas ni cartas que sólo existen en Arena; las direcciones largas se abren con
+  una página puente en la carpeta temporal) y, con `CONSTRUCTOR_LISTO`, mejorarlo en la web.
+- **Guardar y copiar de Arena**: la colección, los mazos y AHORA LOS COMODINES (`GuardarListas`), a la carpeta
+  `Lists` y al portapapeles. En la columna son UNA fila, "Copiar de Arena", con tres botones (pulsar la fila lo
+  copia todo), y el aviso dice que está guardado en el programa y que hay copia como texto en el portapapeles.
+- **Opciones**: arranque con Windows, acceso directo en el escritorio (también casilla en el último paso de la
+  primera vez), cuándo hay consejo, carpeta y versión.
+- **Consejos y avisos en filas** (`Superposicion.CuerpoEnFilas`: una línea "ETIQUETA, tabulador, valor" se
+  pinta en dos columnas): TIERRA, JUEGA, ATACA, POR QUÉ; en la mano, DECISIÓN, AL FONDO, MANO, POR QUÉ, CUENTAS;
+  en los combos, CARTAS, FALTA, HACE, CÓMO. Siempre lo mismo en el mismo sitio.
+- **El número del turno es el tuyo**, no el de Arena, que cuenta los de los dos: `(mesa.Turno + 1) / 2`.
+- **Las fotos de los combos**: Commander Spellbook las da en WebP y GDI+ no lo lee. Ahora salen de Scryfall por
+  nombre (`MazoLocal.ConFotosDeScryfall`, `FotosDeLosCombos`).
+- **Arena te pide elegir** (descartar, sacrificar): `Contexto.TeTocaElegir` lee el `SelectNReq` del registro y
+  el entrenador propone cuál y por qué (`EleccionAutonoma`, `ConsejoLocal.Eleccion`). Taller: `--probar-eleccion [ia]`.
+
+Talleres nuevos: `--probar-casa [índice] [combos]` (lo que vería la ventana, por la consola) y, para ver una
+pantalla SIN mostrar ninguna ventana, `MTGCORNER_CAPTURA=fichero.png` con `--probar-asistente Paso` (`Inicio`,
+`Mazos`, `Mazo:7`, `Combos:7`, `Guardar`, `Opciones`, y `Entrenador:casa` o `Bienvenida:casa`).
+
+Sin probar en una partida ni con el ratón (el dueño estaba jugando): la ventana del programa de punta a punta,
+la fila única de copiar en la columna, los avisos en filas y la propuesta de descarte. Comprobado por la
+consola y con capturas sin ventana. Pendiente de decidir con el dueño: un mejorador de mazos DENTRO del
+programa, con su IA, su colección y sus comodines.
+
+## 11. Versión 2.1, cuarta tanda (2027-01-01, noche): mazos por tipos, creador dentro y avisos que se mueven
+
+Todo en local y SIN SUBIR (rama `autonomo`). Copia de prueba de un solo fichero en `bin/prueba7` (no está en git).
+Lo pidió el dueño tras probar la tercera tanda.
+
+**La ventana del programa** (`Asistente.cs`, ahora `partial`, y el fichero nuevo `AsistenteMazos.cs`; los datos
+en `Mazos.cs`):
+
+- Se puede **maximizar, minimizar y cambiar de tamaño** (1200 x 760 de salida, mínimo 900 x 580).
+- **Inicio con fotos**: seis fichas con un recorte de arte de Scryfall (Mis mazos con la cara del último mazo,
+  Mazo nuevo, Guardar y copiar, Entrenador, Mi IA, Opciones) y el crédito del arte al pie.
+- **Un mazo, por tipos**: comandante, criaturas, instantáneos, conjuros, artefactos, encantamientos,
+  planeswalkers y tierras, en columnas que se reparten solas, con el coste de maná de cada carta. Al pulsar una
+  carta sale su foto, su precio y el enlace a su ficha, y se MARCAN las que combinan con ella: punto verde
+  (combo completo), ámbar (a una carta) y azul (sinergia, de `AmenazasLocales.DelMazo`). Las que faltan para un
+  combo van en un grupo propio al final ("Te falta para un combo"). **La pantalla aparte de combos ya no
+  existe**: el dueño vio que con las marcas sobraba.
+- **Elegir varias** con su casilla: copiar sólo ésas o comprar sólo ésas. Los botones de compra llevan el
+  **logotipo de la tienda** (van dentro del programa, carpeta `tiendas/` y `EmbeddedResource` en el `.csproj`).
+- **Mazo nuevo**: pegar una lista (la de Arena, o una carta por línea) o escribir una idea. Los mazos propios se
+  guardan en `%AppData%\MtgCornerArenaBridge\mazos-propios.json` y conviven con los de Arena.
+- **El creador de mazos, dentro** (`CasaProponer`): con la IA de la persona, su colección y sus comodines.
+  Con un mazo hecho propone cambios (cada uno con su porqué, su rareza y si ya tiene la carta; se aceptan de uno
+  en uno y se guarda como mazo NUEVO); con menos del 60 % de las cartas o una idea, monta el mazo entero.
+  Nunca usa una IA nuestra. Taller: `--probar-creador índice [formato] [idea]`.
+- **Guardar y copiar** dice de cada lista cuándo se guardó o que aún no. La carpeta `Lists` sólo tiene ficheros
+  después de usar esa pantalla: los mazos del programa no viven ahí.
+- Los nombres de Arena con marcas (`<nobr>Spider-Man</nobr>`) se limpian en `BaseArena.Nombres`: rompían las
+  fotos y los enlaces de compra.
+
+**Durante la partida**:
+
+- **"Mejorar" y las cartas de la biblioteca abren el programa** en ese mazo (y con esa carta a la vista), en vez
+  de una ventanita sobre el juego: `AbrirProgramaEnMazo` deja el recado en `abrir-mazo.txt` y lanza el `.exe`
+  con `--abrir-mazo`.
+- **El consejo más reciente, arriba**; el anterior baja y queda **apagado pero legible** (`Opciones.Tenue`,
+  orden en `Superposicion.Recolocar`).
+- **"Pensando" se ve**: puntos que van y vienen, la figura que se mece y una barrita que corre
+  (`Opciones.Pensando`), en el consejo del turno, en las elecciones y AHORA TAMBIÉN en la mano inicial desde el
+  primer momento.
+- **El cementerio cuenta** (el dueño juega con Muldrotha): `Contexto.Mesa.Cementerio`. La pregunta del turno
+  lleva el cementerio y una GRAVEYARD RULE cuando un permanente suyo habla de él (o hay cartas que se lanzan
+  solas desde ahí), y la de "descarta una carta" lleva el comandante con su texto y el cementerio. Probado con
+  la IA: propone "Mulldrifter from the graveyard" y descarta Mindslaver "porque Muldrotha deja volver a lanzarlo".
+  Taller: `--probar-turno ... comandante=96286 cementerio=... [preguntar|elegir]`.
+- **Un combo deshecho se despide**: si muere una pieza que estaba a la vista, su aviso cambia a "Combo
+  deshecho", se apaga y sale deslizándose (`Superposicion.Despedir`, `combosAvisados` en `Program.cs`), y puede
+  volver a avisarse si se rehace. Un combo del rival que pasa de "a una carta" a completo ahora vuelve a avisar.
+  Los avisos de tus combos también se cierran al acabar la partida. Lo tuyo que está en la pila sigue contando.
+- **El mazo del rival, al acabar** (`OfrecerMazoDelRival`): si enseñó ocho cartas o más, un aviso ofrece
+  guardarlas como mazo propio y abrirlo en el programa. El mazo se guarda con una idea ("complétalo como el mazo
+  conocido al que más se parece") que el creador trae ya escrita. Sólo lo visto en la mesa: no se pregunta a
+  ninguna web por su lista. Taller: `--probar-rival` (repasa el registro y dice qué habría ofrecido).
+
+Talleres nuevos: `--probar-avisos` (ENSEÑA los avisos diez segundos: no usarlo con una partida en marcha),
+`--probar-rival`, `--probar-abrir`, `--probar-creador`, y los pasos `Nuevo`, `Creador:0`, `Pensando`,
+`Propuesta:0` y `Mazo:0:Nombre de carta` de `--probar-asistente`. `MTGCORNER_TAMANO=1536x864` prueba otro tamaño.
+
+Comprobado: compila; capturas sin ventana de todas las pantallas; los avisos, fotografiados en pantalla; el
+cementerio y el descarte con la IA; el creador con la IA sobre un mazo de verdad; el mazo del rival con el
+registro real. SIN PROBAR por el dueño: nada de esta tanda en una partida, ni la ventana con el ratón (cambiar
+de tamaño, pegar un mazo, aceptar cambios y guardar), ni el aviso del mazo del rival al acabar.
+
+Pendiente de hablar: llevar el programa a la tienda de Microsoft (empaquetado MSIX, firmado por la tienda,
+arranque con `StartupTask` y sin nuestra instalación ni nuestra actualización; mejor cuando las funciones se
+asienten y con la respuesta de SignPath).
+
+## 12. Versión 2.1, quinta tanda (2027-01-01): el maná con condiciones, la ventana por dentro y lo que piensa la IA
+
+Pedido por el dueño tras probar la copia `prueba7`. Todo en local, sin commit.
+
+**Un consejo imposible, arreglado.** El programa aconsejó lanzar un Vampiro con el negro de una Cavern of Souls
+que tenía elegido "Elemental". Contaba esa tierra como de cualquier color para cualquier hechizo. Ahora:
+
+- `MesaConsejo.Fuente` separa lo que una tierra da sin condiciones de lo que da "only to cast…", y `Para(carta)`
+  dice qué colores le da a ESE hechizo (tipo elegido, legendario, multicolor, criatura o no, subtipo escrito).
+- El tipo elegido se lee del registro: anotación `AnnotationType_LinkInfo` con `ChooseLinkType` (`Contexto.EnMesa.Elegido`,
+  nombre por `BaseArena.Subtipo`). Sin tipo conocido, ese color NO se cuenta. Una tierra aún en la mano sí vale
+  para cualquier criatura (el tipo se elige al entrar).
+- A la IA se le escribe tal cual: "Cavern of Souls (C; W/U/B/R/G ONLY to cast a creature spell of the chosen type,
+  chosen type: Elemental)".
+
+**La ventana.** El entrenador va siempre arriba (el bocadillo le sale de la cabeza). Con un mazo abierto es un busto
+y debajo va la carta que se mira, grande, con "Comprar esta carta" (TCGplayer con nuestra campaña al pulsar la
+carta, y los logotipos de Card Kingdom y Mana Pool al lado: dentro del programa no se sabe cuál es más barata).
+"Comprarlo en papel" es un enlace. Con cartas marcadas salen "Copiar las N elegidas" y "Copiar para Arena".
+"Mazo nuevo" ofrece tres maneras: desde cero con tu IA, a partir de un mazo tuyo, o pegar una lista. Mientras la
+IA prepara una propuesta se ve lo que va pensando (`Ia.Preguntar(..., alRazonar)`: en el plan de ChatGPT se pide
+`reasoning: { summary: "auto" }` y, si contesta 400, se repite sin él. En los demás servicios se leen
+`delta.reasoning`, `reasoning_content` y `reasoning_details`).
+
+**Talleres.** `--probar-mana` (repasa el registro y dice qué era lanzable con cada tipo elegido), `--probar-ia razonar`
+(una pregunta corta pidiendo también el razonamiento) y, sobre todo, una guarda: un `--probar-…` que esta versión
+no conoce contesta "unknown workshop mode" y sale. Antes caía en "abrir el programa" y traía su ventana al frente
+(le pasó al dueño en mitad de una partida).
+
+Comprobado: compila, el turno de su partida ya no da por lanzable el Vampiro, ChatGPT acepta el pedido con
+razonamiento y devuelve su resumen, y hay capturas sin ventana de todas las pantallas. Sin probar: los enlaces de compra
+en un navegador de verdad.
+
+## 13. Versión 2.1, sexta tanda (2027-01-01, noche): historial, mazos recomendados, la IA en Opciones y el entrenador se cambia pulsándolo
+
+Pedido por el dueño como "los últimos cambios antes de pasarlo al otro ordenador". En local, sin commit.
+Copia de prueba: `bin/prueba8`.
+
+**El inicio** tiene seis casillas: Mis mazos, Mazo nuevo, Mazos recomendados, Historial, Guardar y copiar de Arena
+y Opciones. "Mi IA" pasa a ser la primera fila de Opciones. El entrenador se cambia con un botón redondo en el
+propio personaje (o pulsándolo), en todas las pantallas de la ventana. Al pie de su columna hay un enlace a
+mtgcorner.com (la barra de arriba es de Windows y no admite enlaces).
+
+**Historial** (`Historial.cs`, `Contexto.LectorDePartidas`, pantalla en `AsistenteHistorial.cs`). Las partidas se
+leen del registro de Arena: la línea de "partida terminada" trae identificador, cola, hora, jugadores y ganador, y
+la cabecera "Match to ID" dice quién eres. Se guardan en `%APPDATA%\MtgCornerArenaBridge\partidas.json` (tope 5.000),
+sin repetir, con un turno entre procesos. Las apunta el residente al arrancar y cinco segundos después de cada
+partida, y la ventana al abrir el historial. Arena sólo conserva dos sesiones, así que lo anterior a instalar esta
+versión no se recupera. La pantalla: total con anillo, hoy, racha, rango con seis insignias (se encienden hasta la
+clase más alta vista), mazos con su barra y últimas partidas. Pulsar un mazo filtra. Desde un mazo abierto hay una
+ficha "Historial 3 - 6" que lleva a sus partidas.
+
+**Mazos recomendados** (`Program.CasaRecomendados`, pantalla en `AsistenteHistorial.cs`). Se elige el tipo de juego
+y salen, si los hay: los que más ganan (de la web, con lista: se guardan en el programa y se abren), los tuyos que
+mejor te van (del historial: tres partidas o más y ganando la mitad), los populares de Moxfield (sólo enlaces) y,
+siempre, seis estilos (agresivo, medio juego, control, combo, rampa, tempo) que monta la IA de la persona con el
+creador. ES LO ÚNICO QUE EL PROGRAMA PIDE A NUESTRA WEB, y sólo manda el nombre del formato. Por eso el pie ya no
+dice "no se envía nada a MTG Corner" sino "nada tuyo".
+
+El contrato, que LA WEB AÚN NO CUMPLE (esa dirección no existe: hoy contesta 404 y la pantalla se queda con los
+estilos y con tus mazos):
+
+```
+GET https://mtgcorner.com/api/companion/recomendados?formato=standard|alchemy|pioneer|historic|timeless|brawl|standardbrawl
+200, JSON:
+{
+  "formato": "brawl",
+  "actualizado": "2027-01-01T06:00:00Z",
+  "ganadores": [
+    { "nombre": "…",            obligatorio
+      "colores": "BGU",         opcional
+      "victorias": 58.4,        opcional, porcentaje de victorias
+      "cuota": 4.2,             opcional, porcentaje de los mazos del formato
+      "cara": "Nombre de carta", opcional, para la ilustración
+      "fuente": "MTGGoldfish",  opcional, se enseña tal cual
+      "enlace": "https://…",    opcional (obligatorio si no hay lista)
+      "lista": "Commander\n1 …\n\nDeck\n1 …" }   opcional, como la exporta Arena
+  ],
+  "moxfield": [
+    { "nombre": "…", "autor": "…", "gustan": 412, "enlace": "https://moxfield.com/decks/…", "cara": "Nombre de carta" }
+  ]
+}
+```
+
+El programa usa como mucho doce de cada, ignora lo que no conoce, sólo abre enlaces `https://` y, de Moxfield, sólo
+los de `moxfield.com`. Se identifica como `MtgCornerArenaCompanion/<versión> (+https://mtgcorner.com)`: no debe
+caer en el 403 de robots de `cloudflare/entrada.ts`.
+
+MOXFIELD: su permiso es para enlazar y atribuir. En el programa sólo salen nombre, autor, "me gusta" y el enlace,
+con su logotipo. Sus listas ni se importan, ni se guardan, ni se le pasan al creador. Su clave de acceso es un
+secreto del servidor de la web y no puede ir en este repositorio, que es público.
+
+**Talleres.** `--probar-historial` (apunta lo del registro, como haría el programa, y lo resume),
+`--probar-recomendados [formato]`, la variable `MTGCORNER_RECOMENDADOS=fichero.json` (lee de un fichero en vez de
+la web) y los pasos `Historial`, `Historial:mazo`, `Recomendados` y `Recomendados:brawl` de `--probar-asistente`.
+
+Comprobado: compila, el historial lee 15 partidas reales de las dos sesiones en 0,3 s, hay capturas sin ventana del
+inicio, Opciones, el mazo abierto, el historial (entero, filtrado y a tamaño mínimo) y los recomendados (sin
+datos de la web y con un fichero de prueba) y cada texto tiene sus ocho idiomas. SIN PROBAR: el apunte del residente
+al acabar una partida, las pantallas con el ratón (el botón del entrenador, filtrar, guardar un mazo ganador) y la
+dirección de la web, que no existe.
+
+**Retoques tras probar `prueba8`** (copia `bin/prueba9`): con un mazo abierto el entrenador sale entero y pequeño,
+con la carta debajo (de busto parecía que la carta lo tapaba), y hay un botón "Menú" fijo al pie de su columna en
+todas las pantallas menos el inicio. Donde arriba se dice "busto", ya no lo es.

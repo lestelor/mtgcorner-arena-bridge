@@ -425,27 +425,58 @@ internal static class Ia
     /// avisa de que el modelo está trabajando, para no parecer colgado. Si la
     /// respuesta sale cortada por el tope, se repite una vez con el doble.
     /// </summary>
-    internal static async Task<string> Preguntar(string mensaje, int tope, CancellationToken ct, Action? alPensar = null)
+    /// <param name="alRazonar">
+    /// Recibe, trozo a trozo, LO QUE EL MODELO VA PENSANDO (2.1.0: el creador de
+    /// mazos lo enseña mientras espera, como el de la web). Con el plan de
+    /// ChatGPT hay que pedírselo (el resumen de su razonamiento); los demás
+    /// servicios lo mandan solos si el modelo piensa. Un modelo que no lo admite
+    /// contesta 400: se repite la pregunta sin pedirlo.
+    /// </param>
+    internal static async Task<string> Preguntar(string mensaje, int tope, CancellationToken ct, Action? alPensar = null, Action<string>? alRazonar = null)
     {
         var c = Actual ?? throw new ErrorIa("sin_conexion");
         try
         {
             c = await AlDia(c, ct);
-            try { return await Una(c, mensaje, tope, ct, alPensar); }
-            catch (ErrorIa e) when (e.Codigo == "cortada") { return await Una(c, mensaje, tope * 2, ct, alPensar); }
+            try { return await Una(c, mensaje, tope, ct, alPensar, alRazonar); }
+            catch (ErrorIa e) when (e.Codigo == "cortada") { return await Una(c, mensaje, tope * 2, ct, alPensar, alRazonar); }
+            catch (ErrorIa e) when (alRazonar is not null && c.Tipo == "chatgpt" && e.Codigo == "otro" && e.Detalle.StartsWith("400", StringComparison.Ordinal)) { return await Una(c, mensaje, tope, ct, alPensar, null); }
         }
         catch (HttpRequestException e) { throw new ErrorIa("red", e.Message); }
         catch (IOException e) { throw new ErrorIa("red", e.Message); }
     }
 
-    private static async Task<string> Una(Conexion c, string mensaje, int tope, CancellationToken ct, Action? alPensar)
+    /// <summary>Lo que el modelo va pensando, en las formas en que lo mandan los servicios (las mismas que lee la web, lib/iaVisitante.ts).</summary>
+    private static string Razonado(JsonNode? delta)
+    {
+        static string Texto(JsonNode? n) => n is JsonValue v && v.TryGetValue<string>(out var s) ? s : "";
+        if (delta is null) return "";
+        if (Texto(delta["reasoning"]) is { Length: > 0 } uno) return uno;
+        if (Texto(delta["reasoning_content"]) is { Length: > 0 } otro) return otro;
+        return delta["reasoning_details"] is JsonArray partes
+            ? string.Concat(partes.Select(p => Texto(p?["text"]) is { Length: > 0 } t ? t : Texto(p?["summary"])))
+            : "";
+    }
+
+    private static async Task<string> Una(Conexion c, string mensaje, int tope, CancellationToken ct, Action? alPensar, Action<string>? alRazonar)
     {
         var chatgpt = c.Tipo == "chatgpt";
         var openrouter = c.Tipo == "openrouter" || (c.Url ?? "").Contains("openrouter.ai");
         object cuerpo;
         if (chatgpt)
+        {
             // Su plan: siempre sin guardar y según llega; no admite temperatura ni tope de salida.
-            cuerpo = new { model = c.Modelo, input = new[] { new { role = "user", content = mensaje } }, store = false, stream = true };
+            // Si alguien quiere ver lo que piensa, se le pide el resumen de su razonamiento.
+            var pedido = new Dictionary<string, object>
+            {
+                ["model"] = c.Modelo,
+                ["input"] = new[] { new { role = "user", content = mensaje } },
+                ["store"] = false,
+                ["stream"] = true,
+            };
+            if (alRazonar is not null) pedido["reasoning"] = new { summary = "auto" };
+            cuerpo = pedido;
+        }
         else
         {
             var d = new Dictionary<string, object>
@@ -485,6 +516,13 @@ internal static class Ia
                 switch (j["type"]?.GetValue<string>())
                 {
                     case "response.output_text.delta": texto.Append(j["delta"]?.GetValue<string>()); break;
+                    // Lo que va pensando, resumido (sólo si se pidió): cada parte, un párrafo.
+                    case "response.reasoning_summary_text.delta":
+                    case "response.reasoning_text.delta":
+                        if (j["delta"] is JsonValue pensado && pensado.TryGetValue<string>(out var trozoPensado) && trozoPensado.Length > 0) alRazonar?.Invoke(trozoPensado);
+                        alPensar?.Invoke();
+                        break;
+                    case "response.reasoning_summary_part.added": alRazonar?.Invoke("\n\n"); alPensar?.Invoke(); break;
                     case "response.completed": completa = true; break;
                     case "response.incomplete": cortada = true; break;
                     case "response.failed": throw DeEstado(0, new JsonObject { ["error"] = j["response"]?["error"]?.DeepClone() }.ToJsonString());
@@ -496,7 +534,11 @@ internal static class Ia
             if (j["error"] is { } fallo) throw DeEstado(fallo["code"] is JsonValue v && v.TryGetValue<int>(out var n) ? n : 0, new JsonObject { ["error"] = fallo.DeepClone() }.ToJsonString());
             var eleccion = j["choices"]?[0];
             if (eleccion?["delta"]?["content"] is JsonValue trozo && trozo.TryGetValue<string>(out var t) && t.Length > 0) texto.Append(t);
-            else alPensar?.Invoke();
+            else
+            {
+                alPensar?.Invoke();
+                if (alRazonar is not null && Razonado(eleccion?["delta"]) is { Length: > 0 } razonado) alRazonar(razonado);
+            }
             if (eleccion?["finish_reason"] is JsonValue fin && fin.TryGetValue<string>(out var motivo) && motivo == "length") cortada = true;
         }
         if (cortada) throw new ErrorIa("cortada");

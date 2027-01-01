@@ -47,6 +47,123 @@ internal static class MesaConsejo
         return (colores, $"sacrifice it to fetch an untapped {string.Join("/", colores)} land");
     }
 
+    // ── el maná con condiciones ─────────────────────────────────────────
+
+    /// <summary>
+    /// UNA FUENTE DE MANÁ: lo que da a cualquier hechizo y lo que sólo da a
+    /// algunos («Spend this mana only to cast a creature spell of the chosen
+    /// type»: Cavern of Souls, Unclaimed Territory, Secluded Courtyard; «only to
+    /// cast a legendary spell»: Plaza of Heroes, Delighted Halfling; «only to
+    /// cast a creature spell»: Ancient Ziggurat). El 2027-01-01 el consejo mandó
+    /// lanzar Nighthawk Scavenger ({1}{B}{B}, Vampiro) con el negro de una Cavern
+    /// of Souls que tenía elegido Elemental: la tierra se contaba como si diese
+    /// cualquier color a cualquier cosa. Ahora cada hechizo se mira con lo que
+    /// cada fuente le da A ÉL.
+    /// </summary>
+    /// <param name="Elegido">El tipo de criatura elegido al bajarla, si Arena lo dijo.</param>
+    /// <param name="EnMano">Aún no se ha bajado: el tipo se elegirá entonces, el del hechizo que convenga.</param>
+    internal sealed record Fuente(string[] Libres, string[] Condicionados, string Condicion, string? Elegido, bool EnMano)
+    {
+        internal static Fuente Simple(string[] colores) => new(colores, [], "", null, false);
+
+        /// <summary>Los colores que esta fuente le da a ESTE hechizo.</summary>
+        internal string[] Para(CartaArena d) => Condicionados.Length > 0 && Vale(Condicion, Elegido, EnMano, d) ? [.. Libres, .. Condicionados] : Libres;
+
+        /// <summary>Como se le cuenta a la IA: «C; W/U/B/R/G ONLY to cast a creature spell of the chosen type, chosen type: Elemental».</summary>
+        internal string Texto()
+        {
+            var libres = string.Join("/", Libres);
+            if (Condicionados.Length == 0) return libres;
+            var solo = Regex.Replace(Condicion, @",? and (?:that spell|those spells|each of those spells) can't be countered", "", I);
+            var elegido = !Regex.IsMatch(Condicion, "chosen type", I) ? ""
+                : Elegido is { Length: > 0 } ? $", chosen type: {Elegido}"
+                : EnMano ? ", the type is chosen as it enters"
+                : ", chosen type unknown: do NOT count on its coloured mana";
+            return $"{(libres.Length > 0 ? libres + "; " : "")}{string.Join("/", Condicionados)} ONLY to {solo}{elegido}";
+        }
+    }
+
+    private static readonly Regex HABILIDAD_DE_MANA = new(@"\{T\}[^.:\n]*: Add ([^.\n]*)\.(?:[ ]*Spend this mana only to ([^.\n]*)\.)?", RegexOptions.Compiled | I);
+
+    private static string[] EnOrden(IEnumerable<string> colores) => colores.Distinct().OrderBy(c => "WUBRGC".IndexOf(c, StringComparison.Ordinal)).ToArray();
+
+    /// <summary>Los colores que nombra un «Add …». Lo que depende de la mesa («any color among legendary permanents you control») no se cuenta.</summary>
+    private static string[] ColoresDeTexto(string da)
+    {
+        if (Regex.IsMatch(da, @"\bamong\b|could produce", I)) return [];
+        if (Regex.IsMatch(da, @"any (?:one )?(?:color|type)|any combination of colors", I)) return ["W", "U", "B", "R", "G"];
+        return Regex.Matches(da, @"\{([WUBRGC])\}").Select(m => m.Groups[1].Value).Distinct().ToArray();
+    }
+
+    /// <summary>Lo que da una carta cuyo maná lleva condición: a cualquiera y, aparte, lo condicionado. null si su texto no pone condiciones.</summary>
+    internal static (string[] Libres, string[] Condicionados, string Condicion)? ManaCondicionado(CartaArena d)
+    {
+        var texto = d.Texto.Split(" // ")[0];
+        if (!texto.Contains("Spend this mana only", StringComparison.OrdinalIgnoreCase)) return null;
+        var libres = new HashSet<string>();
+        var condicionados = new HashSet<string>();
+        var condicion = "";
+        foreach (Match m in HABILIDAD_DE_MANA.Matches(texto))
+        {
+            var da = ColoresDeTexto(m.Groups[1].Value);
+            if (m.Groups[2].Success) { condicionados.UnionWith(da); condicion = m.Groups[2].Value.Trim(); }
+            else libres.UnionWith(da);
+        }
+        condicionados.ExceptWith(libres);
+        return condicionados.Count == 0 ? null : (EnOrden(libres), EnOrden(condicionados), condicion);
+    }
+
+    /// <summary>
+    /// ¿Cumple este hechizo la condición del maná? Sólo se dice que sí cuando se
+    /// entiende: una condición rara, o un tipo elegido que Arena no dijo, no
+    /// cuenta (mejor callar una jugada que mandar una imposible).
+    /// </summary>
+    internal static bool Vale(string condicion, string? elegido, bool enMano, CartaArena d)
+    {
+        var lanzar = Regex.Match(condicion, @"\bcast\b(.*)", I);
+        if (!lanzar.Success) return false;   // sólo para activar habilidades
+        var que = Regex.Split(lanzar.Groups[1].Value, @",|\bor (?:to )?activate\b|\band (?:to )?activate\b", I)[0];
+        var tipo = d.Tipo.Split("//")[0];
+        if (Regex.IsMatch(que, "of the chosen type", I))
+        {
+            if (Regex.IsMatch(que, @"\bcreature\b", I) && !EsCriatura(d)) return false;
+            if (enMano) return true;
+            if (elegido is not { Length: > 0 }) return false;
+            // Un cambiaformas (Changeling) es de todos los tipos.
+            return Regex.IsMatch(tipo, $@"\b{Regex.Escape(elegido)}\b", I) || d.Claves.Contains("Changeling") || Regex.IsMatch(d.Texto, @"(^|\n)Changeling\b");
+        }
+        var pide = false;
+        if (Regex.IsMatch(que, @"\blegendary\b", I)) { pide = true; if (!Regex.IsMatch(tipo, @"\bLegendary\b")) return false; }
+        if (Regex.IsMatch(que, @"\bmulticolou?red\b", I))
+        {
+            pide = true;
+            if (Requisitos(d.Coste).Colores.SelectMany(o => o).Where(c => c != "C").Distinct().Count() < 2) return false;
+        }
+        if (Regex.IsMatch(que, @"\bnoncreature\b", I)) { pide = true; if (EsCriatura(d)) return false; }
+        else if (Regex.IsMatch(que, @"\bcreature\b", I)) { pide = true; if (!EsCriatura(d)) return false; }
+        if (Regex.IsMatch(que, @"\bartifact\b", I)) { pide = true; if (!Regex.IsMatch(tipo, @"\bArtifact\b")) return false; }
+        if (Regex.IsMatch(que, @"\binstant (?:or|and) sorcery\b", I)) { pide = true; if (!Regex.IsMatch(tipo, @"\b(?:Instant|Sorcery)\b")) return false; }
+        // Un subtipo con mayúscula: «Dragon spells», «an Elemental spell».
+        foreach (Match m in Regex.Matches(que, @"\b([A-Z][a-z]+)\b(?= (?:creature )?(?:spell|card))"))
+        {
+            pide = true;
+            if (!Regex.IsMatch(tipo, $@"\b{m.Groups[1].Value}\b")) return false;
+        }
+        return pide;
+    }
+
+    /// <summary>Una fuente sin girar de la mesa, con sus condiciones si las tiene. null si no da maná ahora.</summary>
+    private static Fuente? FuenteDe(CartaArena? d, EnMesa x, bool turnoRival, int tierrasEnMesa)
+    {
+        var colores = ColoresDeFuente(d, x, turnoRival, tierrasEnMesa);
+        if (colores is null) return null;
+        return d is not null && ManaCondicionado(d) is { } c ? new Fuente(c.Libres, c.Condicionados, c.Condicion, x.Elegido, false) : Fuente.Simple(colores);
+    }
+
+    /// <summary>Una tierra que aún está en la mano: si elige tipo, lo elegirá al bajarla.</summary>
+    private static Fuente FuenteEnMano(CartaArena d, string[] colores) =>
+        ManaCondicionado(d) is { } c ? new Fuente(c.Libres, c.Condicionados, c.Condicion, null, true) : Fuente.Simple(colores);
+
     /// <summary>Los colores que da una fuente de maná sin girar, o null si no cuenta.</summary>
     private static string[]? ColoresDeFuente(CartaArena? d, EnMesa x, bool turnoRival, int tierrasEnMesa)
     {
@@ -154,20 +271,21 @@ internal static class MesaConsejo
     {
         var delMazo = ColoresDelMazo(mazo, comandantes, datos);
         var busca = new List<(string, string[])>();
-        var fuentes = new List<string[]>();
+        var fuentes = new List<Fuente>();
         foreach (var g in mano)
         {
             if (!datos.TryGetValue(g, out var d) || !d.Tierra) continue;
-            if (d.Produce is { Length: > 0 }) { fuentes.Add(d.Produce); continue; }
+            if (d.Produce is { Length: > 0 }) { fuentes.Add(FuenteEnMano(d, d.Produce)); continue; }
             var trae = ColoresQueBusca(d, delMazo);
             if (trae is not null) busca.Add((d.Nombre, trae));
-            fuentes.Add(trae ?? COLORES_TODOS);
+            fuentes.Add(Fuente.Simple(trae ?? COLORES_TODOS));
         }
-        bool NoSePaga(CartaArena d) => Requisitos(d.Coste).Colores.Any(opciones => !fuentes.Any(f => f.Any(c => opciones.Contains(c))));
+        // Cada hechizo, con lo que cada tierra le da a él (una Cavern of Souls no paga el color de un conjuro).
+        bool NoSePaga(CartaArena d) => Requisitos(d.Coste).Colores.Any(opciones => !fuentes.Any(f => f.Para(d).Any(c => opciones.Contains(c))));
         var sinColor = mano.Where(g => datos.TryGetValue(g, out var d) && !d.Tierra && NoSePaga(d)).Select(g => datos[g].Nombre)
             .Concat(comandantes.Where(g => datos.TryGetValue(g, out var d) && NoSePaga(d)).Select(g => $"{datos[g].Nombre} (commander)")).Distinct().ToArray();
         var rampa = mano.Where(g => datos.TryGetValue(g, out var d) && EsRampa(d)).Select(g => datos[g].Nombre).Distinct().ToArray();
-        return new ColoresMano(fuentes.Select(f => string.Join("/", f)).ToArray(), sinColor, busca.ToArray(), rampa);
+        return new ColoresMano(fuentes.Select(f => f.Texto()).ToArray(), sinColor, busca.ToArray(), rampa);
     }
 
     internal sealed record Jugable(string Nombre, string Coste, string? ConTierra, bool Comandante = false);
@@ -177,32 +295,34 @@ internal static class MesaConsejo
     internal static ManaDelTurno Mana(int[] mano, EnMesa[] mia, Dictionary<int, CartaArena> datos, bool turnoRival, (int Grp, string Impuesto)[] desdeMando)
     {
         var tierrasEnMesa = mia.Where(x => datos.TryGetValue(x.Grp, out var d) && EsTierra(d, x)).Select(x => datos[x.Grp]).ToList();
-        var fuentes = new List<string[]>();
+        var fuentes = new List<Fuente>();
         var fuentesTexto = new List<string>();
         foreach (var x in mia)
         {
             datos.TryGetValue(x.Grp, out var d);
-            var colores = ColoresDeFuente(d, x, turnoRival, tierrasEnMesa.Count);
-            if (colores is null) continue;
-            fuentes.Add(colores);
-            fuentesTexto.Add($"{d?.Nombre ?? "#" + x.Grp} ({string.Join("/", colores)})");
+            var fuente = FuenteDe(d, x, turnoRival, tierrasEnMesa.Count);
+            if (fuente is null) continue;
+            fuentes.Add(fuente);
+            fuentesTexto.Add($"{d?.Nombre ?? "#" + x.Grp} ({fuente.Texto()})");
         }
 
-        var tierrasMano = new List<(CartaArena D, string[]? Colores, string? Nota)>();
+        var tierrasMano = new List<(CartaArena D, Fuente? Da, string? Nota)>();
         if (!turnoRival)
             foreach (var d in mano.Where(g => datos.TryGetValue(g, out var c) && c.Tierra).Select(g => datos[g]).GroupBy(c => c.Nombre).Select(g => g.Last()))
             {
                 if (EntraGirada(d, tierrasEnMesa)) { tierrasMano.Add((d, null, "enters tapped")); continue; }
-                if (BuscaEsteTurno(d, tierrasEnMesa.Count + 1) is { } busca) { tierrasMano.Add((d, busca.Colores, busca.Nota)); continue; }
-                tierrasMano.Add((d, d.Produce is { Length: > 0 } ? d.Produce : COLORES_TODOS, null));
+                if (BuscaEsteTurno(d, tierrasEnMesa.Count + 1) is { } busca) { tierrasMano.Add((d, busca.Colores is null ? null : Fuente.Simple(busca.Colores), busca.Nota)); continue; }
+                tierrasMano.Add((d, FuenteEnMano(d, d.Produce is { Length: > 0 } ? d.Produce : COLORES_TODOS), null));
             }
 
         var jugables = new List<Jugable>();
         void Probar(CartaArena d, string coste, bool comandante)
         {
-            if (SePuedePagar(coste, fuentes)) { jugables.Add(new Jugable(d.Nombre, coste, null, comandante)); return; }
+            // Lo que cada fuente le da a ESTE hechizo: el maná con condición sólo cuenta si la cumple.
+            var suyas = fuentes.Select(f => f.Para(d)).ToList();
+            if (SePuedePagar(coste, suyas)) { jugables.Add(new Jugable(d.Nombre, coste, null, comandante)); return; }
             foreach (var t in tierrasMano)
-                if (t.Colores is not null && SePuedePagar(coste, [.. fuentes, t.Colores])) { jugables.Add(new Jugable(d.Nombre, coste, t.D.Nombre, comandante)); return; }
+                if (t.Da is not null && SePuedePagar(coste, [.. suyas, t.Da.Para(d)])) { jugables.Add(new Jugable(d.Nombre, coste, t.D.Nombre, comandante)); return; }
         }
         var vistos = new HashSet<string>();
         foreach (var g in mano)
@@ -217,8 +337,8 @@ internal static class MesaConsejo
         }
 
         return new ManaDelTurno(fuentesTexto.ToArray(),
-            tierrasMano.Select(t => $"{t.D.Nombre} ({t.Nota ?? (t.Colores is not null ? string.Join("/", t.Colores) : "enters tapped")})").ToArray(),
-            fuentes.Count + (tierrasMano.Any(t => t.Colores is not null) ? 1 : 0), jugables);
+            tierrasMano.Select(t => $"{t.D.Nombre} ({t.Nota ?? (t.Da is not null ? t.Da.Texto() : "enters tapped")})").ToArray(),
+            fuentes.Count + (tierrasMano.Any(t => t.Da is not null) ? 1 : 0), jugables);
     }
 
     // ── el combate ──────────────────────────────────────────────────────
