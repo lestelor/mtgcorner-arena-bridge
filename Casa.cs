@@ -113,6 +113,8 @@ internal static partial class Program
             }
             LanzarDeFondo(instalado);
         }
+        // Si el de fondo no está, la ventana también le contesta a la página.
+        EncenderConexionWeb();
         var r = Asistente.Mostrar(tonoActual, ArrancaSolo(), FiguraDe, carpetaInstalacion ?? CarpetaPorDefecto, enCasa: instalado is not null);
         // Sin ventana (no debería pasar), la consola de siempre.
         if (r is null) { try { AllocConsole(); } catch { } return await Configurar(); }
@@ -173,6 +175,7 @@ internal static partial class Program
         if (a.Tono is { } t && TONOS.Contains(t) && t != tonoActual) { tonoActual = t; cambio = true; }
         if (a.ModoConsejo is { } m && m != modoConsejo) { modoConsejo = m; consejoActivo = m != "no"; cambio = true; }
         if (a.CarpetaInstalacion is { Length: > 0 } c) carpetaInstalacion = c;
+        webLee = a.WebLee ?? webLee;
         return cambio;
     }
 
@@ -308,7 +311,7 @@ internal static partial class Program
         var json = paquete.ToJsonString(new System.Text.Json.JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
         var (_, copiado) = GuardarYCopiar("MTG Corner Arena.json", json, abrirCarpeta: false);
         if (!copiado) return false;
-        Abrir("https://mtgcorner.com" + RUTA_CONSTRUCTOR.GetValueOrDefault(Textos.Idioma, "/deck-builder") + "#arena");
+        Abrir(PaginaDelConstructor(m.Nombre));
         return true;
     }
 

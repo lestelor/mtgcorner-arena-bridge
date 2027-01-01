@@ -181,7 +181,7 @@ internal static partial class Asistente
     /// <summary>Ya instalado: conectar la IA y elegir entrenador vuelven al inicio de la ventana, no siguen hacia la instalación.</summary>
     private static bool enCasa;
     /// <summary>La casilla del acceso del escritorio de la primera vez, y las dos casillas de «Opciones».</summary>
-    private static bool escritorio = true, opArranque, opEscritorio;
+    private static bool escritorio = true, opArranque, opEscritorio, opWeb = true;
     /// <summary>Lo que dice el personaje tras hacer algo (vacío: lo de siempre en ese paso). Se borra al cambiar de paso.</summary>
     private static string mensaje = "";
     private static bool ocupado;
@@ -263,7 +263,7 @@ internal static partial class Asistente
                 // Los pasos de la ventana del programa, con los mazos de verdad (sólo se leen).
                 enCasa = true;
                 mazos = Program.CasaMazos(); cuantosMazos = mazos.Count;
-                opArranque = Program.CasaArrancaSolo(); opEscritorio = Program.CasaEnEscritorio();
+                opArranque = Program.CasaArrancaSolo(); opEscritorio = Program.CasaEnEscritorio(); opWeb = Program.CasaWebLee();
             }
             modelos = [new("a/uno:free", "GLM 5 Air", true), new("a/dos:free", "DeepSeek V4 Chat", true), new("a/tres:free", "Kimi K3", true), new("b/cuatro", "Claude Haiku 5.5", false),
                 new("b/cinco", "GPT-6 mini", false), new("b/seis", "Gemini 3.8 Flash", false), new("b/siete", "Mistral Large 4", false), new("b/ocho", "Qwen 4 Max", false), new("b/nueve", "Grok 5 Fast", false)];
@@ -545,6 +545,7 @@ internal static partial class Asistente
         if (!deTaller) Program.CasaTono();
         opArranque = Program.CasaArrancaSolo();
         opEscritorio = Program.CasaEnEscritorio();
+        opWeb = Program.CasaWebLee();
         IrA(Paso.Opciones);
     }
 
@@ -1099,6 +1100,8 @@ internal static partial class Asistente
                     y += S(52);
                     Casilla(ref y, Textos.T("as_arranque"), opArranque, () => { opArranque = !opArranque; if (!deTaller) Program.CasaPonerArranque(opArranque); Repintar(); });
                     Casilla(ref y, Textos.T("casa_escritorio"), opEscritorio, () => { opEscritorio = !opEscritorio; if (!deTaller) Program.CasaPonerEnEscritorio(opEscritorio); Repintar(); });
+                    // La página del constructor de mazos puede leer los mazos en este ordenador (ConexionWeb.cs).
+                    Casilla(ref y, Textos.T("casa_web_lee"), opWeb, () => { opWeb = !opWeb; if (!deTaller) Program.CasaPonerWebLee(opWeb); Repintar(); });
                     // Cuándo hay consejo: cada turno, sólo al pedirlo o apagado. Cada pulsación pasa al siguiente.
                     var modo = new RECT { Left = bx, Top = y, Right = bx + bw, Bottom = y + S(40) };
                     var modoVivo = zonas.Count == bajoRaton;
@@ -1276,7 +1279,7 @@ internal static partial class Asistente
                 if (paso == Paso.Modelos) desde += haciaArriba ? -2 : 2;
                 else if (paso == Paso.Mazos) desdeMazo += haciaArriba ? -2 : 2;
                 else if (paso == Paso.Mazo) desdeLinea += haciaArriba ? -3 : 3;
-                else if (paso == Paso.Propuesta) desdeCambio += haciaArriba ? -1 : 1;
+                else if (paso == Paso.Propuesta && cambioAmpliado < 0) desdeCambio += haciaArriba ? -1 : 1;
                 else if (paso == Paso.Historial) desdePartida += haciaArriba ? -2 : 2;
                 else return IntPtr.Zero;
                 Repintar();
@@ -1294,6 +1297,7 @@ internal static partial class Asistente
                 else if (wParam.ToInt64() == 0x0D && paso == Paso.Modelos && elegido < modelos.Count) Usar(modelos[elegido]);
                 // Esc: deja de mirar la carta.
                 else if (wParam.ToInt64() == 0x1B && paso == Paso.Mazo && foco is { } mirada) Enfocar(mirada);
+                else if (wParam.ToInt64() == 0x1B && paso == Paso.Propuesta && cambioAmpliado >= 0) { cambioAmpliado = -1; Repintar(); }
                 return IntPtr.Zero;
             case WM_COMMAND:
                 // La dirección del servicio se propone sola según cómo empieza la clave, mientras no se toque.

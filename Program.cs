@@ -2261,7 +2261,9 @@ internal static partial class Program
         // Versión autónoma: cuándo se pide consejo a la IA («turno», «pulsar» o «no»; ver Autonomo.cs).
         string? ModoConsejo = null,
         // Versión autónoma 2.1: la carpeta donde se instaló el programa y donde guarda las listas (ver Autonomo.Instalar).
-        string? CarpetaInstalacion = null);
+        string? CarpetaInstalacion = null,
+        // 2.2: si la página de mtgcorner.com puede leer los mazos en este ordenador. Sin valor, sí (ver ConexionWeb.cs).
+        bool? WebLee = null);
     private static DateTime? primerUso, opinionPreguntada;
     private static int partidasVistas, opinionVeces;
     private static bool opinionRespondida;
@@ -2337,7 +2339,7 @@ internal static partial class Program
             // arranque), la que hubiera: guardar otra cosa no puede soltarla.
             bool? plegada = draftPlegadaLeida ? Columna.DraftPlegada : LeerAjustes().DraftPlegada;
             File.WriteAllText(FicheroAjustes, JsonSerializer.Serialize(new Ajustes(consejoActivo, tonoActual, primerUso, partidasVistas,
-                opinionPreguntada, opinionVeces, opinionRespondida, plegada, modoConsejo, carpetaInstalacion), JsonOpciones));
+                opinionPreguntada, opinionVeces, opinionRespondida, plegada, modoConsejo, carpetaInstalacion, webLee ?? LeerAjustes().WebLee), JsonOpciones));
             // Lo escrito aquí no es un cambio «de fuera».
             if (fechaAjustesVista is not null) fechaAjustesVista = FechaDeAjustes() ?? fechaAjustesVista;
         }

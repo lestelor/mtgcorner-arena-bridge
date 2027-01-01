@@ -72,6 +72,7 @@ internal static partial class Program
         // Taller: el historial de partidas leído del registro de Arena (se apunta, como haría el programa) y su resumen.
         if (args.Length > 0 && args[0] == "--probar-mano") return ProbarMano(args.Skip(1).ToArray());
         if (args.Length > 0 && args[0] == "--probar-historial") return ProbarHistorial();
+        if (args.Length > 0 && args[0] == "--probar-conexion") return ProbarConexion(int.TryParse(args.ElementAtOrDefault(1), out var segundos) ? segundos : 60);
         // Taller: los mazos recomendados de un formato, como los lee la ventana (de la web, o del fichero de MTGCORNER_RECOMENDADOS).
         if (args.Length > 0 && args[0] == "--probar-recomendados") return await ProbarRecomendados(args.ElementAtOrDefault(1) ?? "standard");
         // Taller: «--probar-constructor <fichero>» escribe ahí el paquete del último mazo visto, sin portapapeles ni navegador.
@@ -433,6 +434,8 @@ internal static partial class Program
         if (primerUso is null) { primerUso = DateTime.UtcNow; GuardarAjustes(); }
         // Lo que se cambie en la ventana del programa (el entrenador, cuándo hay consejo) se recoge sin reiniciar.
         _ = Task.Run(VigilarAjustesDeFuera);
+        // La página del constructor de mazos, abierta en este ordenador, puede pedir los mazos (ConexionWeb.cs).
+        EncenderConexionWeb();
 
         Columna.Autonomo = true;
         Columna.ConstructorAutonomo = ConstructorEnLaWeb;
@@ -1003,6 +1006,15 @@ internal static partial class Program
         ["pt"] = "/pt/construtor-de-baralhos", ["it"] = "/it/costruttore-di-mazzi", ["ja"] = "/ja/deck-builder", ["zh"] = "/zh/deck-builder",
     };
 
+    /// <summary>
+    /// La página del constructor, en el idioma del programa, con el nombre del
+    /// mazo detrás de «#arena=»: la página se lo pide al programa ella sola
+    /// (ConexionWeb.cs). Lo del portapapeles queda por si no puede. Lo de detrás
+    /// de # no sale del navegador: a nuestro servidor no le llega.
+    /// </summary>
+    private static string PaginaDelConstructor(string mazo) =>
+        Sitio + RUTA_CONSTRUCTOR.GetValueOrDefault(Textos.Idioma, "/deck-builder") + "#arena=" + Uri.EscapeDataString(mazo);
+
     /// <summary>Los cuatro comodines, del registro de Arena (los deja al iniciar sesión); null si no están.</summary>
     private static JsonObject? ComodinesDelRegistro()
     {
@@ -1143,7 +1155,7 @@ internal static partial class Program
         var json = paquete.ToJsonString(new System.Text.Json.JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
         var (_, copiado) = GuardarYCopiar("MTG Corner Arena.json", json, abrirCarpeta: false);
         if (!copiado) { Superposicion.MostrarSinEsperar(Textos.T("sup_titulo"), Textos.T("sup_constructor_no"), 12, avatar: FiguraEntrenador()); return; }
-        Abrir("https://mtgcorner.com" + RUTA_CONSTRUCTOR.GetValueOrDefault(Textos.Idioma, "/deck-builder") + "#arena");
+        Abrir(PaginaDelConstructor(m.Nombre));
         var aUna = (paquete["combos"]?["a_una_carta"] as JsonArray)?.Count ?? 0;
         Superposicion.MostrarSinEsperar(Textos.T("sup_titulo"),
             Textos.T(paquete["coleccion"] is null ? "sup_constructor_listo_sin" : "sup_constructor_listo", m.Nombre, aUna), 20, importante: true, avatar: FiguraEntrenador());

@@ -310,6 +310,8 @@ internal static partial class Asistente
     /// <summary>Las cartas con la casilla marcada: copiar y comprar van sólo con ellas.</summary>
     private static readonly HashSet<string> elegidas = new(StringComparer.OrdinalIgnoreCase);
     private static int desdeLinea, desdeCambio;
+    /// <summary>El cambio cuyas dos cartas se están viendo en grande, o -1.</summary>
+    private static int cambioAmpliado = -1;
     private static Dictionary<string, MazoLocal.Ficha> fichasMazo = new(StringComparer.OrdinalIgnoreCase);
     /// <summary>De la carta mirada: sus compañeras de combo (2, el combo está entero; 1, falta una carta) y de sinergia.</summary>
     private static readonly Dictionary<string, int> relCombo = new(), puntosCombo = new();
@@ -840,8 +842,7 @@ internal static partial class Asistente
         if (m.Propio && n == 0) botones.Add((Textos.T("mazo_borrar"), false, BorrarMazo));
         if (n > 0) botones.Add((Textos.T("mazo_copiar_elegidas", n), false, () => CopiarMazo(soloElegidas: true)));
         botones.Add((Textos.T("mazo_copiar"), false, () => CopiarMazo(soloElegidas: false)));
-        // También aquí, no sólo dentro del creador: «Mejorarlo» no copia nada y el usuario lo pulsaba esperando pegarlo en la web (2027-01-01).
-        if (Program.CasaConstructor) botones.Add((Textos.T("casa_op_mejorar"), false, Mejorar));
+        // Un solo «Mejorarlo» (el usuario, 2027-01-01: con el de la web al lado «es un poco duplicado»). La web se ofrece dentro.
         botones.Add((Textos.T("mazo_mejorar"), true, ACreador));
         FilaDeBotones(hdc, W, yBotones, altoBoton, botones.ToArray());
     }
@@ -1005,6 +1006,8 @@ internal static partial class Asistente
     private static Program.Propuesta? propuesta;
     private static bool[] aceptados = [];
     private static int[]? comodinesVistos;
+    /// <summary>Cuántos se dejan gastar de cada tipo (comunes, infrecuentes, raros, míticos). De salida, todos los que hay. Null: no se sabe cuántos hay.</summary>
+    private static int[]? comodinesTope;
 
     /// <summary>A las opciones del creador: con el mazo abierto, para mejorarlo; sin mazo, con la idea escrita.</summary>
     private static void ACreador()
@@ -1018,6 +1021,7 @@ internal static partial class Asistente
                 : Program.FORMATOS_DE_MAZO.FirstOrDefault(f => baja.Contains(f.Nombre.ToLowerInvariant()))?.Id ?? "standard";
         }
         comodinesVistos = deTaller ? [115, 86, 5, 7] : Program.CasaComodines();
+        comodinesTope = comodinesVistos?.ToArray();
         IrA(Paso.Creador);
     }
 
@@ -1041,13 +1045,13 @@ internal static partial class Asistente
         var cts = cancelarCreador = new CancellationTokenSource(TimeSpan.FromMinutes(6));
         progreso = Textos.T("creador_leyendo");
         lock (pensado) pensado.Clear();
-        var (indice, formato, comodines) = (abierto?.Indice ?? -1, creadorFormato, creadorComodines);
+        var (indice, formato, comodines, tope) = (abierto?.Indice ?? -1, creadorFormato, creadorComodines, comodinesTope?.ToArray());
         IrA(Paso.Pensando);
         if (deTaller) return;
         _ = Task.Run(async () =>
         {
             Program.Propuesta p;
-            try { p = await Program.CasaProponer(indice, formato, idea, comodines, t => { progreso = t; Publicar(() => { }); }, cts.Token, AlRazonar, nombre); }
+            try { p = await Program.CasaProponer(indice, formato, idea, comodines, t => { progreso = t; Publicar(() => { }); }, cts.Token, AlRazonar, nombre, tope); }
             catch (OperationCanceledException) { p = new Program.Propuesta(false, Textos.T("ia_error_red"), [], -1, [], false); }
             catch (ErrorIa e) { p = new Program.Propuesta(false, Textos.T(Ia.TextoDeError(e)), [], -1, [], false); }
             catch (Exception e) { p = new Program.Propuesta(false, e.Message, [], -1, [], false); }
@@ -1068,6 +1072,7 @@ internal static partial class Asistente
                     propuesta = p with { Dicho = Corto(p.Dicho, 240) + notas };
                     aceptados = Enumerable.Repeat(true, p.Cambios.Count).ToArray();
                     desdeCambio = 0;
+                    cambioAmpliado = -1;
                     IrA(Paso.Propuesta);
                 }
                 SetForegroundWindow(ventana);
@@ -1188,6 +1193,7 @@ internal static partial class Asistente
         aceptados = Enumerable.Repeat(true, cambios.Count).ToArray();
         if (aceptados.Length > 3) aceptados[3] = false;
         desdeCambio = 0;
+        cambioAmpliado = Environment.GetEnvironmentVariable("MTGCORNER_AMPLIADA") == "1" ? 0 : -1;   // el taller: las dos cartas en grande
         IrA(Paso.Propuesta);
     }
 
@@ -1219,10 +1225,12 @@ internal static partial class Asistente
         FillRect(hdc, ref rc, vivoC ? pCampoVivo : pCampo);
         Caja(hdc, bx + S(12), y + S(11), S(18), S(18), creadorComodines ? AMBAR : FONDO);
         if (creadorComodines) Escribir(hdc, fTitulo, SOBRE_AMBAR, "\u2713", bx + S(12), y + S(9), S(18), S(20), DT_CENTER | DT_SINGLELINE);
-        var rotulo = comodinesVistos is { } cv ? Textos.T("creador_comodines", cv[0], cv[1], cv[2], cv[3]) : Textos.T("creador_comodines_no");
+        var rotulo = Textos.T(comodinesVistos is null ? "creador_comodines_no" : creadorComodines ? "creador_comodines_tope" : "creador_comodines");
         Escribir(hdc, fTexto, TEXTO, rotulo, bx + S(42), y, bw - S(50), S(40), DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
         zonas.Add(new Zona(rc, () => { creadorComodines = !creadorComodines; Repintar(); }));
-        y += S(52);
+        y += S(46);
+        if (creadorComodines && comodinesVistos is { } hay && comodinesTope is { } tope) y = FilaDeTopes(hdc, bx, bw, y, hay, tope);
+        y += S(6);
         // Lo que se le quiera decir además.
         // Sin mazo de partida la idea lo es todo: su casilla, más alta, y debajo unos ejemplos. El nombre se pregunta al acabar.
         var altoIdea = abierto is null ? Math.Clamp(yBotones - S(12) - (y + S(22)), S(40), S(84)) : S(36);
@@ -1233,9 +1241,45 @@ internal static partial class Asistente
             Escribir(hdc, fPeque, Rgb(100, 116, 139), Textos.T("creador_ejemplos"), bx, y + S(22) + altoIdea + S(8), bw, S(40));
         var sinIa = Ia.Actual is null && !deTaller;
         var botones = new List<(string Rotulo, bool Principal, Action Pulsar)> { (Textos.T("as_atras"), false, () => { if (abierto is not null) IrA(Paso.Mazo); else IrA(creadorDesde); }) };
-        if (abierto is not null && Program.CasaConstructor) botones.Add((Textos.T("casa_op_mejorar"), false, Mejorar));
+        // La web, en una línea: allí vale cualquier IA, sin conectarla aquí, y la página se abre con el mazo ya puesto (ConexionWeb.cs).
+        if (abierto is not null && Program.CasaConstructor && y + S(22) + altoIdea + S(40) < yBotones)
+        {
+            var enWeb = new RECT { Left = bx, Top = yBotones - S(36), Right = bx + bw, Bottom = yBotones - S(8) };
+            Escribir(hdc, fPeque, zonas.Count == bajoRaton ? AMBAR : TEXTO, Textos.T("creador_en_la_web"), enWeb.Left, enWeb.Top, bw, enWeb.Bottom - enWeb.Top, DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+            zonas.Add(new Zona(enWeb, Mejorar));
+        }
         botones.Add((Textos.T(sinIa ? "creador_conectar" : "creador_pedir"), true, () => { if (sinIa) IrA(Paso.Bienvenida); else PedirPropuesta(); }));
         FilaDeBotones(hdc, W, yBotones, altoBoton, botones.ToArray());
+    }
+
+    /// <summary>
+    /// CUÁNTOS COMODINES DEJA GASTAR, DE CADA TIPO (el usuario, 2027-01-01:
+    /// «para que use menos de alguno y no gastar todos»): cuatro casillas con su
+    /// menos y su más, del más valioso al que menos. En el número, de todos a
+    /// ninguno y al revés. Nunca más de los que hay.
+    /// </summary>
+    private static int FilaDeTopes(IntPtr hdc, int bx, int bw, int y, int[] hay, int[] tope)
+    {
+        int alto = S(44), hueco = S(6), ancho = (bw - hueco * 3) / 4, lado = S(30);
+        for (var i = 3; i >= 0; i--)
+        {
+            var tipo = i;
+            var x = bx + (3 - i) * (ancho + hueco);
+            Caja(hdc, x, y, ancho, alto, CAMPO);
+            void Parte(string dice, int px, int pw, bool puede, Action pulsar)
+            {
+                var r = new RECT { Left = px, Top = y, Right = px + pw, Bottom = y + alto };
+                if (zonas.Count == bajoRaton) FillRect(hdc, ref r, pCampoVivo);
+                if (dice.Length > 0) Escribir(hdc, fTitulo, puede ? AMBAR : Rgb(100, 116, 139), dice, px, y, pw, alto, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+                zonas.Add(new Zona(r, () => { pulsar(); Repintar(); }));
+            }
+            Parte("\u2212", x, lado, tope[tipo] > 0, () => tope[tipo] = Math.Max(0, tope[tipo] - 1));
+            Parte("", x + lado, ancho - lado * 2, true, () => tope[tipo] = tope[tipo] > 0 ? 0 : hay[tipo]);
+            Parte("+", x + ancho - lado, lado, tope[tipo] < hay[tipo], () => tope[tipo] = Math.Min(hay[tipo], tope[tipo] + 1));
+            Escribir(hdc, fTitulo, TEXTO, tope[tipo].ToString(), x + lado, y + S(3), ancho - lado * 2, S(22), DT_CENTER | DT_SINGLELINE);
+            Escribir(hdc, fPeque, TENUE, Textos.T("rar_" + (tipo + 2)), x + lado, y + S(23), ancho - lado * 2, S(18), DT_CENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+        }
+        return y + alto;
     }
 
     /// <summary>Lo que la IA va pensando mientras prepara la propuesta, según llega (ver Ia.Preguntar, alRazonar).</summary>
@@ -1298,7 +1342,13 @@ internal static partial class Asistente
     private static void PintarPropuesta(IntPtr hdc, int bx, int bw, int y0, int yBotones, int altoBoton, int W)
     {
         if (propuesta is not { } p) { FilaDeBotones(hdc, W, yBotones, altoBoton, (Textos.T("as_atras"), false, () => IrA(Paso.Mazo))); return; }
-        var altoFila = S(54);
+        if (cambioAmpliado >= 0 && cambioAmpliado < p.Cambios.Count) { PintarCambioAmpliado(hdc, bx, bw, y0, yBotones, altoBoton, W, p.Cambios[cambioAmpliado]); return; }
+        // LAS DOS CARTAS DE CADA CAMBIO, EN PEQUEÑO (el usuario, 2027-01-01: «para ver cuál es la que quitas y la que pones...
+        // que el clic se haga en las miniaturas, y que se pueda seguir desactivando por separado»): la fila acepta o descarta
+        // el cambio y las miniaturas, encima, enseñan las cartas en grande. En una ventana muy baja, sólo la fila.
+        int altoMini = S(112), anchoMini = altoMini * 488 / 680, altoFila = S(54) + altoMini + S(10);
+        var conMinis = yBotones - S(10) - y0 >= altoFila;
+        if (conMinis) PedirImagenes(p.Cambios.SelectMany(x => new string?[] { x.Sale, x.Entra }), entera: true); else altoFila = S(54);
         var caben = Math.Max(1, (yBotones - S(10) - y0) / altoFila);
         desdeCambio = Math.Clamp(desdeCambio, 0, Math.Max(0, p.Cambios.Count - caben));
         var mitad = (bw - S(56)) / 2;
@@ -1322,12 +1372,51 @@ internal static partial class Asistente
             Escribir(hdc, fPeque, si ? TENUE : Rgb(71, 85, 105), c.PorQue, bx + S(46), y + S(27), bw - S(56), S(18), DT_SINGLELINE | DT_END_ELLIPSIS);
             var cual = i;
             zonas.Add(new Zona(r, () => { if (cual < aceptados.Length) aceptados[cual] = !aceptados[cual]; mensaje = ""; Repintar(); }));
+            if (!conMinis) continue;
+            // Detrás de la fila en la lista de zonas: donde coinciden, manda la miniatura.
+            Miniatura(c.Sale, bx + S(46));
+            Escribir(hdc, fTitulo, si ? AMBAR : Rgb(100, 116, 139), "\u2192", bx + S(46) + anchoMini, y + S(50), mitad - anchoMini, altoMini, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+            Miniatura(c.Entra, bx + S(46) + mitad);
+
+            void Miniatura(string carta, int x)
+            {
+                var ym = y + S(50);
+                if (zonas.Count == bajoRaton) Caja(hdc, x - S(3), ym - S(3), anchoMini + S(6), altoMini + S(6), AMBAR);
+                PintarCarta(hdc, carta, x, ym, anchoMini, altoMini);
+                zonas.Add(new Zona(new RECT { Left = x, Top = ym, Right = x + anchoMini, Bottom = ym + altoMini }, () => { cambioAmpliado = cual; mensaje = ""; Repintar(); }));
+            }
         }
         if (p.Cambios.Count > caben)
             Escribir(hdc, fPeque, TENUE, $"{Math.Min(p.Cambios.Count, desdeCambio + caben)} / {p.Cambios.Count}", bx, yBotones, S(120), altoBoton, DT_VCENTER | DT_SINGLELINE);
         FilaDeBotones(hdc, W, yBotones, altoBoton,
             (Textos.T("as_atras"), false, () => IrA(Paso.Mazo)),
             (Textos.T("creador_guardar", aceptados.Count(a => a)), true, GuardarPropuesta));
+    }
+
+    /// <summary>La foto de una carta o, mientras llega, su hueco con el nombre.</summary>
+    private static void PintarCarta(IntPtr hdc, string carta, int x, int y, int w, int h)
+    {
+        if (fotos.TryGetValue(carta, out var foto) && PintarImagen(hdc, foto, x, y, w, h, cubrir: false)) return;
+        Caja(hdc, x, y, w, h, FONDO);
+        Escribir(hdc, fPeque, TENUE, carta, x + S(6), y + S(6), w - S(12), h - S(12));
+    }
+
+    /// <summary>Un cambio en grande: la que sale a la izquierda y la que entra a la derecha. Con un clic en cualquier parte, Esc o «Atrás», se vuelve a la lista.</summary>
+    private static void PintarCambioAmpliado(IntPtr hdc, int bx, int bw, int y0, int yBotones, int altoBoton, int W, Program.CambioDeMazo c)
+    {
+        static void Cerrar() { cambioAmpliado = -1; Repintar(); }
+        int hueco = S(24), columna = (bw - hueco) / 2, yCarta = y0 + S(30);
+        var h = Math.Min(yBotones - S(14) - yCarta, columna * 680 / 488);
+        var w = h * 488 / 680;
+        for (var i = 0; i < 2; i++)
+        {
+            var x = bx + i * (columna + hueco) + (columna - w) / 2;
+            Escribir(hdc, fTitulo, i == 0 ? Rgb(252, 165, 165) : VERDE, (i == 0 ? "\u2212 " + c.Sale : "+ " + c.Entra), bx + i * (columna + hueco), y0, columna, S(24), DT_CENTER | DT_SINGLELINE | DT_END_ELLIPSIS);
+            PintarCarta(hdc, i == 0 ? c.Sale : c.Entra, x, yCarta, w, h);
+        }
+        Escribir(hdc, fTitulo, AMBAR, "\u2192", bx + columna - S(6), yCarta, hueco + S(12), h, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+        zonas.Add(new Zona(new RECT { Left = bx, Top = y0, Right = bx + bw, Bottom = yBotones - S(6) }, Cerrar));
+        FilaDeBotones(hdc, W, yBotones, altoBoton, (Textos.T("as_atras"), true, Cerrar));
     }
 
     // ── el recado de la columna: abrir un mazo ────────────────────────────

@@ -40,6 +40,62 @@ jobs:
           Copy-Item LICENSE dist/LICENCIA-GPLv3.txt
           Write-Host "$h  $([math]::Round((Get-Item dist/MtgCornerArenaCompanion.exe).Length / 1MB, 1)) MB"
 
+      # ConexionWeb.cs: se enciende de verdad y se le pregunta. Si contesta a quien no debe, o no contesta a la página, no se publica.
+      - name: Preguntarle como la página del constructor de mazos
+        shell: pwsh
+        timeout-minutes: 3
+        run: |
+          $datos = Join-Path $env:APPDATA "MtgCornerArenaBridge"
+          New-Item -ItemType Directory -Force $datos | Out-Null
+          '[{"nombre":"Prueba ñ & 100%","formato":"timeless","comandante":null,"cartas":[{"nombre":"Opt","n":4},{"nombre":"Island","n":56}],"creado":null}]' | Out-File -Encoding utf8NoBOM (Join-Path $datos "mazos-propios.json")
+          $programa = Start-Process dist/MtgCornerArenaCompanion.exe -ArgumentList "--probar-conexion","120" -PassThru
+          function Pedir($ruta, $cabeceras, $metodo = "GET") { Invoke-WebRequest "http://127.0.0.1:47615$ruta" -Method $metodo -Headers $cabeceras -SkipHttpErrorCheck -TimeoutSec 30 }
+          $pagina = @{ Origin = "https://mtgcorner.com" }
+          try {
+            $hola = $null
+            foreach ($intento in 1..60) { try { $hola = Pedir "/hola" $pagina; break } catch { Start-Sleep -Milliseconds 500 } }
+            if (-not $hola) { throw "no escucha" }
+            $d = $hola.Content | ConvertFrom-Json
+            if ($hola.StatusCode -ne 200 -or "$($hola.Headers['Access-Control-Allow-Origin'])" -ne "https://mtgcorner.com" -or -not $d.permitido -or $d.mazos[0].cartas -ne 60) { throw "hola: $($hola.StatusCode) $($hola.Content)" }
+            $nombre = [uri]::EscapeDataString($d.mazos[0].nombre)
+            $mazo = (Pedir "/mazo?nombre=$nombre&propio=1&coleccion=1&comodines=1" $pagina).Content | ConvertFrom-Json
+            if ($mazo.mazo.nombre -ne "Prueba ñ & 100%" -or $mazo.mazo.cartas.Count -ne 2 -or $mazo.formato -ne "timeless") { throw "mazo: $($mazo | ConvertTo-Json -Depth 5)" }
+            if ((Pedir "/mazo?nombre=no-existe" $pagina).StatusCode -ne 404) { throw "un mazo que no existe no da 404" }
+            if ((Pedir "/hola" $pagina "OPTIONS").StatusCode -ne 204) { throw "la consulta previa no da 204" }
+            foreach ($otro in @{}, @{ Origin = "https://otra.example" }, @{ Origin = "https://mtgcorner.com.otra.example" }, @{ Origin = "https://mtgcorner.com"; Host = "otra.example" }) {
+              $r = Pedir "/hola" $otro
+              if ($r.StatusCode -ne 403 -or $r.RawContentLength -ne 0 -or $r.Headers['Access-Control-Allow-Origin']) { throw "contesta a quien no debe: $($otro | ConvertTo-Json -Compress) $($r.StatusCode)" }
+            }
+            '{"consejo":false,"webLee":false}' | Out-File -Encoding utf8NoBOM (Join-Path $datos "ajustes.json")
+            $no = (Pedir "/mazo?nombre=$nombre" $pagina).Content | ConvertFrom-Json
+            if ($no.permitido -ne $false -or $no.mazo) { throw "apagada en Opciones y aun así contesta" }
+            Write-Host "La conexión contesta a la página y a nadie más."
+          } finally { Stop-Process -Id $programa.Id -Force -ErrorAction SilentlyContinue; Remove-Item -Recurse -Force $datos -ErrorAction SilentlyContinue }
+
+      # Las pantallas tocadas, dibujadas a un fichero sin abrir ninguna ventana (MTGCORNER_CAPTURA). Mirarlas no frena la publicación.
+      - name: Fotografiar las pantallas
+        shell: pwsh
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          $datos = Join-Path $env:APPDATA "MtgCornerArenaBridge"
+          New-Item -ItemType Directory -Force $datos, pantallas | Out-Null
+          '[{"nombre":"Muldrotha","formato":"brawl","comandante":"Muldrotha, the Gravetide","cartas":[{"nombre":"Muldrotha, the Gravetide","n":1},{"nombre":"Sheoldred, the Apocalypse","n":1},{"nombre":"Counterspell","n":1},{"nombre":"Growth Spiral","n":1},{"nombre":"Duress","n":1},{"nombre":"Opt","n":1},{"nombre":"Llanowar Elves","n":1},{"nombre":"Forest","n":31},{"nombre":"Island","n":31},{"nombre":"Swamp","n":31}],"creado":null}]' | Out-File -Encoding utf8NoBOM (Join-Path $datos "mazos-propios.json")
+          foreach ($t in @("Mazo", ""), @("Opciones", ""), @("Creador", ""), @("Propuesta", ""), @("Propuesta", "1")) {
+            $env:MTGCORNER_AMPLIADA = $t[1]
+            $env:MTGCORNER_CAPTURA = Join-Path (Get-Location) "pantallas/$($t[0])$($t[1]).png"
+            $p = Start-Process dist/MtgCornerArenaCompanion.exe -ArgumentList "--probar-asistente",$t[0] -PassThru
+            if (-not $p.WaitForExit(40000)) { Stop-Process -Id $p.Id -Force; Write-Host "$($t[0]): no acabó" }
+          }
+          Get-ChildItem pantallas | ForEach-Object { Write-Host "$($_.Name) $($_.Length)" }
+
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: pantallas
+          path: pantallas
+          retention-days: 7
+
       - name: Publicar en el release "companion"
         shell: pwsh
         env:

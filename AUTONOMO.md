@@ -482,3 +482,35 @@ a la IA. Taller: `--probar-mano grp,grp,… [mulligans]`.
 - "Cambiar nombre" en la ficha de los mazos del programa (`CasaRenombrar`). Los de Arena se llaman como en el juego.
 - La casilla del nombre ya no está en el creador: se preguntaría dos veces.
 - "Mejorarlo en la web" está también en la ficha del mazo, no sólo dentro del creador.
+
+## 2.2.0 (2027-01-01): la web se trae los mazos sola
+
+El dueño: "¿se te ocurre algo más fácil, como sincronizar con la web? ¿y que el usuario desde la web pueda seleccionar el
+mazo?". Con el programa abierto, el constructor de mtgcorner.com enseña los mazos y se trae el elegido, con la colección
+y los comodines si se dejan marcados. Está en `ConexionWeb.cs`, y la parte de la web en `lib/companion.ts`.
+
+- **Cómo.** El programa escucha en `127.0.0.1`, puertas 47615, 38472 y 29351 (la primera libre). Lo hacen el residente y
+  la ventana, por turnos (mutex `Local\MtgCornerArenaConexionWeb`). Del programa al navegador, sin salir del ordenador.
+- **`GET /hola`**: versión, `permitido`, `arena` (si el juego está en el ordenador) y los mazos (nombre, cuántas cartas,
+  formato, `propio`).
+- **`GET /mazo?nombre=…&propio=1&coleccion=1&comodines=1`**: el paquete `mtgcorner_arena` 1 con lo pedido. Sin
+  `nombre`, sólo la colección y los comodines, para un mazo nuevo. No lleva combos: los busca la web.
+- **A quién contesta.** Sólo si `Origin` es mtgcorner.com (o `MTGCORNER_SITIO`) y `Host` es 127.0.0.1 o localhost. A lo
+  demás, 403 vacío. Sólo lectura. Se apaga en Opciones (`webLee` en ajustes.json, encendida de salida) y se mira en
+  cada petición. Además el navegador pide permiso la primera vez.
+- **La colección** es la de `ColeccionDeCasa`: la de Arena si está abierto o la última guardada, sin pedir
+  administrador, porque el aviso de Windows saldría por sorpresa encima del navegador.
+- **"Mejorarlo en la web"** abre la página con `#arena=<nombre>` y la página lo pide. El portapapeles sigue llevándolo
+  por si no puede. OJO: la web que entiende `#arena=` tiene que estar publicada antes que esta versión.
+- **Un solo "Mejorarlo"** en la ficha del mazo. Tener al lado el de la web confundía ("es un poco duplicado"). Dentro, una
+  línea ofrece la web, que sirve sobre todo a quien no ha conectado una IA en el programa.
+- **Cuántos comodines gastar de cada tipo** (`FilaDeTopes`): menos y más, y pulsando el número, de todos a ninguno. Es el
+  tope que comprueban `CasaProponer` y `MontarMazoEntero`. Si no se sabe cuántos hay, no hay tope (antes contaba cero y
+  descartaba todo lo que no se tuviera).
+- **Las cartas de cada cambio propuesto**, en pequeño debajo de su fila: pulsando una se ven las dos en grande, la que sale
+  y la que entra. La fila sigue aceptando o descartando el cambio. Taller: `--probar-asistente Propuesta` y, en grande,
+  con `MTGCORNER_AMPLIADA=1`.
+- La acción de GitHub deja como artefacto "pantallas" las fotos de las pantallas tocadas (con `MTGCORNER_CAPTURA`),
+  para verlas sin tener el SDK ni ejecutar el programa.
+- Taller: `--probar-conexion <segundos>`. La acción de GitHub la usa en cada compilación: pregunta como la página, como
+  otra web y con la opción apagada, y si algo no cuadra no publica.

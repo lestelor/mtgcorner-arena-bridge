@@ -201,6 +201,29 @@ internal static partial class Program
     internal static IReadOnlyList<MazoDeCasa> CasaMazos()
     {
         mazosVistos = null;
+        var lista = MazosJuntos(MazosVistos().ToList());
+        mazosDeCasa = lista;
+        var extra = Extra(lista.SelectMany(m => m.Cartas).Select(c => c.Grp));
+        return lista.Select(m => new MazoDeCasa(m.Nombre, m.Cartas.Sum(c => c.N), m.Propio, FormatoDe(m, extra), CaraDe(m, extra))).ToList();
+    }
+
+    /// <summary>
+    /// Los vistos en Arena, leídos del fichero sin tocar la lista que llevan el
+    /// residente y la ventana: se pide desde otro hilo (ConexionWeb.cs).
+    /// </summary>
+    private static List<MazoRecordado> MazosVistosDelDisco()
+    {
+        List<MazoRecordado>? vistos = null;
+        try { vistos = JsonSerializer.Deserialize<List<MazoRecordado>>(File.ReadAllText(FicheroMazosVistos), JsonOpciones)?.Where(v => v is { Nombre.Length: > 0, Cartas.Length: > 0 }).ToList(); }
+        catch { /* sin fichero todavía */ }
+        vistos ??= [];
+        if (LeerMazoRecordado() is { } r && !vistos.Any(v => v.Nombre == r.Nombre)) vistos.Add(r);
+        return vistos;
+    }
+
+    /// <summary>Los propios y, detrás, los de Arena, con sus cartas por nombre.</summary>
+    private static List<MazoUnido> MazosJuntos(List<MazoRecordado> deArena)
+    {
         var lista = new List<MazoUnido>();
         try
         {
@@ -208,7 +231,6 @@ internal static partial class Program
                 lista.Add(new MazoUnido(p.Nombre, true, p.Cartas.Where(c => c is { Nombre.Length: > 0, N: > 0 })
                     .Select(c => (CartaPorNombre(c.Nombre)?.Grp ?? 0, c.Nombre, c.N)).ToArray(), p.Formato, p.Comandante));
             var notas = LeerNotas();
-            var deArena = MazosVistos().ToList();
             var nombres = BaseArena.Nombres(deArena.SelectMany(m => m.Cartas).Select(c => c.Grp).Where(g => g > 0));
             foreach (var m in deArena)
             {
@@ -217,9 +239,7 @@ internal static partial class Program
             }
         }
         catch { /* con lo que haya */ }
-        mazosDeCasa = lista;
-        var extra = Extra(lista.SelectMany(m => m.Cartas).Select(c => c.Grp));
-        return lista.Select(m => new MazoDeCasa(m.Nombre, m.Cartas.Sum(c => c.N), m.Propio, FormatoDe(m, extra), CaraDe(m, extra))).ToList();
+        return lista;
     }
 
     private static MazoUnido? MazoDeCasaEn(int indice) => indice >= 0 && indice < mazosDeCasa.Count ? mazosDeCasa[indice] : null;
@@ -765,8 +785,9 @@ internal static partial class Program
     /// valen en el formato (Scryfall), caben en la identidad del comandante y,
     /// si no se quieren gastar comodines, ya se tienen.
     /// </summary>
+    /// <param name="tope">Cuántos comodines deja gastar de cada tipo, de comunes a míticos. Sin decirlo, los que haya; si no se sabe cuántos hay, sin tope.</param>
     internal static async Task<Propuesta> CasaProponer(int indice, string formatoId, string idea, bool conComodines, Action<string> progreso, CancellationToken ct,
-        Action<string>? razonar = null, string? nombre = null)
+        Action<string>? razonar = null, string? nombre = null, int[]? tope = null)
     {
         static Propuesta Mal(string porque) => new(false, porque, [], -1, [], false);
         if (Ia.Actual is null) return Mal(Textos.T("creador_sin_ia"));
@@ -786,7 +807,8 @@ internal static partial class Program
 
         progreso(Textos.T("creador_leyendo"));
         var tengo = await ColeccionDeCasa();
-        var comodines = CasaComodines() ?? [0, 0, 0, 0];
+        var suyos = tope ?? CasaComodines();
+        var comodines = suyos ?? [999, 999, 999, 999];
 
         var casi = new List<MazoLocal.ComboDelMazo>();
         if (mazo is not null && !crear)
@@ -865,7 +887,9 @@ internal static partial class Program
         {
             p.AppendLine(crear ? "CARDS THE PLAYER OWNS (build mostly from these; basic lands are unlimited):" : "CARDS THE PLAYER OWNS AND ARE NOT IN THE DECK (pick from these first):");
             p.AppendLine(string.Join("; ", bolsa.Select(x => x.Nombre)));
-            p.AppendLine(conComodines
+            p.AppendLine(conComodines && suyos is null
+                ? "The player may craft some cards that are not owned, but it is not known how many wildcards there are: prefer owned cards and craft only where it clearly matters."
+                : conComodines
                 ? $"WILDCARDS the player can spend on cards not owned: {comodines[3]} mythic, {comodines[2]} rare, {comodines[1]} uncommon, {comodines[0]} common. Spend them only where it clearly matters."
                 : "The player will NOT spend wildcards: use ONLY owned cards and basic lands.");
         }

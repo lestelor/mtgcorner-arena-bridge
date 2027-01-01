@@ -2739,25 +2739,25 @@ internal static class Textos
         ],
         ["sup_constructor_listo"] =
         [
-            "Ready and copied: “{0}”, your wildcards and your collection. The deck builder is opening in your browser: press Ctrl+V on the page. Combos one card away: {1}.",
-            "Listo y copiado: «{0}», tus comodines y tu colección. El creador de mazos se está abriendo en tu navegador: pulsa Ctrl+V en la página. Combos a una carta: {1}.",
-            "Fertig und kopiert: „{0}“, deine Wildcards und deine Sammlung. Der Deckbauer öffnet sich im Browser: Drücke dort Strg+V. Kombos, denen eine Karte fehlt: {1}.",
-            "Prêt et copié : « {0} », tes jokers et ta collection. Le créateur de decks s'ouvre dans ton navigateur : appuie sur Ctrl+V sur la page. Combos à une carte près : {1}.",
-            "Pronto e copiado: «{0}», os teus wildcards e a tua coleção. O criador de baralhos está a abrir no navegador: carrega em Ctrl+V na página. Combos a uma carta: {1}.",
-            "Pronto e copiato: «{0}», i tuoi jolly e la tua collezione. Il creatore di mazzi si sta aprendo nel browser: premi Ctrl+V sulla pagina. Combo a una carta: {1}.",
-            "準備完了、コピーしました：「{0}」、ワイルドカード、コレクション。ブラウザーでデッキビルダーが開きます。ページ上で Ctrl+V を押してください。あと1枚で揃うコンボ：{1}。",
-            "已准备并复制：“{0}”、你的万用牌和收藏。组牌器正在浏览器中打开：在页面上按 Ctrl+V。只差一张牌的组合技：{1}。",
+            "Ready and copied: “{0}”, your wildcards and your collection. The deck builder is opening in your browser with your deck. If it doesn't load by itself, press Ctrl+V there. Combos one card away: {1}.",
+            "Listo y copiado: «{0}», tus comodines y tu colección. El creador de mazos se está abriendo en tu navegador con tu mazo. Si no aparece solo, pulsa allí Ctrl+V. Combos a una carta: {1}.",
+            "Fertig und kopiert: „{0}“, deine Wildcards und deine Sammlung. Der Deckbauer öffnet sich im Browser mit deinem Deck. Falls es nicht von selbst erscheint, drücke dort Strg+V. Kombos, denen eine Karte fehlt: {1}.",
+            "Prêt et copié : « {0} », tes jokers et ta collection. Le créateur de decks s'ouvre dans ton navigateur avec ton deck. S'il n'apparaît pas tout seul, appuie sur Ctrl+V sur la page. Combos à une carte près : {1}.",
+            "Pronto e copiado: «{0}», os teus wildcards e a tua coleção. O criador de baralhos está a abrir no navegador com o teu baralho. Se não aparecer sozinho, carrega em Ctrl+V na página. Combos a uma carta: {1}.",
+            "Pronto e copiato: «{0}», i tuoi jolly e la tua collezione. Il creatore di mazzi si sta aprendo nel browser con il tuo mazzo. Se non compare da solo, premi Ctrl+V sulla pagina. Combo a una carta: {1}.",
+            "準備完了、コピーしました：「{0}」、ワイルドカード、コレクション。ブラウザーでデッキビルダーが開き、デッキも読み込まれます。表示されないときは、ページ上で Ctrl+V を押してください。あと1枚で揃うコンボ：{1}。",
+            "已准备并复制：“{0}”、你的万用牌和收藏。组牌器正在浏览器中打开，并会载入你的套牌。如果没有自动出现，请在页面上按 Ctrl+V。只差一张牌的组合技：{1}。",
         ],
         ["sup_constructor_listo_sin"] =
         [
-            "Ready and copied: “{0}” and your wildcards. Your collection could not be read (open MTG Arena and try again to include it). The deck builder is opening in your browser: press Ctrl+V on the page. Combos one card away: {1}.",
-            "Listo y copiado: «{0}» y tus comodines. Tu colección no se ha podido leer (abre MTG Arena y vuelve a intentarlo para incluirla). El creador de mazos se está abriendo en tu navegador: pulsa Ctrl+V en la página. Combos a una carta: {1}.",
-            "Fertig und kopiert: „{0}“ und deine Wildcards. Deine Sammlung konnte nicht gelesen werden (öffne MTG Arena und versuch es noch einmal). Der Deckbauer öffnet sich im Browser: Drücke dort Strg+V. Kombos, denen eine Karte fehlt: {1}.",
-            "Prêt et copié : « {0} » et tes jokers. Ta collection n'a pas pu être lue (ouvre MTG Arena et réessaie pour l'inclure). Le créateur de decks s'ouvre dans ton navigateur : appuie sur Ctrl+V sur la page. Combos à une carte près : {1}.",
-            "Pronto e copiado: «{0}» e os teus wildcards. Não foi possível ler a tua coleção (abre o MTG Arena e tenta outra vez para a incluir). O criador de baralhos está a abrir no navegador: carrega em Ctrl+V na página. Combos a uma carta: {1}.",
-            "Pronto e copiato: «{0}» e i tuoi jolly. Non è stato possibile leggere la tua collezione (apri MTG Arena e riprova per includerla). Il creatore di mazzi si sta aprendo nel browser: premi Ctrl+V sulla pagina. Combo a una carta: {1}.",
-            "準備完了、コピーしました：「{0}」とワイルドカード。コレクションは読み取れませんでした（MTG Arena を開いてもう一度試すと含められます）。ブラウザーでデッキビルダーが開きます。ページ上で Ctrl+V を押してください。あと1枚で揃うコンボ：{1}。",
-            "已准备并复制：“{0}”和你的万用牌。无法读取你的收藏（打开 MTG Arena 后重试即可包含）。组牌器正在浏览器中打开：在页面上按 Ctrl+V。只差一张牌的组合技：{1}。",
+            "Ready and copied: “{0}” and your wildcards. Your collection could not be read (open MTG Arena and try again to include it). The deck builder is opening in your browser with your deck. If it doesn't load by itself, press Ctrl+V there. Combos one card away: {1}.",
+            "Listo y copiado: «{0}» y tus comodines. Tu colección no se ha podido leer (abre MTG Arena y vuelve a intentarlo para incluirla). El creador de mazos se está abriendo en tu navegador con tu mazo. Si no aparece solo, pulsa allí Ctrl+V. Combos a una carta: {1}.",
+            "Fertig und kopiert: „{0}“ und deine Wildcards. Deine Sammlung konnte nicht gelesen werden (öffne MTG Arena und versuch es noch einmal). Der Deckbauer öffnet sich im Browser mit deinem Deck. Falls es nicht von selbst erscheint, drücke dort Strg+V. Kombos, denen eine Karte fehlt: {1}.",
+            "Prêt et copié : « {0} » et tes jokers. Ta collection n'a pas pu être lue (ouvre MTG Arena et réessaie pour l'inclure). Le créateur de decks s'ouvre dans ton navigateur avec ton deck. S'il n'apparaît pas tout seul, appuie sur Ctrl+V sur la page. Combos à une carte près : {1}.",
+            "Pronto e copiado: «{0}» e os teus wildcards. Não foi possível ler a tua coleção (abre o MTG Arena e tenta outra vez para a incluir). O criador de baralhos está a abrir no navegador com o teu baralho. Se não aparecer sozinho, carrega em Ctrl+V na página. Combos a uma carta: {1}.",
+            "Pronto e copiato: «{0}» e i tuoi jolly. Non è stato possibile leggere la tua collezione (apri MTG Arena e riprova per includerla). Il creatore di mazzi si sta aprendo nel browser con il tuo mazzo. Se non compare da solo, premi Ctrl+V sulla pagina. Combo a una carta: {1}.",
+            "準備完了、コピーしました：「{0}」とワイルドカード。コレクションは読み取れませんでした（MTG Arena を開いてもう一度試すと含められます）。ブラウザーでデッキビルダーが開き、デッキも読み込まれます。表示されないときは、ページ上で Ctrl+V を押してください。あと1枚で揃うコンボ：{1}。",
+            "已准备并复制：“{0}”和你的万用牌。无法读取你的收藏（打开 MTG Arena 后重试即可包含）。组牌器正在浏览器中打开，并会载入你的套牌。如果没有自动出现，请在页面上按 Ctrl+V。只差一张牌的组合技：{1}。",
         ],
         ["sup_constructor_no"] =
         [
@@ -3050,11 +3050,6 @@ internal static class Textos
             "I've opened {0} in your browser with the whole list.", "He abierto {0} en tu navegador con la lista entera.", "Ich habe {0} mit der ganzen Liste in deinem Browser geöffnet.", "J'ai ouvert {0} dans ton navigateur avec toute la liste.",
             "Abri {0} no teu navegador com a lista inteira.", "Ho aperto {0} nel tuo browser con tutta la lista.", "{0} をブラウザーで開き、リスト全体を渡しました。", "已在浏览器中打开 {0}，并带上了整份列表。",
         ],
-        ["casa_op_mejorar"] =
-        [
-            "Improve it on the web", "Mejorarlo en la web", "Im Web verbessern", "L'améliorer sur le site",
-            "Melhorá-lo no site", "Miglioralo sul sito", "ウェブで改良する", "在网站上改进",
-        ],
         ["casa_op_mejorar_sub"] =
         [
             "With your collection, your wildcards and its one-card-away combos", "Con tu colección, tus comodines y sus combos a una carta", "Mit deiner Sammlung, deinen Jokern und seinen Combos mit einer fehlenden Karte", "Avec ta collection, tes jokers et ses combos à une carte",
@@ -3062,8 +3057,10 @@ internal static class Textos
         ],
         ["casa_mejorar_listo"] =
         [
-            "Copied. On the page I just opened, press Ctrl+V.", "Copiado. En la página que acabo de abrir, pulsa Ctrl+V.", "Kopiert. Drücke auf der Seite, die ich gerade geöffnet habe, Strg+V.", "Copié. Sur la page que je viens d'ouvrir, appuie sur Ctrl+V.",
-            "Copiado. Na página que acabei de abrir, carrega em Ctrl+V.", "Copiato. Nella pagina che ho appena aperto, premi Ctrl+V.", "コピーしました。今開いたページで Ctrl+V を押してください。", "已复制。在我刚打开的页面按 Ctrl+V。",
+            "I just opened the page with your deck. If it doesn't load by itself, press Ctrl+V there.", "Acabo de abrir la página con tu mazo. Si no aparece solo, pulsa allí Ctrl+V.",
+            "Ich habe die Seite mit deinem Deck geöffnet. Falls es nicht von selbst erscheint, drücke dort Strg+V.", "Je viens d'ouvrir la page avec ton deck. S'il n'apparaît pas tout seul, appuie sur Ctrl+V sur la page.",
+            "Acabei de abrir a página com o teu baralho. Se não aparecer sozinho, carrega em Ctrl+V na página.", "Ho appena aperto la pagina con il tuo mazzo. Se non compare da solo, premi Ctrl+V sulla pagina.",
+            "デッキを読み込んだページを開きました。表示されないときは、ページ上で Ctrl+V を押してください。", "我刚打开了载入你套牌的页面。如果没有自动出现，请在页面上按 Ctrl+V。",
         ],
         ["casa_combos"] =
         [
@@ -3194,6 +3191,11 @@ internal static class Textos
         [
             "These are my settings. Whatever you change applies right away, in the game too.", "Estos son mis ajustes. Lo que cambies se aplica al momento, también en el juego.", "Das sind meine Einstellungen. Was du änderst, gilt sofort, auch im Spiel.", "Voici mes réglages. Ce que tu changes s'applique tout de suite, en jeu aussi.",
             "Estas são as minhas definições. O que mudares aplica-se de imediato, também no jogo.", "Queste sono le mie impostazioni. Quello che cambi vale subito, anche in gioco.", "これが私の設定です。変更はすぐに、ゲーム内にも反映されます。", "这些是我的设置。你的更改会立即生效，在游戏里也一样。",
+        ],
+        ["casa_web_lee"] =
+        [
+            "Let mtgcorner.com read my decks on this computer", "Dejar que mtgcorner.com lea mis mazos en este ordenador", "mtgcorner.com darf meine Decks auf diesem Computer lesen", "Laisser mtgcorner.com lire mes decks sur cet ordinateur",
+            "Deixar o mtgcorner.com ler os meus baralhos neste computador", "Lascia che mtgcorner.com legga i miei mazzi su questo computer", "このパソコンで mtgcorner.com にデッキを見せる", "允许 mtgcorner.com 读取这台电脑上的套牌",
         ],
         ["casa_escritorio"] =
         [
@@ -3547,8 +3549,18 @@ internal static class Textos
         ],
         ["creador_comodines"] =
         [
-            "It may spend my wildcards ({2} rare, {3} mythic, {1} uncommon, {0} common)", "Puede gastar mis comodines ({2} raros, {3} míticos, {1} infrecuentes, {0} comunes)", "Darf meine Joker ausgeben ({2} selten, {3} sagenhaft, {1} ungewöhnlich, {0} häufig)", "Peut dépenser mes jokers ({2} rares, {3} mythiques, {1} peu communs, {0} communs)",
-            "Pode gastar os meus curingas ({2} raros, {3} míticos, {1} incomuns, {0} comuns)", "Può spendere i miei jolly ({2} rari, {3} mitici, {1} non comuni, {0} comuni)", "ワイルドカードを使ってよい（レア {2}、神話レア {3}、アンコモン {1}、コモン {0}）", "可以使用我的万用牌（稀有 {2}、秘稀 {3}、非普通 {1}、普通 {0}）",
+            "It may spend my wildcards", "Puede gastar mis comodines", "Darf meine Joker ausgeben", "Peut dépenser mes jokers",
+            "Pode gastar os meus curingas", "Può spendere i miei jolly", "ワイルドカードを使ってよい", "可以使用我的万用牌",
+        ],
+        ["creador_comodines_tope"] =
+        [
+            "It may spend wildcards, up to these:", "Puede gastar comodines, como mucho estos:", "Darf Joker ausgeben, höchstens so viele:", "Peut dépenser des jokers, au maximum :",
+            "Pode gastar curingas, no máximo estes:", "Può spendere jolly, al massimo questi:", "使ってよいワイルドカードの上限：", "可以使用万用牌，最多：",
+        ],
+        ["creador_en_la_web"] =
+        [
+            "Rather do it on the web, with any AI? Open the page with this deck ›", "¿Prefieres hacerlo en la web, con cualquier IA? Abre la página con este mazo ›", "Lieber im Web, mit einer beliebigen KI? Öffne die Seite mit diesem Deck ›", "Tu préfères le faire sur le site, avec n'importe quelle IA ? Ouvre la page avec ce deck ›",
+            "Preferes fazê-lo no site, com qualquer IA? Abre a página com este baralho ›", "Preferisci farlo sul sito, con qualsiasi IA? Apri la pagina con questo mazzo ›", "ウェブで好きな AI を使いますか？ このデッキでページを開く ›", "想在网站上用任意 AI 来做？用这副套牌打开页面 ›",
         ],
         ["creador_comodines_no"] =
         [
