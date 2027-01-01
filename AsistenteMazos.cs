@@ -1365,10 +1365,10 @@ internal static partial class Asistente
             if (si) Escribir(hdc, fTitulo, SOBRE_AMBAR, "\u2713", bx + S(16), y + S(14), S(18), S(20), DT_CENTER | DT_SINGLELINE);
             // Arriba, la que sale y la que entra; debajo, por qué.
             var comodin = c.LaTengo ? "" : Textos.T("creador_comodin", Textos.T("rar_" + c.Rareza));
-            var anchoComodin = comodin.Length > 0 ? AnchoDe(hdc, fNombre, comodin.ToUpperInvariant()) + S(14) : 0;
+            var anchoComodin = comodin.Length > 0 ? AnchoDe(hdc, fNombre, comodin.ToUpperInvariant()) + S(22) : 0;
             Escribir(hdc, fBoton, si ? Rgb(252, 165, 165) : Rgb(100, 116, 139), "\u2212 " + c.Sale, bx + S(46), y + S(4), mitad - S(8), S(22), DT_SINGLELINE | DT_END_ELLIPSIS);
             Escribir(hdc, fBoton, si ? VERDE : Rgb(100, 116, 139), "+ " + c.Entra, bx + S(46) + mitad, y + S(4), mitad - anchoComodin, S(22), DT_SINGLELINE | DT_END_ELLIPSIS);
-            if (comodin.Length > 0) Escribir(hdc, fNombre, AMBAR, comodin.ToUpperInvariant(), bx + bw - anchoComodin - S(4), y + S(6), anchoComodin, S(18), DT_SINGLELINE | DT_RIGHT);
+            if (comodin.Length > 0) Escribir(hdc, fNombre, AMBAR, comodin.ToUpperInvariant(), bx + bw - anchoComodin - S(12), y + S(6), anchoComodin, S(18), DT_SINGLELINE | DT_RIGHT);
             Escribir(hdc, fPeque, si ? TENUE : Rgb(71, 85, 105), c.PorQue, bx + S(46), y + S(27), bw - S(56), S(18), DT_SINGLELINE | DT_END_ELLIPSIS);
             var cual = i;
             zonas.Add(new Zona(r, () => { if (cual < aceptados.Length) aceptados[cual] = !aceptados[cual]; mensaje = ""; Repintar(); }));
@@ -1405,6 +1405,7 @@ internal static partial class Asistente
     private static void PintarCambioAmpliado(IntPtr hdc, int bx, int bw, int y0, int yBotones, int altoBoton, int W, Program.CambioDeMazo c)
     {
         static void Cerrar() { cambioAmpliado = -1; Repintar(); }
+        PedirImagenes([c.Sale, c.Entra], entera: true);
         int hueco = S(24), columna = (bw - hueco) / 2, yCarta = y0 + S(30);
         var h = Math.Min(yBotones - S(14) - yCarta, columna * 680 / 488);
         var w = h * 488 / 680;
