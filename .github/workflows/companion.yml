@@ -80,8 +80,11 @@ jobs:
         run: |
           $datos = Join-Path $env:APPDATA "MtgCornerArenaBridge"
           New-Item -ItemType Directory -Force $datos, pantallas | Out-Null
-          '[{"nombre":"Muldrotha","formato":"brawl","comandante":"Muldrotha, the Gravetide","cartas":[{"nombre":"Muldrotha, the Gravetide","n":1},{"nombre":"Sheoldred, the Apocalypse","n":1},{"nombre":"Counterspell","n":1},{"nombre":"Growth Spiral","n":1},{"nombre":"Duress","n":1},{"nombre":"Opt","n":1},{"nombre":"Llanowar Elves","n":1},{"nombre":"Forest","n":31},{"nombre":"Island","n":31},{"nombre":"Swamp","n":31}],"creado":null}]' | Out-File -Encoding utf8NoBOM (Join-Path $datos "mazos-propios.json")
+          # La ficha, con un mazo que se jugaría; lo demás, con el que tiene preparados sus cambios de ejemplo.
+          $ficha = '[{"nombre":"Heliod Company","formato":"historic","comandante":null,"cartas":[{"nombre":"Soul Warden","n":4},{"nombre":"Gilded Goose","n":4},{"nombre":"Prosperous Innkeeper","n":4},{"nombre":"Ajani''s Pridemate","n":4},{"nombre":"Conclave Mentor","n":2},{"nombre":"Voice of the Blessed","n":4},{"nombre":"Heliod, Sun-Crowned","n":4},{"nombre":"Skyclave Apparition","n":3},{"nombre":"Scurry Oak","n":4},{"nombre":"Collected Company","n":4},{"nombre":"Temple Garden","n":4},{"nombre":"Sunpetal Grove","n":4},{"nombre":"Branchloft Pathway","n":4},{"nombre":"Castle Ardenvale","n":1},{"nombre":"Forest","n":5},{"nombre":"Plains","n":5}],"creado":null}]'
+          $resto = '[{"nombre":"Muldrotha","formato":"brawl","comandante":"Muldrotha, the Gravetide","cartas":[{"nombre":"Muldrotha, the Gravetide","n":1},{"nombre":"Sheoldred, the Apocalypse","n":1},{"nombre":"Counterspell","n":1},{"nombre":"Growth Spiral","n":1},{"nombre":"Duress","n":1},{"nombre":"Opt","n":1},{"nombre":"Llanowar Elves","n":1},{"nombre":"Forest","n":31},{"nombre":"Island","n":31},{"nombre":"Swamp","n":31}],"creado":null}]'
           foreach ($t in @("Mazo", ""), @("Opciones", ""), @("Creador", ""), @("Propuesta", ""), @("Propuesta", "1")) {
+            $(if ($t[0] -eq "Mazo") { $ficha } else { $resto }) | Out-File -Encoding utf8NoBOM (Join-Path $datos "mazos-propios.json")
             $env:MTGCORNER_AMPLIADA = $t[1]
             $env:MTGCORNER_CAPTURA = Join-Path (Get-Location) "pantallas/$($t[0])$($t[1]).png"
             $p = Start-Process dist/MtgCornerArenaCompanion.exe -ArgumentList "--probar-asistente",$t[0] -PassThru
