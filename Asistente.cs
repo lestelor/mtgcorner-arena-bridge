@@ -148,7 +148,9 @@ internal static partial class Asistente
         // Un mazo nuevo (pegado o de una idea) y el creador con la IA de cada uno (AsistenteMazos.cs).
         Nuevo, Pegar, Creador, Pensando, Propuesta, Nombre,
         // El historial de partidas y los mazos recomendados (AsistenteHistorial.cs).
-        Historial, Recomendados }
+        Historial, Recomendados,
+        // «¿Qué mejorarías?» (AsistenteSugerencias.cs).
+        Sugerir }
 
     private sealed record Zona(RECT R, Action AlPulsar);
 
@@ -257,7 +259,7 @@ internal static partial class Asistente
             deTaller = true;
             // Los de la ventana del programa, o cualquier otro con «:casa» detrás (conectar o elegir entrenador ya instalado).
             if (forzado is Paso.Inicio or Paso.Mazos or Paso.Mazo or Paso.Guardar or Paso.Opciones or Paso.Nuevo or Paso.Pegar or Paso.Creador or Paso.Pensando or Paso.Propuesta
-                || forzado is Paso.Historial or Paso.Recomendados or Paso.Nombre
+                || forzado is Paso.Historial or Paso.Recomendados or Paso.Nombre or Paso.Sugerir
                 || pasoDePrueba.EndsWith(":casa", StringComparison.Ordinal))
             {
                 // Los pasos de la ventana del programa, con los mazos de verdad (sólo se leen).
@@ -394,7 +396,7 @@ internal static partial class Asistente
 
     private static void IrA(Paso p)
     {
-        if (paso is Paso.Clave or Paso.Instalar or Paso.Pegar or Paso.Creador or Paso.Nombre) QuitarCampos();
+        if (paso is Paso.Clave or Paso.Instalar or Paso.Pegar or Paso.Creador or Paso.Nombre or Paso.Sugerir) QuitarCampos();
         paso = p;
         bajoRaton = -1;
         mensaje = "";
@@ -404,6 +406,7 @@ internal static partial class Asistente
         if (p == Paso.Pegar) PonerCamposDeMazo();
         if (p == Paso.Creador) PonerCampoIdea();
         if (p == Paso.Nombre) PonerCampoNombre();
+        if (p == Paso.Sugerir) PonerCamposDeSugerencia();
         Repintar();
     }
 
@@ -623,8 +626,9 @@ internal static partial class Asistente
 
     private static void QuitarCampos()
     {
-        foreach (var c in new[] { campoClave, campoUrl, campoModelo, campoCarpeta, campoNombreMazo, campoLista, campoIdea }) if (c != IntPtr.Zero) DestroyWindow(c);
-        campoClave = campoUrl = campoModelo = campoCarpeta = campoNombreMazo = campoLista = campoIdea = IntPtr.Zero;
+        RecordarSugerencia();
+        foreach (var c in new[] { campoClave, campoUrl, campoModelo, campoCarpeta, campoNombreMazo, campoLista, campoIdea, campoSugerencia, campoCorreo }) if (c != IntPtr.Zero) DestroyWindow(c);
+        campoClave = campoUrl = campoModelo = campoCarpeta = campoNombreMazo = campoLista = campoIdea = campoSugerencia = campoCorreo = IntPtr.Zero;
         colocados.Clear();
     }
 
@@ -832,7 +836,7 @@ internal static partial class Asistente
             }
             else
             {
-                var (_, altoFigura) = MedidaDeFigura(anfitrion, anchoPanel - S(36), Math.Min(H - S(20) - S(44), S(470)));
+                var (_, altoFigura) = MedidaDeFigura(anfitrion, anchoPanel - S(36), Math.Min(H - S(20) - S(enCasa ? 116 : 44), S(470)));
                 var ladoLuz = Math.Min(anchoPanel - S(32), Math.Max(S(120), altoFigura));
                 GdipFillEllipseI(g, luz, (anchoPanel - ladoLuz) / 2, S(20) + Math.Max(0, (altoFigura - ladoLuz) / 2), ladoLuz, ladoLuz);
                 PintarFigura(g, anfitrion, S(18), S(20) + mece, anchoPanel - S(36), altoFigura);
@@ -843,7 +847,7 @@ internal static partial class Asistente
             // EL BOTÓN DE CAMBIAR DE ENTRENADOR, EN ÉL MISMO (el usuario, 2027-01-01: «como en Arena, un botón en el propio
             // profesor para poder cambiarlo»; antes era una tarjeta del inicio). Pulsar la figura hace lo mismo.
             var cambiable = enCasa && paso is Paso.Inicio or Paso.Mazos or Paso.Mazo or Paso.Guardar or Paso.Opciones or Paso.Nuevo or Paso.Pegar or Paso.Creador
-                or Paso.Propuesta or Paso.Historial or Paso.Recomendados;
+                or Paso.Propuesta or Paso.Historial or Paso.Recomendados or Paso.Sugerir;
             var sobreFigura = false;
             var botonCambio = new RECT();
             if (cambiable)
@@ -1067,6 +1071,9 @@ internal static partial class Asistente
                 case Paso.Nombre:
                     PintarNombre(hdc, bx, bw, yContenido, yBotones, altoBoton, W);
                     break;
+                case Paso.Sugerir:
+                    PintarSugerir(hdc, bx, bw, yContenido, yBotones, altoBoton, W);
+                    break;
                 case Paso.Historial:
                     PintarHistorial(hdc, bx, bw, yContenido, yBotones, altoBoton, W);
                     break;
@@ -1148,10 +1155,14 @@ internal static partial class Asistente
                 Escribir(hdc, fPeque, webViva ? AMBAR : Rgb(100, 116, 139), "mtgcorner.com  \u203A", filaWeb.Left, filaWeb.Top, filaWeb.Right - filaWeb.Left, filaWeb.Bottom - filaWeb.Top, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
                 zonas.Add(new Zona(filaWeb, () => { if (!deTaller) Program.CasaAbrirEnlace("https://mtgcorner.com/"); }));
             }
+            // «¿QUÉ MEJORARÍAS?», encima del menú y de la web (AsistenteSugerencias.cs). No con un mazo abierto: ahí la columna es
+            // para la carta. Ni mientras su IA piensa, que irse a otra pantalla la dejaría a medias.
+            if (enCasa && paso >= Paso.Inicio && paso is not (Paso.Mazo or Paso.Pensando or Paso.Nombre or Paso.Sugerir))
+                Boton(hdc, Textos.T("sug_boton"), S(14), H - S(76), anchoPanel - S(28), S(30), false, ASugerir);
             // El pie, siempre: qué es y que no manda nada a nadie nuestro.
             // Sólo en la bienvenida, que no lleva botones abajo: en los demás pasos chocaría con ellos.
             if (paso == Paso.Bienvenida && !enCasa)
-                Escribir(hdc, fPeque, Rgb(100, 116, 139), Textos.T("as_pie"), bx, H - S(30), bw, S(18), DT_SINGLELINE | DT_END_ELLIPSIS);
+                Escribir(hdc, fPeque, Rgb(100, 116, 139), Textos.T("as_pie"), bx, H - S(44), bw, S(36), DT_WORDBREAK | DT_END_ELLIPSIS);
         }
         finally
         {
@@ -1192,6 +1203,7 @@ internal static partial class Asistente
         Paso.Recomendados => Textos.T("reco_dice"),
         Paso.Guardar => Textos.T(ocupado ? "casa_guardar_leyendo" : "casa_guardar"),
         Paso.Opciones => Textos.T("casa_opciones"),
+        Paso.Sugerir => Textos.T(sugerenciaEnviada ? "sug_gracias" : "sug_dice"),
         _ => Textos.T("as_hecho_" + tono),
     };
 

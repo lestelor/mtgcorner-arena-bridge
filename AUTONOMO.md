@@ -514,3 +514,24 @@ y los comodines si se dejan marcados. Está en `ConexionWeb.cs`, y la parte de l
   para verlas sin tener el SDK ni ejecutar el programa.
 - Taller: `--probar-conexion <segundos>`. La acción de GitHub la usa en cada compilación: pregunta como la página, como
   otra web y con la opción apagada, y si algo no cuadra no publica.
+
+## 2.3.0 (2027-01-02): "¿Qué mejorarías?"
+
+El dueño: "en el programa estaría bien un lugar para que puedan enviar comentarios de qué cosas añadirían o mejorarían".
+
+- **Dónde.** Un botón al pie de la columna del entrenador en la ventana del programa (`AsistenteSugerencias.cs`, paso
+  `Sugerir`), encima de "Menú" y del enlace a la web. No sale en la partida, ni con un mazo abierto (ahí va la carta), ni
+  mientras la IA piensa.
+- **Qué se manda.** El texto (hasta 2.000), el correo si lo ponen, la versión y el idioma. La pantalla lo dice. Es lo único
+  de la persona que sale hacia nuestra web y sólo al pulsar Enviar, así que las frases de privacidad dicen "salvo si nos
+  escribes" (`as_pie`, `au_intro`), y también la web (`privado_texto` y la política de privacidad).
+- **Adónde.** `POST https://mtgcorner.com/api/companion/sugerencias` con `{ texto, correo?, version, idioma }` y el
+  User-Agent del programa. 200 es que ha llegado. Cualquier otra cosa deja el texto en su sitio y ofrece
+  contact@mtgcorner.com. Se leen en Gestión y se borran al año.
+- Lo escrito sin enviar no se pierde al ir a otra pantalla (sí al cerrar la ventana).
+- OJO al publicar: primero la web (con sus tablas `sugerencias_app` y `descargas_app`) y luego esta versión. Y ABRIR
+  GESTIÓN justo antes de publicar el programa: apunta las descargas de la versión que se va, que GitHub pone a cero.
+- Taller: `--probar-sugerencia "texto" [correo]`, que sólo manda si `MTGCORNER_SITIO` apunta a la web de prueba.
+
+Probado: envío real a la web de prueba con acentos, japonés y etiquetas HTML (salen como texto), correo malo, texto vacío o
+largo. Sin probar: escribir en las casillas con el ratón y el teclado en la ventana de verdad.

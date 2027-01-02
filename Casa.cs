@@ -377,11 +377,28 @@ internal static partial class Program
     }
 
     /// <summary>
+    /// MANDA UNA SUGERENCIA A MTGCORNER.COM («¿Qué mejorarías?», AsistenteSugerencias.cs). Es lo único de la persona que
+    /// sale hacia nuestra web, y sólo cuando pulsa Enviar: el texto, el correo si lo pone, la versión y el idioma.
+    /// </summary>
+    internal static async Task<bool> CasaEnviarSugerencia(string texto, string? correo, CancellationToken ct)
+    {
+        try
+        {
+            var cuerpo = new JsonObject { ["texto"] = texto, ["version"] = VersionPublica, ["idioma"] = Textos.Idioma };
+            if (correo is not null) cuerpo["correo"] = correo;
+            using var contenido = new StringContent(cuerpo.ToJsonString(), Encoding.UTF8, "application/json");
+            using var r = await httpRecomendados.PostAsync(Sitio + "/api/companion/sugerencias", contenido, ct);
+            return r.IsSuccessStatusCode;
+        }
+        catch { return false; }
+    }
+
+    /// <summary>
     /// LOS MAZOS RECOMENDADOS DE UN FORMATO, pedidos a mtgcorner.com (el
     /// usuario, 2027-01-01: «mazos más recomendados por tipo de juego, algo
     /// similar a lo de la web», «usando los de Moxfield y los que más ganan»).
     ///
-    /// Es lo único que el programa le pide a nuestra web, y no le manda nada
+    /// Es lo único que el programa le pide por su cuenta a nuestra web, y no le manda nada
     /// tuyo: sólo el nombre del formato. Contesta
     /// <c>GET /api/companion/recomendados?formato=standard</c> con
     /// <c>{ ganadores: [{ nombre, colores, victorias, cuota, cara, fuente, enlace, lista }], moxfield: [{ nombre, autor, gustan, enlace, cara }] }</c>

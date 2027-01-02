@@ -74,6 +74,13 @@ internal static partial class Program
         if (args.Length > 0 && args[0] == "--probar-historial") return ProbarHistorial();
         if (args.Length > 0 && args[0] == "--probar-conexion") return ProbarConexion(int.TryParse(args.ElementAtOrDefault(1), out var segundos) ? segundos : 60);
         // Taller: los mazos recomendados de un formato, como los lee la ventana (de la web, o del fichero de MTGCORNER_RECOMENDADOS).
+        // Taller: manda una sugerencia de verdad a la web de MTGCORNER_SITIO. Sin esa variable no manda nada.
+        if (args.Length > 0 && args[0] == "--probar-sugerencia")
+        {
+            if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("MTGCORNER_SITIO"))) { Console.WriteLine("set MTGCORNER_SITIO first"); return 1; }
+            Console.WriteLine(await CasaEnviarSugerencia(args.ElementAtOrDefault(1) ?? "", args.ElementAtOrDefault(2), CancellationToken.None) ? "sent" : "not sent");
+            return 0;
+        }
         if (args.Length > 0 && args[0] == "--probar-recomendados") return await ProbarRecomendados(args.ElementAtOrDefault(1) ?? "standard");
         // Taller: «--probar-constructor <fichero>» escribe ahí el paquete del último mazo visto, sin portapapeles ni navegador.
         if (args.Length > 1 && args[0] == "--probar-constructor")

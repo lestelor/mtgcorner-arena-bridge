@@ -1944,14 +1944,14 @@ internal static class Textos
         ],
         ["au_intro"] =
         [
-            "It reads the game on this computer and asks your AI what to play. No account, and nothing of yours is sent to MTG Corner.",
-            "Lee la partida en este ordenador y le pregunta a tu IA qué jugar. Sin cuenta, y sin enviar nada tuyo a MTG Corner.",
-            "Es liest die Partie auf diesem Computer und fragt deine KI, was du spielen sollst. Ohne Konto, und nichts von dir wird an MTG Corner gesendet.",
-            "Il lit la partie sur cet ordinateur et demande à votre IA quoi jouer. Sans compte, et rien de ce qui est à vous n'est envoyé à MTG Corner.",
-            "Lê a partida neste computador e pergunta à tua IA o que jogar. Sem conta, e nada teu é enviado ao MTG Corner.",
-            "Legge la partita su questo computer e chiede alla tua IA cosa giocare. Senza account, e senza inviare nulla di tuo a MTG Corner.",
-            "このコンピューター上で対戦を読み取り、何をプレイすべきかをあなたのAIに尋ねます。アカウント不要で、あなたのデータを MTG Corner に送信することはありません。",
-            "它在这台电脑上读取对局，并询问你的 AI 该怎么打。无需账号，也不会向 MTG Corner 发送你的任何内容。",
+            "It reads the game on this computer and asks your AI what to play. No account, and nothing of yours is sent to MTG Corner unless you write to us.",
+            "Lee la partida en este ordenador y le pregunta a tu IA qué jugar. Sin cuenta, y sin enviar nada tuyo a MTG Corner, salvo si nos escribes.",
+            "Es liest die Partie auf diesem Computer und fragt deine KI, was du spielen sollst. Ohne Konto, und nichts von dir wird an MTG Corner gesendet, außer du schreibst uns.",
+            "Il lit la partie sur cet ordinateur et demande à votre IA quoi jouer. Sans compte, et rien de ce qui est à vous n'est envoyé à MTG Corner, sauf si vous nous écrivez.",
+            "Lê a partida neste computador e pergunta à tua IA o que jogar. Sem conta, e nada teu é enviado ao MTG Corner, a não ser que nos escrevas.",
+            "Legge la partita su questo computer e chiede alla tua IA cosa giocare. Senza account, e senza inviare nulla di tuo a MTG Corner, a meno che tu non ci scriva.",
+            "このコンピューター上で対戦を読み取り、何をプレイすべきかをあなたのAIに尋ねます。アカウント不要で、ご意見を送信した場合を除き、あなたのデータを MTG Corner に送信することはありません。",
+            "它在这台电脑上读取对局，并询问你的 AI 该怎么打。无需账号，除非你主动给我们留言，否则不会向 MTG Corner 发送你的任何内容。",
         ],
         ["au_conectada"] =
         [
@@ -2694,8 +2694,8 @@ internal static class Textos
         ],
         ["as_pie"] =
         [
-            "Free and open source. Nothing of yours is sent to MTG Corner.", "Gratis y de código abierto. No se envía nada tuyo a MTG Corner.", "Kostenlos und Open Source. Nichts von dir wird an MTG Corner gesendet.", "Gratuit et open source. Rien de ce qui est à toi n'est envoyé à MTG Corner.",
-            "Grátis e de código aberto. Nada teu é enviado ao MTG Corner.", "Gratis e open source. Nulla di tuo viene inviato a MTG Corner.", "無料・オープンソース。あなたのデータを MTG Corner に送信することはありません。", "免费开源。不会向 MTG Corner 发送你的任何内容。",
+            "Free and open source. Nothing of yours is sent to MTG Corner unless you write to us.", "Gratis y de código abierto. No se envía nada tuyo a MTG Corner, salvo si nos escribes.", "Kostenlos und Open Source. Nichts von dir wird an MTG Corner gesendet, außer du schreibst uns.", "Gratuit et open source. Rien de ce qui est à toi n'est envoyé à MTG Corner, sauf si tu nous écris.",
+            "Grátis e de código aberto. Nada teu é enviado ao MTG Corner, a não ser que nos escrevas.", "Gratis e open source. Nulla di tuo viene inviato a MTG Corner, a meno che tu non ci scriva.", "無料・オープンソース。ご意見を送信した場合を除き、あなたのデータを MTG Corner に送信することはありません。", "免费开源。除非你主动给我们留言，否则不会向 MTG Corner 发送你的任何内容。",
         ],
         // ── EL PASO DE INSTALAR: dónde se guarda el programa y, dentro, las listas (2.1.0; ver Autonomo.Instalar) ──
         ["as_instalar"] =
@@ -4041,6 +4041,61 @@ internal static class Textos
         [
             "Menu", "Menú", "Menü", "Menu",
             "Menu", "Menu", "メニュー", "菜单",
+        ],
+        ["sug_boton"] =
+        [
+            "What would you improve?", "¿Qué mejorarías?", "Was würdest du verbessern?", "Que changerais-tu ?",
+            "O que melhoravas?", "Cosa miglioreresti?", "ご意見・ご要望", "你想改进什么？",
+        ],
+        ["sug_dice"] =
+        [
+            "Tell me what you would add, change or fix. A real person reads every message.", "Dime qué añadirías, cambiarías o arreglarías. Cada mensaje lo lee una persona.", "Sag mir, was du ergänzen, ändern oder reparieren würdest. Jede Nachricht liest ein Mensch.", "Dis-moi ce que tu ajouterais, changerais ou corrigerais. Chaque message est lu par une vraie personne.",
+            "Diz-me o que acrescentavas, mudavas ou corrigias. Cada mensagem é lida por uma pessoa.", "Dimmi cosa aggiungeresti, cambieresti o sistemeresti. Ogni messaggio viene letto da una persona.", "追加・変更・修正してほしいことを教えてください。すべてのメッセージを人が読みます。", "告诉我你想增加、修改或修复什么。每条留言都有真人阅读。",
+        ],
+        ["sug_correo"] =
+        [
+            "Email, if you want a reply", "Correo, si quieres respuesta", "E-Mail, falls du eine Antwort willst", "E-mail, si tu veux une réponse",
+            "E-mail, se quiseres resposta", "Email, se vuoi una risposta", "返信用メール（任意）", "邮箱（需要回复时填写）",
+        ],
+        ["sug_nota"] =
+        [
+            "Sending it gives MTG Corner your message, your email if you enter it, and the program's version and language. Nothing else.", "Al enviarlo, a MTG Corner le llega tu mensaje, tu correo si lo pones, y la versión y el idioma del programa. Nada más.", "Beim Senden erhält MTG Corner deine Nachricht, deine E-Mail, falls angegeben, sowie Version und Sprache des Programms. Sonst nichts.", "En l'envoyant, MTG Corner reçoit ton message, ton e-mail si tu l'indiques, et la version et la langue du programme. Rien d'autre.",
+            "Ao enviar, o MTG Corner recebe a tua mensagem, o teu e-mail se o indicares, e a versão e o idioma do programa. Mais nada.", "Inviandolo, MTG Corner riceve il tuo messaggio, la tua email se la inserisci, e la versione e la lingua del programma. Nient'altro.", "送信すると、メッセージ、入力した場合はメールアドレス、プログラムのバージョンと言語が MTG Corner に届きます。それ以外は送信しません。", "发送后，MTG Corner 会收到你的留言、你填写的邮箱，以及程序的版本和语言，别无其他。",
+        ],
+        ["sug_enviar"] =
+        [
+            "Send", "Enviar", "Senden", "Envoyer",
+            "Enviar", "Invia", "送信", "发送",
+        ],
+        ["sug_enviando"] =
+        [
+            "Sending it...", "Enviándolo...", "Wird gesendet...", "Envoi en cours...",
+            "A enviar...", "Invio in corso...", "送信中...", "正在发送...",
+        ],
+        ["sug_gracias"] =
+        [
+            "Thank you! It has arrived. Ideas like yours are how I get better.", "¡Gracias! Ha llegado bien. Con ideas como la tuya voy mejorando.", "Danke! Es ist angekommen. Mit Ideen wie deiner werde ich besser.", "Merci ! C'est bien arrivé. C'est avec des idées comme la tienne que je progresse.",
+            "Obrigado! Chegou bem. É com ideias como a tua que vou melhorando.", "Grazie! È arrivato. È con idee come la tua che miglioro.", "ありがとうございます！届きました。いただいたご意見で改善していきます。", "谢谢！已经收到。正是这样的建议让我变得更好。",
+        ],
+        ["sug_otra"] =
+        [
+            "Write another one", "Escribir otra", "Noch eine schreiben", "En écrire une autre",
+            "Escrever outra", "Scriverne un'altra", "もう一件書く", "再写一条",
+        ],
+        ["sug_vacia"] =
+        [
+            "Write your idea first, even if it is short.", "Escribe antes tu idea, aunque sea corta.", "Schreib zuerst deine Idee, auch wenn sie kurz ist.", "Écris d'abord ton idée, même courte.",
+            "Escreve primeiro a tua ideia, mesmo que seja curta.", "Scrivi prima la tua idea, anche breve.", "短くてもかまいませんので、先にご意見を書いてください。", "请先写下你的想法，短一点也没关系。",
+        ],
+        ["sug_correo_mal"] =
+        [
+            "That email does not look right. Check it, or leave it empty.", "Ese correo no parece correcto. Revísalo o déjalo vacío.", "Diese E-Mail sieht nicht richtig aus. Prüfe sie oder lass das Feld leer.", "Cet e-mail ne semble pas correct. Vérifie-le ou laisse-le vide.",
+            "Esse e-mail não parece correto. Verifica-o ou deixa-o vazio.", "Questa email non sembra corretta. Controllala o lasciala vuota.", "メールアドレスが正しくないようです。確認するか、空欄にしてください。", "这个邮箱看起来不对。请检查，或者留空。",
+        ],
+        ["sug_fallo"] =
+        [
+            "I could not send it. Your text is still here: try again in a while, or write to contact@mtgcorner.com.", "No he podido enviarlo. Tu texto sigue aquí: prueba dentro de un rato, o escribe a contact@mtgcorner.com.", "Ich konnte es nicht senden. Dein Text ist noch da: Versuch es später noch einmal oder schreib an contact@mtgcorner.com.", "Je n'ai pas pu l'envoyer. Ton texte est toujours là : réessaie plus tard, ou écris à contact@mtgcorner.com.",
+            "Não consegui enviar. O teu texto continua aqui: tenta mais tarde, ou escreve para contact@mtgcorner.com.", "Non sono riuscito a inviarlo. Il tuo testo è ancora qui: riprova più tardi, o scrivi a contact@mtgcorner.com.", "送信できませんでした。文章は残っています。しばらくしてからもう一度試すか、contact@mtgcorner.com までご連絡ください。", "发送失败。你的文字还在这里：请稍后再试，或写信到 contact@mtgcorner.com。",
         ],
         ["col_consejo_no"] =
         [

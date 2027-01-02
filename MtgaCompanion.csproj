@@ -39,7 +39,7 @@
       AL PUBLICAR UN CAMBIO, SUBIR ESTE NÚMERO. Si no, el release versionado se
       pisa a sí mismo con contenido distinto y la comparación miente.
     -->
-    <Version>2.2.2</Version>
+    <Version>2.3.0</Version>
 
     <!-- Autocontenido: quien lo descarga no necesita instalar el .NET runtime. -->
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
